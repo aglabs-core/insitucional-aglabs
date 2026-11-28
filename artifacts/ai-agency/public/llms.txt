@@ -8,15 +8,25 @@ Atuação: Brasil. Idioma principal: português do Brasil (pt-BR).
 Slogan: "IA aplicada — agentes, automações e sistemas para negócios em escala".
 
 ## Serviços
-- Agentes de IA autônomos e assistentes inteligentes
-- Automação de processos e fluxos de trabalho
+- Atendentes de IA e assistentes inteligentes: https://rag.aglabs.ia.br/
+- Automação de processos e fluxos de trabalho: https://wf.aglabs.ia.br/
 - Integrações, dados e analytics
 - Desenvolvimento de software e interfaces de alto desempenho
 - Landing pages e websites que convertem (https://lp.aglabs.ia.br/)
 
+## Produtos próprios
+- AG LABS App — criação de mídia com inteligência artificial: https://aglabs.app.br/sobre
+- Barberias: https://barberias.com.br/
+- Members: https://members.ia.br/
+- Viajeki: https://viajeki.com.br/
+- MeCard: https://mecard.com.br/
+- VibeKit — templates React: https://templates.aglabs.ia.br/
+
 ## Páginas principais
 - Site institucional: https://aglabs.ia.br/
 - Blog (IA, automação e estratégia): https://aglabs.ia.br/blog
+- Links e canais da marca: https://bio.aglabs.ia.br/
+- Materiais gratuitos: https://conteudo.aglabs.ia.br/
 - Política de Privacidade: https://aglabs.ia.br/politica-de-privacidade
 - Termos de Uso: https://aglabs.ia.br/termos-de-uso
 
@@ -25,6 +35,9 @@ Slogan: "IA aplicada — agentes, automações e sistemas para negócios em esca
 - LinkedIn: https://www.linkedin.com/company/ag-labs
 - Facebook: https://www.facebook.com/profile.php?id=61573483665476
 - X (Twitter): https://x.com/aglabsrv
+- YouTube: https://www.youtube.com/@aglabs-g2n2h
+- Threads: https://www.threads.com/@ag_labs
 
 ## Contato
 - Captação de leads e contato via formulário no site institucional.
+- WhatsApp comercial, também publicado no site: https://wa.me/5564993259857
