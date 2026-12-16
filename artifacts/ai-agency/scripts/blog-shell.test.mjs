@@ -40,6 +40,15 @@ test("blog and articles deliver the actual layout and sanitized readable content
   assert.match(article, /<strong[^>]*>legível<\/strong>/);
   assert.match(article, /journal-article/);
   assert.doesNotMatch(article, /<script|javascript:|onerror=|&lt;h2/);
+  const quote = "https://lp.aglabs.ia.br/?origem=blog-sites#orcamento";
+  assert.ok(article.includes('href="' + quote + '"'));
+  assert.match(article, /Pedir orçamento de site/);
+  const contact = (html) => Array.from(html.matchAll(/href="(https:\/\/wa\.me\/\d+\?text=[^"]+)"/g),
+    ([, href]) => new URL(href).searchParams.get("text")).filter(text => text?.includes("pelo blog"));
+  assert.deepEqual(contact(article), ["Olá! Vim pelo blog da AG LABS e quero conversar sobre a criação de um site."]);
+  const other = renderBlogShell({ list: posts, post: { ...post, category: "automacao", slug: "outra-pauta" } });
+  assert.ok(!other.includes(quote));
+  assert.deepEqual(contact(other), ["Olá! Vim pelo blog da AG LABS."]);
   const markdown = renderBlogShell({ list: posts, post: { ...posts[0], content: '## Em Markdown\n\nTexto **formatado**.' } });
   assert.match(markdown, /<h2[^>]*>Em Markdown<\/h2>/);
   assert.match(markdown, /<strong[^>]*>formatado<\/strong>/);

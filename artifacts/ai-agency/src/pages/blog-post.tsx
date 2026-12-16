@@ -205,6 +205,7 @@ export default function BlogPostPage({ initialPost, initialPosts, initialRehypeR
   const image = postImage(post);
   const og = postOgImage(post);
   const product = postProduct(post);
+  const whatsappMessage = product.whatsappMessage ?? "Olá! Vim pelo blog da AG LABS.";
   const pillar = pillarName(postPillar(post));
   const related = relatedPosts(post, allPosts);
   const url = `${SITE_URL}/blog/${post.slug}`;
@@ -408,7 +409,7 @@ export default function BlogPostPage({ initialPost, initialPosts, initialRehypeR
                   {product.cta} <ArrowUpRight className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://wa.me/5564993259857?text=Ol%C3%A1!%20Vim%20pelo%20blog%20da%20AG%20LABS."
+                  href={`https://wa.me/5564993259857?text=${encodeURIComponent(whatsappMessage)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm text-white/40 hover:text-white/80 transition-colors"
