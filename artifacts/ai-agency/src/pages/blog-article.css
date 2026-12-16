@@ -34,6 +34,7 @@
   --tw-prose-invert-counters: #526176;
   --tw-prose-invert-bullets: #6480a6;
   --tw-prose-invert-quotes: #42526a;
+  --tw-prose-invert-th: #14243b;
   --tw-prose-invert-th-borders: #cbd5e1;
   --tw-prose-invert-td-borders: #dce3ed;
 }
@@ -44,6 +45,35 @@
   color: #245fc9;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.journal-article .prose .article-table {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: 1.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+}
+.journal-article .prose .article-table:focus-visible {
+  outline: 3px solid #245fc9;
+  outline-offset: 2px;
+}
+.journal-article .prose .article-table table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+}
+.journal-article .prose .article-table :is(th, td) {
+  padding: 0.75rem;
+  vertical-align: top;
+}
+.journal-article .prose .article-table th {
+  background: #edf2fc;
+  color: #14243b;
+  font-weight: 700;
+}
+.journal-article .prose .article-table tbody tr:nth-child(even) {
+  background: #f7f9fc;
 }
 .journal-article .prose code {
   color: #174da8;

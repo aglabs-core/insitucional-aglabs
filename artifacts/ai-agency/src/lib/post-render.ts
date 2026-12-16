@@ -12,6 +12,7 @@
  * No app, o rehype-raw (que traz o parser de HTML, ~55 KB gzip) só é baixado
  * quando o post tem HTML (`hasHtml`): os posts em markdown não pagam por ele.
  */
+import { createElement } from "react";
 import type { Components, Options } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeSanitize, { type Options as SanitizeSchema } from "rehype-sanitize";
@@ -53,4 +54,13 @@ export function postRehypePlugins(rehypeRaw?: Plugins[number]): Plugins {
 /** Carrega o rehype-raw sob demanda (chunk separado). */
 export const loadRehypeRaw = () => import("rehype-raw").then((m) => m.default);;
 /** h1 do conteúdo vira h2: a página já tem o título como único h1. */
-export const postComponents: Components = { h1: "h2" };
+export const postComponents: Components = {
+  h1: "h2",
+  // O contêiner recebe o foco para que as setas também movam tabelas largas.
+  // Mantenha a própria tabela nativa e nunca propague atributos do HTML cru.
+  table: ({ children }) => createElement(
+    "div",
+    { className: "article-table", role: "region", tabIndex: 0, "aria-label": "Tabela do artigo com rolagem horizontal" },
+    createElement("table", null, children),
+  ),
+};
