@@ -12,6 +12,7 @@ export interface Product {
   name: string;
   url: string;
   cta: string;
+  whatsappMessage?: string;
   pitch: string;
 }
 export interface Pillar {

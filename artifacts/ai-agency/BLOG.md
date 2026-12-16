@@ -48,7 +48,7 @@ a variação da capa.
 |---|---|---|---|
 | Atendimento com IA (`atendimento`) | Atendente de IA no WhatsApp por segmento, RAG, agendamento, ROI do atendimento | Atendente de IA — https://rag.aglabs.ia.br/ | `bone` |
 | Automação de processos (`automacao`) | n8n na prática, cobrança, propostas, follow-up, agentes de vendas, operação | Serviços de Automação — https://wf.aglabs.ia.br/ | `news` |
-| Sites e presença digital (`sites`) | Site profissional por profissão, Google, captação local | Criação de sites — https://lp.aglabs.ia.br/ | `bone` |
+| Sites e presença digital (`sites`) | Site profissional por profissão, Google, captação local | Criação de sites — https://lp.aglabs.ia.br/?origem=blog-sites#orcamento | `bone` |
 | Criar com IA (`criar-com-ia`) | Vibecoding, ferramentas internas, apps, conteúdo e mídia com IA | VibeKit — https://templates.aglabs.ia.br/ (ou AG LABS App — https://lp.aglabs.app.br/ para imagem, vídeo e áudio) | `ambar` |
 | IA na estratégia (`estrategia`) | Decisão, dados, custo de não usar IA, notícias de modelos explicadas para o negócio | Diagnóstico de automação — https://wf.aglabs.ia.br/ | `ambar` |
 
@@ -59,6 +59,11 @@ no `blog-meta.json`):
 - **Members** (https://members.ia.br/) — pautas de quem vende curso ou conteúdo digital. Pilar `criar-com-ia`.
 - **Viajeki** (https://viajeki.com.br/) — pautas de planejamento de viagem com IA. Pilar `criar-com-ia`.
 - **AG LABS App** (https://lp.aglabs.app.br/) — pautas de imagem, vídeo, áudio e marketing com IA. Pilar `criar-com-ia`.
+
+Nos artigos sobre sites, use o mesmo endereço do pilar no link do texto. A
+indicação do blog é fixa, sem dados do leitor ou identificadores. A abertura
+do WhatsApp é uma intenção. Conte uma conversa apenas depois de receber a
+mensagem e confirme o produto antes de classificar a ficha.
 
 "LocalSite" é nome interno: no texto público o serviço é "criação de sites" da AG LABS.
 
