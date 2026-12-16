@@ -52,4 +52,19 @@ test("blog and articles deliver the actual layout and sanitized readable content
   const markdown = renderBlogShell({ list: posts, post: { ...posts[0], content: '## Em Markdown\n\nTexto **formatado**.' } });
   assert.match(markdown, /<h2[^>]*>Em Markdown<\/h2>/);
   assert.match(markdown, /<strong[^>]*>formatado<\/strong>/);
+
+  const plainTable = "| Opção | Prazo | Custo | Observação |\n|---|---|---|---|\n| A | Hoje | Exemplo | Texto bem comprido |";
+  const htmlTable = '<table tabindex="-1" style="width:9999px" onclick="alert(1)"><thead><tr><th>Opção</th></tr></thead><tbody><tr><td>A</td></tr></tbody></table>';
+  for (const content of [plainTable, htmlTable]) {
+    const page = renderBlogShell({ list: posts, post: { ...posts[0], content } });
+    const region = page.match(/<div class="article-table"[^>]*><table>.*?<\/table><\/div>/s)?.[0];
+    assert.ok(region, "A tabela nativa do artigo deve estar dentro da área rolável");
+    assert.match(region, /role="region"/);
+    assert.match(region, /tabindex="0"/i);
+    assert.match(region, /aria-label="Tabela do artigo com rolagem horizontal"/);
+    assert.match(region, /<th>Opção<\/th>/);
+    assert.match(region, /<td>A<\/td>/);
+    assert.doesNotMatch(region, /onclick|9999px|tabindex="-1"/i);
+  }
+  assert.doesNotMatch(markdown, /class="article-table"/);
 });
