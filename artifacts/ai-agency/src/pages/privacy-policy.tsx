@@ -75,6 +75,7 @@ export default function PrivacyPolicy() {
 
           <section>
             <h2 className="text-xl font-semibold text-white mb-3">5. Cookies</h2>
+            <p>Com sua permissão, o Google Analytics usa cookies de até 90 dias para medir visitas, leituras e cliques em páginas públicas. O Google recebe o endereço da página sem parâmetros, a origem reconhecida da visita e dados técnicos da conexão e do navegador. Não usamos essa medição para personalizar anúncios. A escolha vale por até 90 dias neste site e pode ser alterada em “Estatísticas”. Recusar não impede o uso do serviço. A escolha é independente no site da AG LABS e na biblioteca de conteúdos.</p>
             <p>
               Utilizamos cookies para personalizar sua experiência, analisar o tráfego e melhorar o desempenho do site.
               Você pode configurar seu navegador para recusar cookies, mas isso poderá afetar algumas funcionalidades.
