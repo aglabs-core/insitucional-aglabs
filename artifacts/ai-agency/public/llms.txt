@@ -15,6 +15,7 @@ Slogan: "IA aplicada — agentes, automações e sistemas para negócios em esca
 - Landing pages e websites que convertem (https://lp.aglabs.ia.br/)
 
 ## Produtos próprios
+- Tom CRM — CRM para atender e vender pelo WhatsApp em equipe, com o Tom, assistente de IA; plano grátis e CRM + Tom por R$ 149/mês: https://tom.aglabs.ia.br/
 - AG LABS App — criação de mídia com inteligência artificial: https://aglabs.app.br/sobre
 - Barberias: https://barberias.com.br/
 - Members: https://members.ia.br/
