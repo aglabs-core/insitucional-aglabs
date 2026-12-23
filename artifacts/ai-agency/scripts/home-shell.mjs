@@ -41,7 +41,7 @@ if (!entry) throw new Error("[home-shell] build sem arquivo de entrada");
 
 const { renderHomeShell } = await import(pathToFileURL(resolve(SSR_DIR, entry.fileName)).href);
 const shell = renderHomeShell();
-if (!shell.includes("<h1")) throw new Error("[home-shell] topo sem <h1>");
+if (!/<h1\b/i.test(shell)) throw new Error("[home-shell] topo sem <h1>");
 
 const indexPath = resolve(DIST, "index.html");
 const index = readFileSync(indexPath, "utf8");
@@ -51,10 +51,13 @@ for (const route of APP_ROUTES) {
   const file = resolve(DIST, `${route}.html`);
   if (!existsSync(file)) writeFileSync(file, index, "utf8");
 }
-writeFileSync(
-  indexPath,
-  index.replace(EMPTY_ROOT, () => `<div id="root" data-home-shell="1">${shell}</div>`),
-  "utf8",
-);
+// Só a home recebe o topo. Preserve o conteúdo sem JS e o HTML das demais rotas.
+const home = index
+  .replace(/(<noscript>\s*<main>\s*)<h1>([^<]+)<\/h1>/, "$1<h2>$2</h2>")
+  .replace(EMPTY_ROOT, () => `<div id="root" data-home-shell="1">${shell}</div>`);
+if (home.match(/<h1\b/gi)?.length !== 1) {
+  throw new Error("[home-shell] a página inicial precisa de um único <h1>");
+}
+writeFileSync(indexPath, home, "utf8");
 rmSync(SSR_DIR, { recursive: true, force: true });
 console.log("[home-shell] topo da home gravado no index.html");
