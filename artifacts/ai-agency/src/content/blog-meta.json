@@ -166,8 +166,8 @@
       "pillar": "atendimento",
       "kicker": "Clínicas médicas",
       "cover": "Atendente de IA no *WhatsApp* para clínicas médicas",
-      "seoTitle": "Atendente de IA no WhatsApp para clínicas médicas",
-      "description": "Pacientes sem resposta no WhatsApp procuram outra clínica. Veja como um atendente de IA agenda, tira dúvidas e encaminha casos sem aumentar a equipe.",
+      "seoTitle": "Atendente de IA no WhatsApp de clínicas: o que delegar",
+      "description": "Separe dúvidas de recepção de assuntos de saúde. Veja como testar a agenda, cuidar dos dados e encaminhar uma conversa à pessoa certa.",
       "photo": {
         "source": "https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
       }
@@ -196,8 +196,8 @@
       "pillar": "atendimento",
       "kicker": "Salões de beleza",
       "cover": "WhatsApp do salão: organize agendamentos com um assistente de IA",
-      "seoTitle": "WhatsApp do salão: organize agendamentos com um assistente de IA",
-      "description": "Veja como um atendente de IA no WhatsApp reduz agendamentos perdidos, responde clientes a qualquer hora e organiza a agenda do salão de beleza.",
+      "seoTitle": "Como usar IA no WhatsApp para agendar horários no salão",
+      "description": "Veja como reservar o tempo de cada serviço, evitar encaixes impossíveis e comparar o custo de um assistente de IA com a rotina atual do salão.",
       "photo": {
         "source": "https://images.pexels.com/photos/3735641/pexels-photo-3735641.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750"
       }
@@ -277,7 +277,7 @@
       "kicker": "n8n na prática",
       "cover": "Como automatizar o *follow-up* de vendas com n8n",
       "seoTitle": "Como automatizar o follow-up de vendas com n8n",
-      "description": "Passo a passo para criar um follow-up de vendas automático no n8n: estágios do funil, ligação com o CRM, envio de mensagens e regras de parada.",
+      "description": "Monte um fluxo que consulta o CRM, cria uma tarefa na data combinada e cancela o lembrete se o cliente responder, remarcar ou pedir para parar.",
       "photo": {
         "source": "https://images.pexels.com/photos/36423820/pexels-photo-36423820.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200"
       }
@@ -357,8 +357,8 @@
       "pillar": "criar-com-ia",
       "kicker": "Vibecoding",
       "cover": "Vibecoding para criar *ferramentas internas* na empresa",
-      "seoTitle": "Vibecoding para criar ferramentas internas",
-      "description": "Como usar vibecoding para criar ferramentas internas sob medida para a sua empresa, sem contratar desenvolvedor e sem esperar meses pelo sistema.",
+      "seoTitle": "Vibecoding para criar ferramentas internas na empresa",
+      "description": "Descreva uma rotina da equipe, crie um protótipo com IA e teste aprovações, devoluções e permissões antes de usar a ferramenta no trabalho.",
       "photo": {
         "source": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=80"
       }
@@ -508,8 +508,8 @@
       "pillar": "estrategia",
       "kicker": "Dados",
       "cover": "Decisões com IA e *dados em tempo real*",
-      "seoTitle": "Decisões com IA e dados em tempo real",
-      "description": "Como usar IA para transformar dados em tempo real em decisões do dia a dia: que dados acompanhar, que ferramentas usar e como implementar.",
+      "seoTitle": "Decisões com IA e dados em tempo real: o que conferir",
+      "description": "Confira a hora da última atualização, calcule o saldo disponível e use a IA para explicar uma decisão de compra sem inventar dados que faltam.",
       "photo": {
         "source": "https://images.pexels.com/photos/7567443/pexels-photo-7567443.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
       }
@@ -528,8 +528,8 @@
       "pillar": "criar-com-ia",
       "kicker": "Vibecoding",
       "cover": "Vibecoding: crie *dashboards* de dados sem programar",
-      "seoTitle": "Vibecoding: como criar dashboards sem programar",
-      "description": "Como usar vibecoding para criar dashboards personalizados que transformam os dados da empresa em decisões, mesmo sem saber programar.",
+      "seoTitle": "Vibecoding: como criar um dashboard sem programar",
+      "description": "Comece com uma planilha de teste, peça à IA um painel com filtros e confira o total de cada loja. Aprenda a reconhecer duplicatas e dados ausentes.",
       "photo": {
         "source": "https://images.pexels.com/photos/669610/pexels-photo-669610.jpeg?auto=compress&cs=tinysrgb&w=1280"
       }
@@ -557,9 +557,9 @@
     "vibecoding-para-pequenas-empresas-crm-simples-ia": {
       "pillar": "criar-com-ia",
       "kicker": "Vibecoding",
-      "cover": "Vibecoding: um *CRM simples* com IA em 2 horas",
+      "cover": "Vibecoding: um *CRM simples* com IA",
       "seoTitle": "Vibecoding: como criar um CRM simples com IA",
-      "description": "Como donos de pequenas empresas criam ferramentas próprias, como um CRM simples, dashboards e agendamento, usando IA e sem saber programar.",
+      "description": "Crie um protótipo de CRM com clientes, propostas e próximos passos. Teste negociações do mesmo cliente, acesso da equipe e exportação dos registros.",
       "photo": {
         "source": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1280&q=80"
       }
@@ -568,8 +568,8 @@
       "pillar": "atendimento",
       "kicker": "Varejo",
       "cover": "WhatsApp Business + IA: o que muda no *varejo*",
-      "seoTitle": "WhatsApp Business com IA no varejo: como usar",
-      "description": "Como lojas e e-commerces usam agentes de IA no WhatsApp Business para atender mais rápido, vender mais e manter o cliente por perto de forma automática.",
+      "seoTitle": "WhatsApp Business com IA no varejo: estoque e retirada",
+      "description": "Veja como responder sobre tamanho, cor e retirada pelo WhatsApp, quando consultar o estoque e o que fazer se a última peça já estiver reservada.",
       "photo": {
         "source": "https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=800&q=80"
       }
