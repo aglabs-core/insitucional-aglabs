@@ -9,7 +9,7 @@
       "variant": "bone",
       "product": {
         "name": "Atendente de IA",
-        "url": "https://rag.aglabs.ia.br/",
+        "url": "https://aglabs.ia.br/atendente-de-ia",
         "cta": "Conhecer o Atendente de IA",
         "pitch": "Um atendente de IA treinado com as informações do seu negócio, que responde no WhatsApp e passa para a equipe quando precisa."
       }
@@ -105,7 +105,7 @@
     },
     "atendente": {
       "name": "Atendente de IA",
-      "url": "https://rag.aglabs.ia.br/",
+      "url": "https://aglabs.ia.br/atendente-de-ia",
       "cta": "Conhecer o Atendente de IA",
       "pitch": "Um atendente de IA treinado com as informações do seu negócio, que responde no WhatsApp e passa para a equipe quando precisa."
     }

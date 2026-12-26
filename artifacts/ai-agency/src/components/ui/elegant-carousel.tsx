@@ -11,45 +11,42 @@ interface SlideData {
 }
 
 const slides: SlideData[] = [
+  // Três serviços e, por último, os templates, que são produto com venda própria.
   {
-    title: "Websites que vendem",
-    subtitle: "Infraestrutura digital",
+    title: "Atendente de IA",
+    subtitle: "Atendimento no WhatsApp",
     description:
-      "Construímos a base digital do seu negócio — páginas, sistemas e automações conectadas — para transformar operações em máquinas previsíveis de aquisição e crescimento.",
+      "Um atendente que responde seus clientes no WhatsApp 24 horas por dia, com as informações que você aprovou, e passa para a sua equipe o que não sabe.",
+    accent: "#8BA7B8",
+    imageUrl: "/img/case-2.webp",
+    link: "/atendente-de-ia",
+  },
+  {
+    title: "Automações",
+    subtitle: "Processos e integrações",
+    description:
+      "Automatize tarefas rotineiras como pesquisas, envio de mensagens, criação de mídias e textos, leads e relatórios, ligando as ferramentas que a sua empresa já usa.",
+    accent: "#A78BFA",
+    imageUrl: "/img/case-4.webp",
+    link: "https://wf.aglabs.ia.br/",
+  },
+  {
+    title: "Desenvolvimento web",
+    subtitle: "Sites, sistemas e software",
+    description:
+      "Criamos sites, landing pages e sistemas, e redesenhamos o software que você já tem para ficar mais claro e mais rápido de usar.",
     accent: "#C4956A",
-    imageUrl:
-      "/img/case-1.webp",
+    imageUrl: "/img/case-1.webp",
     link: "https://lp.aglabs.ia.br/",
   },
   {
-    title: "Corporate Agent",
-    subtitle: "Agentes Autônomos",
+    title: "Templates VibeKit",
+    subtitle: "Produto para quem programa",
     description:
-      "Desenvolvemos funcionários digitais de IA que aprendem e otimizam o seu negócio — reduzindo o tempo de análises, processos e treinamentos com 99,2% de precisão.",
-    accent: "#8BA7B8",
-    imageUrl:
-      "/img/case-2.webp",
-    link: "https://rag.aglabs.ia.br/",
-  },
-  {
-    title: "Software Performance",
-    subtitle: "Produto / Interface",
-    description:
-      "Construímos ou redesenhamos o seu produto digital — otimizado para reduzir churns e aumentar o NPS logo após o lançamento.",
+      "Templates em React e TypeScript para começar um projeto com a base pronta. A compra é feita direto no site do VibeKit.",
     accent: "#7A9E7E",
-    imageUrl:
-      "/img/case-3.webp",
+    imageUrl: "/img/case-3.webp",
     link: "https://templates.aglabs.ia.br/",
-  },
-  {
-    title: "Workflows Inteligence",
-    subtitle: "Dados / Sistema Inteligente",
-    description:
-      "Automatize tarefas rotineiras como pesquisas, envios de mensagens, criação de mídias, textos, leads, e insights automáticos — economizando horas mensais de trabalho.",
-    accent: "#A78BFA",
-    imageUrl:
-      "/img/case-4.webp",
-    link: "https://wf.aglabs.ia.br/",
   },
 ];
 
@@ -146,6 +143,10 @@ export default function ElegantCarousel() {
   };
 
   const currentSlide = slides[currentIndex];
+  // Página do próprio site abre na mesma aba.
+  const linkTarget = currentSlide.link?.startsWith("/")
+    ? {}
+    : { target: "_blank", rel: "noopener noreferrer" };
 
   return (
     <div
@@ -187,8 +188,7 @@ export default function ElegantCarousel() {
               {currentSlide.link ? (
                 <a
                   href={currentSlide.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...linkTarget}
                   className="hover:opacity-80 transition-opacity"
                 >
                   {currentSlide.title}
@@ -259,8 +259,7 @@ export default function ElegantCarousel() {
             {currentSlide.link ? (
               <a
                 href={currentSlide.link}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...linkTarget}
                 className="block w-full h-full"
               >
                 <img

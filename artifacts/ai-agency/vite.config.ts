@@ -14,6 +14,16 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    {
+      // No desenvolvimento, as páginas do Atendente usam a entrada própria.
+      name: "atendente-dev",
+      configureServer(server) {
+        server.middlewares.use((req, _res, next) => {
+          if (/^\/atendente-de-ia\/[\w-]+\/?(\?|$)/.test(req.url ?? "")) req.url = "/atendente-de-ia.html";
+          next();
+        });
+      },
+    },
     ...(isDev && isReplit
       ? [
           (await import("@replit/vite-plugin-runtime-error-modal")).default(),
@@ -39,6 +49,11 @@ export default defineConfig({
     outDir: path.resolve(import.meta.dirname, "dist"),
     emptyOutDir: true,
     rollupOptions: {
+      input: {
+        main: path.resolve(import.meta.dirname, "index.html"),
+        // Visual próprio, sem o CSS e o código da home (src/atendente).
+        atendente: path.resolve(import.meta.dirname, "atendente-de-ia.html"),
+      },
       output: {
         manualChunks(id) {
           if (id.includes("node_modules")) {

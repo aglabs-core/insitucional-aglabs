@@ -8,11 +8,14 @@ Atuação: Brasil. Idioma principal: português do Brasil (pt-BR).
 Slogan: "IA aplicada — agentes, automações e sistemas para negócios em escala".
 
 ## Serviços
-- Atendentes de IA e assistentes inteligentes: https://rag.aglabs.ia.br/
+- Atendente de IA para WhatsApp, com planos a partir de R$ 147 por mês: https://aglabs.ia.br/atendente-de-ia
+  - Para clínicas e consultórios: https://aglabs.ia.br/atendente-de-ia/clinicas
+  - Para lojas: https://aglabs.ia.br/atendente-de-ia/lojas
+  - Para escritórios de contabilidade: https://aglabs.ia.br/atendente-de-ia/contabilidade
+  - Quanto custa: https://aglabs.ia.br/atendente-de-ia/quanto-custa
 - Automação de processos e fluxos de trabalho: https://wf.aglabs.ia.br/
 - Integrações, dados e analytics
-- Desenvolvimento de software e interfaces de alto desempenho
-- Landing pages e websites que convertem (https://lp.aglabs.ia.br/)
+- Desenvolvimento web e software (sites, landing pages, sistemas e redesenho de interfaces): https://lp.aglabs.ia.br/
 
 ## Produtos próprios
 - Tom CRM — CRM para atender e vender pelo WhatsApp em equipe, com o Tom, assistente de IA; plano grátis e CRM + Tom por R$ 149/mês: https://tom.aglabs.ia.br/

@@ -1,0 +1,12 @@
+@import "tailwindcss" source(none);
+@source "./";
+@import "./service.css";
+@import "./guides.css";
+
+html { scroll-behavior: smooth; }
+html, body { background: #fcf5eb; color-scheme: light; }
+body {
+  font-family: "Figtree", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

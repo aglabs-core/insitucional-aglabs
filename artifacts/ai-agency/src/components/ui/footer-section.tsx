@@ -51,22 +51,9 @@ const footerLinks: FooterSection[] = [
   {
     label: "Soluções",
     links: [
-      {
-        title: "Corporate Agent",
-        href: "https://rag.aglabs.ia.br/",
-        external: true,
-      },
-      {
-        title: "Websites que Vendem",
-        href: "https://lp.aglabs.ia.br/",
-        external: true,
-      },
-      {
-        title: "Software Performance",
-        href: "https://templates.aglabs.ia.br/",
-        external: true,
-      },
-      { title: "Workflows Inteligence", href: "https://wf.aglabs.ia.br/" },
+      { title: "Atendente de IA", href: "/atendente-de-ia" },
+      { title: "Automações", href: "https://wf.aglabs.ia.br/" },
+      { title: "Desenvolvimento web", href: "https://lp.aglabs.ia.br/" },
     ],
   },
   {
@@ -86,6 +73,7 @@ const footerLinks: FooterSection[] = [
       { title: "Viajeki", href: "https://viajeki.com.br/", external: true },
       { title: "Members", href: "https://members.ia.br/", external: true },
       { title: "Barberias", href: "https://barberias.com.br/", external: true },
+      { title: "Templates VibeKit", href: "https://templates.aglabs.ia.br/" },
       {
         title: "Orquestra",
         href: "https://github.com/aglabsrv-sys/orquestra",

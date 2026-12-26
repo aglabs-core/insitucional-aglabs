@@ -13,7 +13,7 @@ export const Cta4 = ({
   title = "Agentes de IA para apoiar a rotina do seu negócio",
   description = "Agentes configurados para atendimento e tarefas do seu negócio, dentro do escopo e das integrações de cada projeto. Respostas e ações podem exigir revisão humana; a operação depende da disponibilidade dos sistemas conectados.",
   buttonText = "Automatizar minha empresa →",
-  buttonUrl = "https://rag.aglabs.ia.br/",
+  buttonUrl = "/atendente-de-ia",
   items = [
     "Atendimento no WhatsApp com IA",
     "Agentes que executam, decidem e reportam",
@@ -33,7 +33,7 @@ export const Cta4 = ({
         </p>
         <ButtonColorful
           label={buttonText}
-          onClick={() => window.open(buttonUrl, "_blank", "noopener,noreferrer")}
+          onClick={() => window.location.assign(buttonUrl)}
           className="mt-2"
         />
       </div>
