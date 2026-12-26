@@ -59,6 +59,9 @@ export default defineConfig({
         atendente: path.resolve(import.meta.dirname, "atendente-de-ia.html"),
         // Idem, para as Automações (src/automacoes).
         automacoes: path.resolve(import.meta.dirname, "automacoes.html"),
+        // Base das páginas de política e termos, que são do app da home (src/politicas).
+        politicas: path.resolve(import.meta.dirname, "politica-de-privacidade.html"),
+        admin: path.resolve(import.meta.dirname, "admin.html"),
         desenvolvimentoWeb: path.resolve(import.meta.dirname, "desenvolvimento-web.html"),
       },
       output: {

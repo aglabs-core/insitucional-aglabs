@@ -90,16 +90,6 @@ export const agentRoles = [
   { icon: "calendar", color: "#b84e2b", title: "Agendamentos", description: "Marca reuniões e consultas, com a agenda integrada no Corporate." },
 ] as const;
 
-/** Agentes e ferramentas mostrados na página original (rag.aglabs.ia.br). */
-export const agentTools = [
-  { name: "Hermes Agent", role: "Agentes de IA" },
-  { name: "OpenClaw", role: "Automação inteligente" },
-  { name: "Claude Code", role: "Agente de programação" },
-  { name: "Claude Cowork", role: "Colaboração com IA" },
-  { name: "Paperclip", role: "Orquestração de agentes" },
-  { name: "n8n", role: "Automação de fluxos" },
-];
-
 export const faq = [
   {
     question: "O que é um atendente de IA para WhatsApp?",

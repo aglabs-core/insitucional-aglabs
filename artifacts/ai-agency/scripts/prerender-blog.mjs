@@ -35,7 +35,7 @@ import rehypeSanitize from "rehype-sanitize";
 import { createClient } from "@supabase/supabase-js";
 
 const SITE_URL = "https://aglabs.ia.br";
-const DEFAULT_IMAGE = `${SITE_URL}/opengraph.jpg`;
+const DEFAULT_IMAGE = `${SITE_URL}/opengraph.jpg?v=2`;
 const LOGO = { "@type": "ImageObject", url: `${SITE_URL}/android-chrome-512x512.png`, width: 512, height: 512 };
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -153,7 +153,7 @@ function upsertTag(html, regex, tag) {
  * as metas, tira do @graph o FAQPage e o ProfessionalService da home (não
  * descrevem esta página) e o <noscript> com o texto da home.
  */
-function pageHead(shell, { title, description, url, image, imageType, imageWidth, imageHeight, type, extra = "" }) {
+function pageHead(shell, { title, description, url, image, imageType, imageWidth, imageHeight, imageAlt, type, extra = "" }) {
   let html = shell;
   html = upsertTag(html, /<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
   html = upsertTag(html, /<meta\s+name="description"[^>]*>/, `<meta name="description" content="${esc(description)}" />`);
@@ -173,6 +173,8 @@ function pageHead(shell, { title, description, url, image, imageType, imageWidth
         (imageType ? `\n    <meta property="og:image:type" content="${imageType}" />` : ""),
     );
   }
+  html = upsertTag(html, /<meta\s+property="og:image:alt"[^>]*>/, `<meta property="og:image:alt" content="${esc(imageAlt)}" />`);
+  html = upsertTag(html, /<meta\s+name="twitter:image:alt"[^>]*>/, `<meta name="twitter:image:alt" content="${esc(imageAlt)}" />`);
   html = upsertTag(html, /<meta\s+name="twitter:card"[^>]*>/, `<meta name="twitter:card" content="summary_large_image" />`);
   html = upsertTag(html, /<meta\s+name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${esc(title)}" />`);
   html = upsertTag(html, /<meta\s+name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${esc(description)}" />`);
@@ -273,6 +275,7 @@ function buildPostPage(shell, post, all) {
     imageType: og?.type,
     imageWidth: og?.width,
     imageHeight: og?.height,
+    imageAlt: post.title,
     type: "article",
     extra,
   });
@@ -339,6 +342,9 @@ function buildIndexPage(shell, posts) {
     description: META.blog.description,
     url,
     image: DEFAULT_IMAGE,
+    imageWidth: 1200,
+    imageHeight: 630,
+    imageAlt: META.blog.title,
     type: "website",
     extra: `    ${ldScript(blog)}\n    ${ldScript(breadcrumb)}\n`,
   });

@@ -5,8 +5,8 @@ import "./index.css";
 declare global {
   interface Window {
     __homeShell?: string;
-    __blogShell?: string;
-    __blogShellPath?: string;
+    __pageShell?: string;
+    __pageShellPath?: string;
     __blogArticle?: { slug: string; html: string };
   }
 }
@@ -20,9 +20,10 @@ if (root.dataset.homeShell === "1" && window.location.pathname === "/") {
   window.__homeShell = root.innerHTML;
 }
 
-if (window.location.pathname.startsWith("/blog") && root.innerHTML.trim()) {
-  window.__blogShell = root.innerHTML;
-  window.__blogShellPath = window.location.pathname;
+// Blog e políticas já chegam com a página pronta no HTML.
+if (window.__homeShell === undefined && root.innerHTML.trim()) {
+  window.__pageShell = root.innerHTML;
+  window.__pageShellPath = window.location.pathname;
   const article = root.querySelector("[data-blog-article-content]");
   const seed = document.getElementById("blog-seed")?.textContent;
   if (article && seed) {

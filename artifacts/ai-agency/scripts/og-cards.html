@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Capas de compartilhamento • 1200 × 630</title>
+<!-- Início e agentes de IA. Para exportar: ver "Capas de compartilhamento" em scripts/README.md. -->
+<style>
+@font-face{font-family:Mona;src:url(../node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2);font-weight:200 900;font-stretch:75% 125%}
+body{margin:0}
+section{position:relative;width:1200px;height:630px;overflow:hidden;color:#fff;font-family:Mona}
+header{position:absolute;top:52px;left:64px;display:flex;align-items:center;gap:7px;font-weight:800;font-size:27px;letter-spacing:-.5px}
+header img{width:54px;filter:brightness(0) invert(1)}
+h1{position:absolute;margin:0;font-stretch:118%;font-weight:700;letter-spacing:-.035em;line-height:1}
+p{position:absolute;margin:0;line-height:1.4;font-size:25px;color:#b9c3d9}
+#inicio{background:#0a0a0c}
+#inicio .disco{position:absolute;width:520px;height:520px;border-radius:50%;background:#1557f5;left:660px;top:70px}
+#inicio .robo{position:absolute;width:560px;left:640px;top:18px}
+#inicio h1{left:64px;top:206px;font-size:92px}
+#inicio p{left:66px;top:432px;width:500px}
+#agentes{background:radial-gradient(70% 90% at 72% 50%,#16306f 0%,#070d1f 62%,#03050b 100%)}
+#agentes h1{left:64px;top:196px;font-size:72px}
+#agentes p{left:66px;top:446px;width:470px}
+#agentes .bot{position:absolute}
+</style>
+<section id="inicio">
+<div class="disco"></div><img class="robo" src="../public/img/hero-home.webp">
+<header><img src="../public/android-chrome-192x192.png">LABS</header>
+<h1>Simples e<br>Inteligente.</h1>
+<p>Agentes de IA, automações e sites para o seu negócio crescer.</p>
+</section>
+<section id="agentes">
+<header><img src="../public/android-chrome-192x192.png">LABS</header>
+<h1>Sua equipe<br>de agentes<br>de IA</h1>
+<p>Atendimento, vendas, marketing, financeiro, RH e operação.</p>
+</section>
+<script>
+const bots=[['orquestrador',770,170,250],['atendente',615,60,175],['marketing',975,55,180],['financeiro',590,330,185],['sdr',1000,300,185],['rh',745,425,170],['dados',925,455,150]]
+for(const [id,x,y,size] of bots){
+ const img=document.createElement('img')
+ img.className='bot';img.src='../public/agentes/'+id+'.webp'
+ img.style.cssText=`left:${x}px;top:${y}px;width:${size}px`
+ document.querySelector('#agentes').append(img)
+}
+</script>
+</html>

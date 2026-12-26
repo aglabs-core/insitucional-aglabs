@@ -54,11 +54,11 @@ function PageLoader() {
       />
     );
   }
-  if (window.__blogShell && window.location.pathname === window.__blogShellPath)
+  if (window.__pageShell && window.location.pathname === window.__pageShellPath)
     return (
       <div
         style={{ display: "contents" }}
-        dangerouslySetInnerHTML={{ __html: window.__blogShell }}
+        dangerouslySetInnerHTML={{ __html: window.__pageShell }}
       />
     );
   return (

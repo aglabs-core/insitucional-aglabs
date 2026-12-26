@@ -1,4 +1,4 @@
-import { agentRoles, agentTools, faq, plans } from "./content";
+import { agentRoles, faq, plans } from "./content";
 import { DemoChat } from "./DemoChat";
 import { MobileMenu } from "./MobileMenu";
 import { Bubble, ButtonLink, Logo, Maia, WhatsAppLink } from "./parts";
@@ -202,12 +202,6 @@ export function Agents() {
         <p>Precisa de um agente para outra tarefa? Ele é feito sob medida no Corporate.</p>
         <ButtonLink outline href="/agentes-de-ia">Ver agentes personalizados</ButtonLink>
       </div>
-      <h3 className="lp-tools-title">Agentes e ferramentas com que trabalhamos</h3>
-      <ul className="lp-tools">
-        {agentTools.map(({ name, role }) => (
-          <li key={name}><strong>{name}</strong><span>{role}</span></li>
-        ))}
-      </ul>
     </section>
   );
 }
