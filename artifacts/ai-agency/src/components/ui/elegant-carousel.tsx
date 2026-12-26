@@ -13,13 +13,13 @@ interface SlideData {
 const slides: SlideData[] = [
   // Três serviços e, por último, os templates, que são produto com venda própria.
   {
-    title: "Atendente de IA",
-    subtitle: "Atendimento no WhatsApp",
+    title: "Agentes de IA corporativos",
+    subtitle: "Atendimento, vendas e processos",
     description:
-      "Um atendente que responde seus clientes no WhatsApp 24 horas por dia, com as informações que você aprovou, e passa para a sua equipe o que não sabe.",
+      "Criamos agentes de IA que atendem clientes, pesquisam contatos, montam relatórios e apoiam processos internos, com as informações, os sistemas e os limites da sua empresa.",
     accent: "#8BA7B8",
     imageUrl: "/img/case-2.webp",
-    link: "/atendente-de-ia",
+    link: "/agentes-de-ia",
   },
   {
     title: "Automações",

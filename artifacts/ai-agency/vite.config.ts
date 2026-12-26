@@ -53,6 +53,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: path.resolve(import.meta.dirname, "index.html"),
+        // Visual da home, com a página inteira no HTML (src/agentes).
+        agentes: path.resolve(import.meta.dirname, "agentes-de-ia.html"),
         // Visual próprio, sem o CSS e o código da home (uma pasta de src por serviço).
         atendente: path.resolve(import.meta.dirname, "atendente-de-ia.html"),
         // Idem, para as Automações (src/automacoes).
