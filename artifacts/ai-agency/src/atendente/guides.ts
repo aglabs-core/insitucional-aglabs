@@ -49,17 +49,19 @@ const clinics: SegmentGuide = {
   label: "Clínicas e consultórios",
   title: "Atendente de IA para clínicas no WhatsApp | AG LABS",
   description:
-    "Atendente de IA que responde pacientes no WhatsApp sobre convênio, preparo e valores, com as informações da clínica. Dúvida de saúde vai para a equipe.",
+    "Atendente de IA que responde pacientes no WhatsApp sobre convênio, preparo e valores. Com a agenda integrada, marca a consulta sozinho.",
   h1: "Atendente de IA para clínicas e consultórios",
-  lead: "Responde no WhatsApp sobre convênio, preparo de exame, valores e endereço, mesmo com a recepção ocupada. Dúvida de saúde vai para a sua equipe.",
+  lead: "Responde no WhatsApp sobre convênio, preparo de exame, valores e endereço, mesmo com a recepção ocupada. Com a agenda integrada, marca e remarca consultas sozinho. Dúvida de saúde vai para a sua equipe.",
   message: "Oi, Maia! Vi a página para clínicas e quero saber mais.",
   chat: {
     name: "Clínica Vida Leve",
     messages: [
       { text: "Preciso de jejum para a glicemia de amanhã?", time: "20:41" },
       { text: "Para a glicemia de jejum, a clínica orienta 8 horas sem comer. Água pode.", time: "20:41", source: "Preparo de exames" },
-      { text: "E o remédio da pressão, tomo normal?", time: "20:42" },
-      { text: "Isso quem orienta é a equipe da clínica. Já encaminhei sua pergunta. Não mude o remédio por conta própria.", time: "20:42" },
+      { text: "E minha consulta de quinta, dá para passar para sexta?", time: "20:42" },
+      { text: "Dá sim. Na sexta tenho 10h40 e 14h. Qual prefere?", time: "20:42", source: "Agenda" },
+      { text: "14h.", time: "20:43" },
+      { text: "Pronto, remarquei para sexta, às 14h. O horário de quinta foi liberado.", time: "20:43" },
     ],
   },
   routing: {
@@ -69,7 +71,7 @@ const clinics: SegmentGuide = {
       { asks: "Vocês atendem o meu convênio?", source: "Lista de convênios e planos aceitos", outcome: "Ele responde" },
       { asks: "Como é o preparo do exame?", source: "Orientações escritas pela clínica", outcome: "Ele responde" },
       { asks: "Quanto custa a consulta particular?", source: "Tabela de valores", outcome: "Ele responde" },
-      { asks: "Preciso remarcar minha consulta.", source: "Nome, contato e horário preferido", outcome: "A recepção confirma", team: true },
+      { asks: "Preciso remarcar minha consulta.", source: "Agenda integrada, no Corporate", outcome: "Ele remarca" },
       { asks: "Meu exame deu alterado. É grave?", source: "Não busca resposta", outcome: "A equipe responde", team: true },
       { asks: "Estou passando mal agora.", source: "Aviso de urgência definido pela clínica", outcome: "Avisa e chama a equipe", team: true },
     ],
@@ -102,13 +104,13 @@ const clinics: SegmentGuide = {
   },
   plan: {
     name: "Pro",
-    why: "Responde pelos documentos da clínica: convênios, preparos e valores. O pedido de horário fica registrado, e a recepção confirma.",
-    upgrade: "Para o atendente consultar a agenda e marcar o horário, é preciso integrar o sistema da clínica. Isso é do Corporate e depende do sistema usado.",
+    why: "Responde pelos documentos da clínica: convênios, preparos e valores. O pedido de horário chega registrado para a recepção.",
+    upgrade: "No Corporate, ele consulta a agenda, marca, remarca e confirma a consulta sozinho. O diagnóstico verifica se o sistema da clínica permite a integração.",
   },
   faq: [
     {
       question: "O atendente de IA marca consulta sozinho?",
-      answer: "Só no plano Corporate, com a agenda da clínica integrada e depois de avaliar se o sistema permite. No Start e no Pro, ele registra o pedido e a recepção confirma o horário.",
+      answer: "Marca, no Corporate. Com a agenda da clínica integrada, ele mostra os horários livres, marca, remarca e confirma sem passar pela recepção. O diagnóstico verifica se o sistema permite. O Start e o Pro não têm agenda: neles, o pedido de horário fica registrado para a recepção.",
     },
     {
       question: "Ele pode dar orientação médica?",
@@ -127,17 +129,19 @@ const stores: SegmentGuide = {
   label: "Lojas",
   title: "Atendente de IA para lojas no WhatsApp | AG LABS",
   description:
-    "Atendente de IA que responde clientes da loja no WhatsApp sobre preço, troca, entrega e pagamento. Reclamação e negociação vão para a equipe.",
+    "Atendente de IA que responde clientes da loja no WhatsApp sobre preço, troca e entrega. Com pedidos e pagamentos integrados, fecha a venda na conversa.",
   h1: "Atendente de IA para lojas que vendem pelo WhatsApp",
-  lead: "Responde sobre preço, troca, entrega e pagamento enquanto você atende no balcão. Reclamação, desconto e venda para fechar vão para a sua equipe.",
+  lead: "Responde sobre preço, troca, entrega e pagamento enquanto você atende no balcão. Com pedidos e pagamentos integrados, fecha a venda na própria conversa. Desconto e reclamação vão para a sua equipe.",
   message: "Oi, Maia! Vi a página para lojas e quero saber mais.",
   chat: {
     name: "Loja Trama",
     messages: [
       { text: "Vocês entregam no Jardim América?", time: "13:22" },
       { text: "Entregamos sim. A taxa é R$ 12, e pedido feito até as 15h sai no mesmo dia.", time: "13:22", source: "Entrega e taxas" },
-      { text: "Levando três peças tem desconto?", time: "13:23" },
-      { text: "Desconto quem combina é a vendedora. Já passei seu contato e as três peças para ela.", time: "13:23" },
+      { text: "Então quero o vestido azul, tamanho M.", time: "13:23" },
+      { text: "Tenho o M. Com a entrega, fica R$ 141. Vou mandar o Pix copia e cola, tudo bem?", time: "13:23", source: "Estoque" },
+      { text: "Paguei.", time: "13:25" },
+      { text: "Pagamento confirmado! Seu pedido sai hoje para o Jardim América.", time: "13:25", source: "Conta da loja" },
     ],
   },
   routing: {
@@ -147,7 +151,8 @@ const stores: SegmentGuide = {
       { asks: "Posso trocar se não servir?", source: "Política de trocas", outcome: "Ele responde" },
       { asks: "Entrega no meu bairro? Quanto é?", source: "Bairros, taxas e prazos", outcome: "Ele responde" },
       { asks: "Parcela em quantas vezes?", source: "Condições de pagamento", outcome: "Ele responde" },
-      { asks: "Tem esse no tamanho M?", source: "Estoque, se houver integração", outcome: "A equipe confirma sem integração", team: true },
+      { asks: "Tem esse no tamanho M?", source: "Estoque integrado, no Corporate", outcome: "Ele responde" },
+      { asks: "Quero comprar. Como pago?", source: "Pedidos e pagamentos, no Corporate", outcome: "Ele fecha o pedido" },
       { asks: "Faz um desconto?", source: "Regra de negociação da loja", outcome: "A vendedora responde", team: true },
       { asks: "Chegou com defeito.", source: "Nome, pedido e foto, se você quiser", outcome: "A equipe assume", team: true },
     ],
@@ -180,16 +185,16 @@ const stores: SegmentGuide = {
   plan: {
     name: "Pro",
     why: "Serve para a loja com algumas dezenas de itens e preço que muda pouco. As respostas saem da sua lista e das suas políticas.",
-    upgrade: "Catálogo com centenas de itens, consulta de estoque ou pedido montado na conversa pedem integração, que é do Corporate.",
+    upgrade: "Catálogo com centenas de itens, consulta de estoque, pedido montado na conversa e confirmação de pagamento entram no Corporate, com a integração do seu sistema.",
   },
   faq: [
     {
       question: "O atendente de IA consulta o estoque da loja?",
-      answer: "Só com integração, no plano Corporate, e depois de avaliar o sistema ou a planilha que a loja usa. Sem integração, ele registra o produto procurado e a equipe confirma se tem.",
+      answer: "Consulta, no Corporate, com o sistema ou a planilha da loja integrados. O diagnóstico verifica se a integração é possível. No Start e no Pro, ele registra o produto procurado para a equipe.",
     },
     {
       question: "Ele fecha a venda e recebe o pagamento?",
-      answer: "Nos planos Start e Pro, não: ele tira a dúvida e passa o cliente para a equipe fechar. Pedido e pagamento na conversa são integrações do Corporate, definidas em proposta.",
+      answer: "Sim, no Corporate. Ele monta o pedido na conversa, envia o Pix, confere se o valor caiu e libera o pedido, sem esperar a equipe. No Start e no Pro, ele tira a dúvida e passa o cliente para a equipe fechar.",
     },
     {
       question: "E quando o preço muda?",
@@ -224,7 +229,7 @@ const accounting: SegmentGuide = {
       { asks: "Quais documentos preciso para abrir empresa?", source: "Checklist do escritório", outcome: "Ele responde" },
       { asks: "Até quando envio a folha de ponto?", source: "Calendário de envios", outcome: "Ele responde" },
       { asks: "Como emito a nota no portal?", source: "Passo a passo escrito por vocês", outcome: "Ele responde" },
-      { asks: "Perdi a guia, manda de novo?", source: "Nome, empresa e guia pedida", outcome: "A equipe envia", team: true },
+      { asks: "Perdi a guia, manda de novo?", source: "Sistema integrado, no Corporate", outcome: "Ele confere quem pede e envia" },
       { asks: "Quanto vou pagar de imposto?", source: "Não busca resposta", outcome: "O contador responde", team: true },
       { asks: "Quero demitir um funcionário.", source: "Nome, empresa e contato", outcome: "O departamento pessoal assume", team: true },
     ],
@@ -245,7 +250,7 @@ const accounting: SegmentGuide = {
     items: [
       {
         title: "O número de telefone não prova quem é",
-        text: "Guia, folha e balanço são dados do cliente. O caminho mais seguro é o atendente registrar o pedido e a equipe conferir a pessoa antes de enviar qualquer documento.",
+        text: "Guia, folha e balanço são dados do cliente. Antes de enviar qualquer um deles, o atendente precisa confirmar quem está pedindo, com a regra que o escritório definir. Sem essa regra, ele registra o pedido e a equipe envia.",
       },
       {
         title: "Prazo e regra mudam",
@@ -256,12 +261,12 @@ const accounting: SegmentGuide = {
   plan: {
     name: "Pro",
     why: "Lê checklists, calendário e passo a passo do escritório e responde por eles. O que foge disso chega ao setor com o pedido já explicado.",
-    upgrade: "Buscar guia no sistema contábil ou abrir chamado em outra ferramenta exige integração. É projeto para o Corporate, depois de avaliar o sistema.",
+    upgrade: "No Corporate, ele busca a guia no sistema contábil, envia ao cliente e abre chamado em outra ferramenta. O diagnóstico verifica o que o seu sistema permite.",
   },
   faq: [
     {
       question: "O atendente de IA envia guias e documentos?",
-      answer: "Nos planos Start e Pro, ele registra o pedido e a equipe envia. Buscar o arquivo em outro sistema exige integração, avaliada no Corporate com regras para confirmar quem está pedindo.",
+      answer: "Envia, no Corporate, com o sistema do escritório integrado e uma regra para confirmar quem está pedindo. O diagnóstico verifica se a integração é possível. No Start e no Pro, ele registra o pedido e a equipe envia.",
     },
     {
       question: "Ele responde dúvida de imposto?",

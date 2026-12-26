@@ -55,7 +55,7 @@ function GuideHero({ guide }: { guide: Guide }) {
                 {keepPrice(message.text)}
               </Bubble>
             ))}
-            <figcaption>Negócio e conversa de exemplo.</figcaption>
+            <figcaption>Negócio e conversa de exemplo. Agenda, estoque, pedidos e pagamentos são integrados no Corporate.</figcaption>
           </figure>
         ) : (
           <Receipt />

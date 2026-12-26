@@ -84,7 +84,7 @@ export function serviceStructuredData() {
         isPartOf: WEBSITE,
         about: SERVICE,
         inLanguage: "pt-BR",
-        primaryImageOfPage: `${SITE_URL}/atendente/opengraph.jpg`,
+        primaryImageOfPage: `${SITE_URL}/atendente/opengraph.jpg?v=2`,
       },
       {
         "@type": "Service",
@@ -95,7 +95,7 @@ export function serviceStructuredData() {
         provider: ORGANIZATION,
         areaServed: { "@type": "Country", name: "Brasil" },
         description:
-          "Responde pelo WhatsApp 24 horas por dia com base nas informações aprovadas do negócio, registra nome e contato e encaminha para a equipe o que não encontra na base.",
+          "Responde pelo WhatsApp 24 horas por dia com base nas informações aprovadas do negócio, registra nome e contato e, no plano Corporate, agenda, monta pedidos e confirma pagamentos.",
         offers: plans.map((plan) => ({
           "@type": "Offer",
           name: `Plano ${plan.name}`,

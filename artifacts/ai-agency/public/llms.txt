@@ -11,6 +11,7 @@ Slogan: "IA aplicada — agentes, automações e sistemas para negócios em esca
 - Agentes de IA para empresas, um agente ou uma equipe, por proposta: https://aglabs.ia.br/agentes-de-ia
   - Cargos em seis áreas: atendimento, vendas, marketing, financeiro, pessoas e operação, além de agentes sob medida
 - Atendente de IA para WhatsApp, com planos a partir de R$ 147 por mês: https://aglabs.ia.br/atendente-de-ia
+  - No Corporate, com os sistemas integrados, também agenda, monta pedidos e confirma pagamentos na conversa
   - Para clínicas e consultórios: https://aglabs.ia.br/atendente-de-ia/clinicas
   - Para lojas: https://aglabs.ia.br/atendente-de-ia/lojas
   - Para escritórios de contabilidade: https://aglabs.ia.br/atendente-de-ia/contabilidade
