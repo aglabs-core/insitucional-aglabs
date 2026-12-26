@@ -15,11 +15,12 @@ export default defineConfig({
     react(),
     tailwindcss(),
     {
-      // No desenvolvimento, as páginas do Atendente usam a entrada própria.
-      name: "atendente-dev",
+      // No desenvolvimento, as páginas de cada serviço usam a entrada própria.
+      name: "servicos-dev",
       configureServer(server) {
         server.middlewares.use((req, _res, next) => {
           if (/^\/atendente-de-ia\/[\w-]+\/?(\?|$)/.test(req.url ?? "")) req.url = "/atendente-de-ia.html";
+          if (/^\/desenvolvimento-web\/portfolio(\/[\w-]+)?\/?(\?|$)/.test(req.url ?? "")) req.url = "/desenvolvimento-web.html";
           next();
         });
       },
@@ -51,8 +52,9 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: path.resolve(import.meta.dirname, "index.html"),
-        // Visual próprio, sem o CSS e o código da home (src/atendente).
+        // Visual próprio, sem o CSS e o código da home (uma pasta de src por serviço).
         atendente: path.resolve(import.meta.dirname, "atendente-de-ia.html"),
+        desenvolvimentoWeb: path.resolve(import.meta.dirname, "desenvolvimento-web.html"),
       },
       output: {
         manualChunks(id) {

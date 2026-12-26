@@ -7,7 +7,7 @@ import { guides } from "./guides";
 import ServicePage from "./service-page";
 import { guideStructuredData, serviceStructuredData } from "./structured-data";
 
-// Usado só no build (scripts/atendente-shell.mjs): HTML completo de cada
+// Usado só no build (scripts/service-shell.mjs): HTML completo de cada
 // página, para quem não executa JavaScript ler planos e dúvidas.
 
 interface PageSeo {

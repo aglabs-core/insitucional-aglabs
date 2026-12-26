@@ -1,0 +1,6 @@
+@import "tailwindcss" source(none);
+@source "./";
+@import "./base.css";
+@import "./BioCarousel.css";
+@import "./portfolio.css";
+@import "./study.css";
