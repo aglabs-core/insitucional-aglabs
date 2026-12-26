@@ -80,6 +80,26 @@ export const plans: Plan[] = [
   },
 ];
 
+/** Funções que um agente pode assumir na empresa. O atendimento é uma delas. */
+export const agentRoles = [
+  { icon: "chat", color: "#0f7a55", title: "Atendimento ao cliente", description: "Responde políticas, prazos e dúvidas frequentes." },
+  { icon: "tool", color: "#1777b8", title: "Suporte técnico", description: "Consulta os manuais e ajuda a resolver o problema." },
+  { icon: "file", color: "#43209f", title: "Equipe comercial", description: "Explica contratos e condições na hora da negociação." },
+  { icon: "team", color: "#8a5a12", title: "Colaboradores internos", description: "Tira as dúvidas rápidas da equipe no dia a dia." },
+  { icon: "cart", color: "#a83244", title: "E-commerce", description: "Informa sobre produtos, trocas e entregas." },
+  { icon: "calendar", color: "#b84e2b", title: "Agendamentos", description: "Marca reuniões e consultas, com a agenda integrada no Corporate." },
+] as const;
+
+/** Agentes e ferramentas mostrados na página original (rag.aglabs.ia.br). */
+export const agentTools = [
+  { name: "Hermes Agent", role: "Agentes de IA" },
+  { name: "OpenClaw", role: "Automação inteligente" },
+  { name: "Claude Code", role: "Agente de programação" },
+  { name: "Claude Cowork", role: "Colaboração com IA" },
+  { name: "Paperclip", role: "Orquestração de agentes" },
+  { name: "n8n", role: "Automação de fluxos" },
+];
+
 export const faq = [
   {
     question: "O que é um atendente de IA para WhatsApp?",

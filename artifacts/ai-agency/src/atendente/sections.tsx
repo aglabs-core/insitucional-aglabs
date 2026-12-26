@@ -1,4 +1,4 @@
-import { faq, plans } from "./content";
+import { agentRoles, agentTools, faq, plans } from "./content";
 import { DemoChat } from "./DemoChat";
 import { MobileMenu } from "./MobileMenu";
 import { Bubble, ButtonLink, Logo, Maia, WhatsAppLink } from "./parts";
@@ -7,6 +7,7 @@ import { ShopScene } from "./ShopScene";
 export const navLinks = [
   { label: "Demonstração", href: "#demo" },
   { label: "Como funciona", href: "#como" },
+  { label: "Agentes", href: "#agentes" },
   { label: "Planos", href: "#planos" },
   { label: "Dúvidas", href: "#duvidas" },
 ];
@@ -166,6 +167,51 @@ export function Limits() {
   );
 }
 
+const roleIcons: Record<(typeof agentRoles)[number]["icon"], string> = {
+  chat: "M4 5h16v11H10l-4 4v-4H4z",
+  tool: "M14.5 6.5a4 4 0 0 1 5-1l-2.7 2.7 1.5 1.5L21 7a4 4 0 0 1-5.6 5L8 19.4 4.6 16l7.4-7.4a4 4 0 0 1 2.5-2.1z",
+  file: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",
+  team: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 4.500a3.500 3.500 0 0 1 0 6M18 14.500c2.200.8 3.500 2.600 3.500 5.500",
+  cart: "M3 4h3l2.500 11h9L20 7.500H7M9.500 20h.01M17 20h.01",
+  calendar: "M4 6h16v14H4zM4 10.500h16M8 3v4M16 3v4M9 15l2 2 4-4",
+};
+
+export function Agents() {
+  return (
+    <section id="agentes" className="lp-wrap lp-section">
+      <div className="lp-heading">
+        <h2>Agentes para cada parte da empresa</h2>
+        <p>O atendente do WhatsApp é um deles. Um agente que conhece os documentos do seu negócio também ajuda aqui.</p>
+      </div>
+      <ul className="lp-agents">
+        {agentRoles.map(({ icon, color, title, description }) => (
+          <li key={title}>
+            <span className="lp-avatar" style={{ background: color }}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d={roleIcons[icon]} />
+              </svg>
+            </span>
+            <div>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div className="lp-agents-custom">
+        <p>Precisa de um agente para outra tarefa? Ele é feito sob medida no Corporate.</p>
+        <ButtonLink outline href="/agentes-de-ia">Ver agentes personalizados</ButtonLink>
+      </div>
+      <h3 className="lp-tools-title">Agentes e ferramentas com que trabalhamos</h3>
+      <ul className="lp-tools">
+        {agentTools.map(({ name, role }) => (
+          <li key={name}><strong>{name}</strong><span>{role}</span></li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function Plans() {
   return (
     <section id="planos" className="lp-wrap lp-section">
@@ -280,7 +326,7 @@ export function Footer() {
           <a href="/atendente-de-ia/lojas">Para lojas</a>
           <a href="/atendente-de-ia/contabilidade">Para contabilidade</a>
           <a href="/atendente-de-ia/quanto-custa">Quanto custa</a>
-          <a href="/agentes-de-ia">Outros agentes de IA</a>
+          <a href="/agentes-de-ia">Agentes personalizados</a>
           <a href="/">Site da AG LABS</a>
           <a href="https://aglabs.app.br/">App AGLabs</a>
           <a href="https://www.instagram.com/ag_labs/">Instagram</a>
