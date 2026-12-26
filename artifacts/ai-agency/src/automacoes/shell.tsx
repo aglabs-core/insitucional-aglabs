@@ -16,7 +16,7 @@ interface PageSeo {
 
 function renderPage(path: string, { title, description }: PageSeo, page: ReactNode, structuredData: object) {
   const url = `${SITE_URL}${path}`;
-  const image = `${SITE_URL}/automacoes/opengraph.jpg`;
+  const image = `${SITE_URL}/automacoes/opengraph.jpg?v=2`;
   const head = renderToStaticMarkup(
     <>
       <title>{title}</title>

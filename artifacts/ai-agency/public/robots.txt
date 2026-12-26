@@ -4,7 +4,6 @@
 # Regra geral
 User-agent: *
 Allow: /
-Disallow: /admin
 
 # Motores de IA / LLM crawlers — liberados explicitamente
 # (queremos aparecer e ser citados por GPT, Claude, Gemini, Perplexity etc.)

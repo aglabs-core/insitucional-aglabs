@@ -17,7 +17,7 @@ export const SITE_URL = "https://aglabs.ia.br";
 // Absoluta de propósito: og:image precisa de URL completa, senão as prévias
 // de link não resolvem. O arquivo já existia em public/ sem ninguém usar,
 // enquanto as tags apontavam para um bucket de terceiro.
-const DEFAULT_IMAGE = `${SITE_URL}/opengraph.jpg`;
+const DEFAULT_IMAGE = `${SITE_URL}/opengraph.jpg?v=2`;
 
 type JsonLd = Record<string, unknown> | Record<string, unknown>[];
 
@@ -68,7 +68,7 @@ export function Seo({
 
     document.title = title;
     if (description) setMeta("name", "description", description);
-    setMeta("name", "robots", noindex ? "noindex, nofollow" : "index, follow");
+    setMeta("name", "robots", noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
     setLink("canonical", url);
 
     setMeta("property", "og:title", title);

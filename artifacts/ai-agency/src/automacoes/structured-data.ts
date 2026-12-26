@@ -21,7 +21,7 @@ function webPage(url: string, seo: { title: string; description: string }) {
     isPartOf: { "@id": `${SITE_URL}/#website` },
     about: SERVICE,
     inLanguage: "pt-BR",
-    primaryImageOfPage: `${SITE_URL}/automacoes/opengraph.jpg`,
+    primaryImageOfPage: `${SITE_URL}/automacoes/opengraph.jpg?v=2`,
   };
 }
 

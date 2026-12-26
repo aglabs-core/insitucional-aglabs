@@ -18,7 +18,7 @@ export interface PageSeo {
 
 export const serviceSeo: PageSeo = {
   path: SERVICE_PATH,
-  title: "AG LABS — Sites com identidade, feitos para o seu negócio",
+  title: "Criação de sites e landing pages para empresas | AG LABS",
   description:
     "Sites institucionais, landing pages e lojas online com design e conteúdo sob medida. Conheça nossos projetos e peça um orçamento rápido pelo WhatsApp.",
   type: "website",
@@ -53,7 +53,7 @@ export const studySeo = studies.map((study) => ({
     title: `${study.title} — ${study.topic} | AG LABS`,
     description: study.summary,
     type: "article",
-    image: { path: study.cover, alt: `Página inicial do ${study.title}`, width: 1440, height: 900 },
+    image: { path: `${SERVICE_PATH}/images/og-${study.id}.jpg`, alt: `Página inicial do ${study.title}`, width: 1200, height: 630 },
     preload: study.cover,
   } satisfies PageSeo,
 }));

@@ -83,8 +83,8 @@ const HomePage = () => {
   return (
     <>
       <Seo
-        title="AG LABS Intelligence | IA estratégica para negócios em escala"
-        description="Agentes de IA, automação de processos e websites de alto desempenho para escalar o seu negócio — inteligência artificial aplicada, do atendimento à operação."
+        title="Agentes de IA, automações e sites para empresas | AG LABS"
+        description="A AG LABS cria agentes de IA, automações de processos, sites e sistemas para empresas de todo o Brasil. Conheça os serviços e peça uma proposta pelo WhatsApp."
         path="/"
       />
       <HomeHero />

@@ -1,0 +1,43 @@
+/* Visual próprio da página de agentes. A Mona Sans tem eixo de largura: os
+   títulos usam a versão expandida e o texto corrido, a normal. */
+@import "@fontsource-variable/mona-sans/wdth.css";
+
+.agents {
+  --app-font-sans: "Mona Sans Variable", "Inter", sans-serif;
+  font-family: var(--app-font-sans);
+  font-stretch: 100%;
+}
+
+.agents .display {
+  font-stretch: 118%;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.agents .hero-title { font-size: clamp(2.5rem, 6vw, 5.5rem); line-height: 0.98; }
+.agents .display-xl { font-size: clamp(2rem, 4vw, 3.5rem); }
+.agents .display-lg { font-size: clamp(1.625rem, 2.8vw, 2.375rem); }
+
+/* Fundo dos cartões de cargo: escurece quando o cargo entra na equipe. */
+.agents .studio { background: radial-gradient(90% 80% at 50% 35%, #fff 0%, #dbe3f0 100%); }
+.agents .studio-on { background: radial-gradient(90% 80% at 50% 35%, #26365f 0%, #0b1020 100%); }
+
+/* As fitas do personagem às vezes deixam um fio na borda da tela de desenho. */
+.agents [data-alive] canvas { clip-path: inset(2px); }
+
+.agents .orbit { animation: agents-orbit 90s linear infinite; }
+.agents .orbit-back { animation-direction: reverse; animation-duration: 70s; }
+.agents .drift { animation: agents-drift 9s ease-in-out infinite alternate; }
+@keyframes agents-orbit { to { transform: rotate(360deg); } }
+@keyframes agents-drift { from { transform: translateX(-1.25rem); } to { transform: translateX(1.75rem); } }
+
+.agents .portrait .bot { transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (hover: hover) {
+  .agents .portrait:hover .bot { transform: translateY(-0.25rem) scale(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agents .orbit, .agents .drift { animation: none; }
+  .agents .portrait .bot { transition: none; }
+}

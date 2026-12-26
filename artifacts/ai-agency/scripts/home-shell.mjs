@@ -4,13 +4,12 @@
  * O site é um SPA: sem isto, "/" chega com o #root vazio e nada aparece até o
  * JavaScript rodar. Aqui o topo (HomeHero) é renderizado com
  * renderToStaticMarkup e gravado no dist/index.html. As outras rotas do app
- * recebem uma cópia do HTML vazio (<rota>.html, que o Cloudflare Pages serve
- * sem a extensão) para não mostrarem o topo da home antes de montar.
+ * têm HTML próprio: blog (prerender-blog), políticas (service-shell) e admin.
  *
  * Roda depois do prerender-blog, que usa o dist/index.html vazio como base.
  */
 import { build } from "vite";
-import { readFileSync, writeFileSync, existsSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, rmSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -18,7 +17,6 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
 const DIST = resolve(ROOT, "dist");
 const SSR_DIR = resolve(ROOT, "dist-ssr");
-const APP_ROUTES = ["blog", "politica-de-privacidade", "termos-de-uso", "admin"];
 const EMPTY_ROOT = '<div id="root"></div>';
 
 const result = await build({
@@ -47,10 +45,6 @@ const indexPath = resolve(DIST, "index.html");
 const index = readFileSync(indexPath, "utf8");
 if (!index.includes(EMPTY_ROOT)) throw new Error(`[home-shell] index.html sem ${EMPTY_ROOT}`);
 
-for (const route of APP_ROUTES) {
-  const file = resolve(DIST, `${route}.html`);
-  if (!existsSync(file)) writeFileSync(file, index, "utf8");
-}
 // Só a home recebe o topo. Preserve o conteúdo sem JS e o HTML das demais rotas.
 const home = index
   .replace(/(<noscript>\s*<main>\s*)<h1>([^<]+)<\/h1>/, "$1<h2>$2</h2>")

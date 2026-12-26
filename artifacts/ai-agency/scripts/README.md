@@ -91,3 +91,14 @@ sem puxar de volta um visitante que já começou a interagir. Assim, links do bl
 `/#projetos-personalizados` alcançam o bloco indicado. Alterações posteriores do
 fragmento usam o mesmo tratamento; fragmentos inválidos ou sem destino não
 interrompem a navegação.
+
+## Metadados e capas de compartilhamento
+
+`check-metadata.mjs` fecha o build: toda página indexável precisa de título e
+descrição únicos, canônica própria, Open Graph e Twitter completos, imagem existente,
+um só `<h1>` e lugar no sitemap. Página interna leva `noindex` (ver `admin.html`).
+
+As capas da home e de `/agentes-de-ia` estão em `og-cards.html`. Abra no Chrome a
+1200 px de largura, escala 1, espere as fontes e exporte cada `<section>` (1200 × 630)
+em JPEG para `public/opengraph.jpg` e `public/agentes/opengraph.jpg`. Ao trocar uma
+imagem, mude o `?v=` do endereço: as redes guardam a versão antiga.

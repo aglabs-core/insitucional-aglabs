@@ -59,7 +59,7 @@ const sitemapPath = resolve(DIST, "sitemap.xml");
 const sitemap = readFileSync(sitemapPath, "utf8");
 if (!sitemap.includes("</urlset>")) throw new Error(`[${page}] sitemap.xml inválido`);
 const urls = pages
-  .map(({ url, lastmod }) => `  <url>\n    <loc>${url}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>\n`)
+  .map(({ url, lastmod }) => `  <url>\n    <loc>${url}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ""}  </url>\n`)
   .join("");
 writeFileSync(sitemapPath, sitemap.replace("</urlset>", () => `${urls}</urlset>`), "utf8");
 rmSync(SSR_DIR, { recursive: true, force: true });
