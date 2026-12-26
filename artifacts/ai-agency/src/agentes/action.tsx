@@ -23,7 +23,7 @@ function Card({ title, text, className = "", children }: { title: string; text: 
 // Dois arcos que giram em sentidos contrários; só o topo aparece no cartão.
 const ORBITS = [
   { size: "size-[46rem]", turn: "orbit", items: [MessageCircle, "atendente", CalendarDays, Mail, "social", Phone, ShoppingCart, "financeiro", Table2, MessageCircle, "sdr", CalendarDays, Mail, "interno"] },
-  { size: "size-[31rem]", turn: "orbit orbit-back", items: [CreditCard, "estoque", FileText, Users, "acompanhamento", BarChart3, CreditCard, "projetos", FileText] },
+  { size: "size-[31rem]", turn: "orbit orbit-back", items: [CreditCard, "estoque", FileText, Users, "marketplace", BarChart3, CreditCard, "projetos", FileText] },
 ];
 
 function Orbits() {

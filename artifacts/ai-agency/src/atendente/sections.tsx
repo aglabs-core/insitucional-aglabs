@@ -212,7 +212,7 @@ export function Plans() {
       <div className="lp-heading">
         <h2>Planos do atendente de IA</h2>
         <p>
-          Comece pequeno e evolua conforme a necessidade. Suporte, manutenção e limites de uso são definidos na
+          A AG LABS monta, testa e entrega o atendente funcionando. Suporte, manutenção e limites de uso são definidos na
           contratação.
         </p>
       </div>
@@ -244,6 +244,14 @@ export function Plans() {
             </WhatsAppLink>
           </article>
         ))}
+        <aside className="lp-plan-self">
+          <h3>Prefere configurar sozinho?</h3>
+          <p>
+            No Tom CRM, sua equipe atende o WhatsApp em um só lugar. O CRM é grátis. Com a IA que responde os clientes,
+            custa R$&nbsp;149 por mês, e você mesmo cadastra as informações.
+          </p>
+          <a href="https://tom.aglabs.ia.br/">Conhecer o Tom CRM</a>
+        </aside>
       </div>
       <p className="lp-plans-note">
         Antes do pagamento, nossa equipe confirma o escopo, as integrações, o prazo e as condições de cobrança e

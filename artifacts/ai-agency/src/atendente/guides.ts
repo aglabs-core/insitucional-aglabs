@@ -185,16 +185,16 @@ const stores: SegmentGuide = {
   plan: {
     name: "Pro",
     why: "Serve para a loja com algumas dezenas de itens e preço que muda pouco. As respostas saem da sua lista e das suas políticas.",
-    upgrade: "Catálogo com centenas de itens, consulta de estoque, pedido montado na conversa e confirmação de pagamento entram no Corporate, com a integração do seu sistema.",
+    upgrade: "Catálogo com centenas de itens, consulta de estoque, pedido montado na conversa e confirmação de pagamento entram no Corporate, com a integração do seu sistema. O módulo de pagamentos é somado à parte.",
   },
   faq: [
     {
       question: "O atendente de IA consulta o estoque da loja?",
-      answer: "Consulta, no Corporate, com o sistema ou a planilha da loja integrados. O diagnóstico verifica se a integração é possível. No Start e no Pro, ele registra o produto procurado para a equipe.",
+      answer: "Consulta, no Corporate, com o sistema ou a planilha da loja integrados. O diagnóstico verifica se a integração é possível. No Pro, ele registra o produto procurado para a equipe.",
     },
     {
       question: "Ele fecha a venda e recebe o pagamento?",
-      answer: "Sim, no Corporate. Ele monta o pedido na conversa, envia o Pix, confere se o valor caiu e libera o pedido, sem esperar a equipe. No Start e no Pro, ele tira a dúvida e passa o cliente para a equipe fechar.",
+      answer: "Sim, no Corporate. Ele monta o pedido na conversa, envia o Pix, confere se o valor caiu e libera o pedido, sem esperar a equipe. No Pro, ele tira a dúvida e passa o cliente para a equipe fechar.",
     },
     {
       question: "E quando o preço muda?",
@@ -266,7 +266,7 @@ const accounting: SegmentGuide = {
   faq: [
     {
       question: "O atendente de IA envia guias e documentos?",
-      answer: "Envia, no Corporate, com o sistema do escritório integrado e uma regra para confirmar quem está pedindo. O diagnóstico verifica se a integração é possível. No Start e no Pro, ele registra o pedido e a equipe envia.",
+      answer: "Envia, no Corporate, com o sistema do escritório integrado e uma regra para confirmar quem está pedindo. O diagnóstico verifica se a integração é possível. No Pro, ele registra o pedido e a equipe envia.",
     },
     {
       question: "Ele responde dúvida de imposto?",
@@ -285,9 +285,9 @@ const cost: CostGuide = {
   label: "Quanto custa",
   title: "Quanto custa um atendente de IA para WhatsApp | AG LABS",
   description:
-    "Mensalidade a partir de R$ 147, implantação, uso da IA e tarifa da Meta, com uma conta de exemplo e valor confirmado em proposta.",
+    "Mensalidade a partir de R$ 297, implantação, uso da IA e tarifa da Meta, com uma conta de exemplo e valor confirmado em proposta.",
   h1: "Quanto custa um atendente de IA para WhatsApp",
-  lead: "Na AG LABS, a mensalidade começa em R$ 147. A conta completa tem mais duas partes, pagas direto aos fornecedores: o uso da inteligência artificial e, na API oficial, as mensagens da Meta.",
+  lead: "Na AG LABS, a mensalidade começa em R$ 297. A conta completa tem mais duas partes, pagas direto aos fornecedores: o uso da inteligência artificial e, na API oficial, as mensagens da Meta.",
   message: "Oi, Maia! Vi a página de custos e quero uma estimativa.",
   faq: [
     {
@@ -304,7 +304,7 @@ const cost: CostGuide = {
     },
     {
       question: "Quando a integração muda o preço?",
-      answer: "O módulo de agenda, no próprio painel, soma R$ 97 por mês ao Pro, com implantação a partir de R$ 197. Pedidos, pagamentos, estoque e agenda em outro sistema entram no Corporate, que inclui 1 agente e até 2 módulos. Ele parte de R$ 597 por mês, com implantação a partir de R$ 397. A equipe confirma o valor final na proposta.",
+      answer: "O módulo de agenda, no próprio painel, soma R$ 97 por mês ao Pro, com implantação a partir de R$ 197. Pedidos, pagamentos, estoque e agenda em outro sistema entram no Corporate, que inclui 1 agente e até 2 módulos. Ele parte de R$ 597 por mês, com implantação a partir de R$ 397. O módulo de pagamentos é somado à parte: R$ 197 por mês, com implantação a partir de R$ 497. A equipe confirma o valor final na proposta.",
     },
   ],
 };

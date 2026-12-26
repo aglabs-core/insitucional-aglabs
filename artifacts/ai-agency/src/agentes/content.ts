@@ -38,20 +38,11 @@ export const roles: AgentRole[] = [
       { id: "catalogo", title: "Catálogo na conversa", description: "Mostra os produtos em carrossel, com foto e descrição." },
       { id: "agenda", title: "Agenda", description: "Consulta os horários livres e marca o compromisso." },
       { id: "pedidos", title: "Pedidos", description: "Monta o pedido na conversa, confirma com o cliente e registra no seu sistema." },
-      { id: "pagamentos", title: "Confirmação de pagamento", description: "Confere no banco se o valor caiu e libera o pedido para a produção." },
+      { id: "chamados", title: "Suporte com chamados", description: "Consulta o cadastro do cliente, abre o chamado e avisa o prazo até resolver." },
+      { id: "satisfacao", title: "Pesquisa de satisfação", description: "Pergunta como foi o atendimento e reúne as respostas." },
+      { id: "pagamentos", title: "Pagamentos", description: "Envia o Pix, confirma com o provedor e libera o pedido. É somado à parte dos módulos inclusos." },
     ],
     link: { label: "Só precisa responder no WhatsApp? Veja os planos", href: "/atendente-de-ia#planos" },
-  },
-  {
-    id: "suporte",
-    area: "Atendimento",
-    title: "Suporte ao cliente",
-    description: "Resolve dúvidas de quem já comprou e acompanha cada chamado.",
-    included: ["Registro do chamado", "Solução com a informação que você aprovou", "Aviso de prazo"],
-    approval: "O caso que não tem resposta na base.",
-    modules: [
-      { id: "satisfacao", title: "Pesquisa de satisfação", description: "Pergunta como foi o atendimento e reúne as respostas." },
-    ],
   },
   {
     id: "telefone",
@@ -68,12 +59,13 @@ export const roles: AgentRole[] = [
     id: "sdr",
     area: "Comercial",
     title: "Vendedor (SDR)",
-    description: "Qualifica o interessado e entrega o contato pronto para o seu vendedor.",
-    included: ["Perguntas para entender a necessidade", "Contato qualificado no CRM"],
-    approval: "Negociação e fechamento.",
+    description: "Qualifica quem chega, retoma propostas sem resposta e entrega o contato pronto para o seu vendedor.",
+    included: ["Perguntas para entender a necessidade", "Contato qualificado no CRM", "Retomada de propostas sem resposta"],
+    approval: "Negociação, fechamento e mudança de condição.",
     modules: [
       { id: "reunioes", title: "Agenda de reuniões", description: "Marca a conversa com o vendedor." },
       { id: "proposta", title: "Rascunho de proposta", description: "Preenche o seu modelo para alguém revisar." },
+      { id: "posvenda", title: "Pós-venda e renovação", description: "Pergunta como foi a entrega e procura o cliente antes de o contrato vencer." },
     ],
   },
   {
@@ -88,25 +80,14 @@ export const roles: AgentRole[] = [
     ],
   },
   {
-    id: "acompanhamento",
-    area: "Comercial",
-    title: "Acompanhamento de clientes",
-    description: "Cuida de quem já conversou com a empresa para nenhuma proposta ficar esquecida.",
-    included: ["Propostas sem resposta", "Avisos de vencimento", "Próximos contatos no CRM"],
-    approval: "Negociação e mudança de condição.",
-    modules: [
-      { id: "posvenda", title: "Pós-venda", description: "Pergunta como foi a entrega e leva o problema para a equipe." },
-      { id: "renovacao", title: "Renovação", description: "Procura o cliente antes de o contrato vencer." },
-    ],
-  },
-  {
     id: "marketing",
     area: "Marketing",
     title: "Marketing",
     description: "Pesquisa o mercado e planeja o que a empresa vai comunicar.",
     included: ["Pesquisa de temas e concorrentes", "Calendário de conteúdo", "Ideias de campanha"],
-    approval: "Verba e campanha nova.",
+    approval: "Verba, campanha nova e lista de contatos.",
     modules: [
+      { id: "email", title: "E-mail marketing", description: "Escreve as sequências e prepara cada envio para você aprovar." },
       { id: "resultados", title: "Relatório de resultados", description: "Mostra o que funcionou e sugere o próximo passo." },
     ],
   },
@@ -134,17 +115,6 @@ export const roles: AgentRole[] = [
     ],
   },
   {
-    id: "email",
-    area: "Marketing",
-    title: "E-mail marketing",
-    description: "Prepara os e-mails que mantêm a sua lista por perto.",
-    included: ["Textos", "Sequências de mensagens", "Calendário de envio"],
-    approval: "A lista de contatos e a aprovação do envio.",
-    modules: [
-      { id: "resultados", title: "Relatório de resultados", description: "Mostra aberturas, cliques e o que ajustar." },
-    ],
-  },
-  {
     id: "financeiro",
     area: "Financeiro",
     title: "Financeiro",
@@ -163,7 +133,7 @@ export const roles: AgentRole[] = [
     included: ["Lembretes de contas vencidas", "Registro das respostas"],
     approval: "Desconto, acordo e negativação.",
     modules: [
-      { id: "pix", title: "Envio de Pix ou boleto", description: "Manda os dados para pagamento na conversa." },
+      { id: "pagamentos", title: "Pagamentos", description: "Envia o Pix ou o boleto na conversa e confirma com o provedor. É somado à parte dos módulos inclusos." },
     ],
   },
   {
@@ -224,8 +194,8 @@ export const roles: AgentRole[] = [
   {
     id: "marketplace",
     area: "Operação",
-    title: "Marketplace",
-    description: "Cuida da sua loja nos marketplaces.",
+    title: "Loja em marketplaces",
+    description: "Cuida dos anúncios, das perguntas e da reputação da sua loja.",
     included: ["Anúncios", "Resposta a perguntas", "Acompanhamento da reputação"],
     approval: "Preço e disputa.",
     modules: [
@@ -306,7 +276,7 @@ export const presets: { title: string; selection: Selection }[] = [
   { title: "Equipe de loja online", selection: { atendente: ["catalogo", "pagamentos"], marketplace: [], estoque: [] } },
   { title: "Vender pelo WhatsApp", selection: { atendente: ["catalogo", "pedidos", "pagamentos"] } },
   { title: "Hora marcada", selection: { atendente: ["agenda"] } },
-  { title: "Equipe de vendas", selection: { prospeccao: [], sdr: [], acompanhamento: [] } },
+  { title: "Equipe de vendas", selection: { prospeccao: [], sdr: [] } },
   { title: "Equipe de marketing", selection: { marketing: [], social: [], seo: [] } },
   { title: "Equipe financeira", selection: { financeiro: [], cobranca: [], contabil: [] } },
   { title: "Equipe de RH", selection: { recrutamento: [], rh: [] } },
@@ -351,7 +321,7 @@ export const handoff = [
   { bot: "atendente", name: "Atendente", task: "Monta o pedido na conversa" },
   { bot: "financeiro", name: "Financeiro", task: "Confere se o valor entrou" },
   { bot: "estoque", name: "Estoque", task: "Dá baixa nos itens" },
-  { bot: "acompanhamento", name: "Pós-venda", task: "Pergunta se chegou bem" },
+  { bot: "sdr", name: "Vendedor", task: "Pergunta se chegou bem" },
 ];
 
 export const limits = [
@@ -374,9 +344,14 @@ export const faq = [
       "É um módulo quando a função atende as mesmas pessoas, busca o mesmo resultado e tem o mesmo responsável na empresa. Marcar horário, por exemplo, amplia o atendente. Quando uma dessas respostas muda, é outro agente. Cuidar das redes sociais, por exemplo, é trabalho do social media.",
   },
   {
+    question: "O que já vem em cada agente?",
+    answer:
+      "As funções básicas: o trabalho principal do cargo, do começo ao fim. Todo agente usa os documentos e as regras da sua empresa, trabalha em um canal, registra o que fez no CRM e passa para uma pessoa o que não pode decidir. Ele é testado com você antes de entrar em uso e monitorado pela AG LABS. O que acrescenta outra rotina, como agenda ou pedidos, é um módulo.",
+  },
+  {
     question: "Quanto custa um agente personalizado?",
     answer:
-      "Ele é contratado no Corporate, que parte de R$ 597 por mês, com implantação a partir de R$ 397, e inclui 1 agente e até 2 módulos. O valor final sai na proposta, porque muda com os agentes, os módulos e os sistemas integrados. Quem precisa só de atendimento no WhatsApp pode escolher o Start ou o Pro, que aceita o módulo de agenda.",
+      "Ele é contratado no Corporate, que parte de R$ 597 por mês, com implantação a partir de R$ 397, e inclui 1 agente e até 2 módulos. O módulo de pagamentos é sempre somado à parte. O valor final sai na proposta, porque muda com os agentes, os módulos e os sistemas integrados. Quem precisa só de atendimento no WhatsApp pode escolher o Pro, que aceita o módulo de agenda.",
   },
   {
     question: "Posso começar com um agente e aumentar depois?",

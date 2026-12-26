@@ -159,7 +159,7 @@ function Receipt() {
         <div className="lp-receipt-total"><dt>Total estimado</dt><dd>{brl(total)}</dd></div>
       </dl>
       <figcaption>
-        Para 3.000 mensagens de atendimento no mês, com 1.000 grátis. A implantação de {brl(plan.setup!)} é paga uma vez.
+        Para 3.000 mensagens de atendimento no mês, com 1.000 grátis. A implantação de {brl(plan.setup)} é paga uma vez.
       </figcaption>
     </figure>
   );
@@ -189,7 +189,7 @@ function CostSections() {
               <th scope="row">Implantação</th>
               <td>AG LABS, uma vez</td>
               <td>
-                {plans.map((plan) => `${plan.name}: ${plan.setup ? `${plan.startingAt ? "a partir de " : ""}${brl(plan.setup)}` : "incluída"}`).join(". ")}.
+                {plans.map((plan) => `${plan.name}: ${plan.startingAt ? "a partir de " : ""}${brl(plan.setup)}`).join(". ")}.
               </td>
             </tr>
             <tr>
@@ -222,7 +222,8 @@ function CostSections() {
           <div className="lp-care lp-care-stack">
             <div>
               <h3>Uma ferramenta para você configurar</h3>
-              <p>Faz sentido quando alguém da equipe tem tempo para escrever as respostas, testar, conectar o número e corrigir depois.</p>
+              <p>Faz sentido quando alguém da equipe tem tempo para escrever as respostas, testar, conectar o número e corrigir depois. O{" "}
+                <a href="https://tom.aglabs.ia.br/">Tom CRM</a>, da AG LABS, tem plano grátis e, com IA, custa R$ 149 por mês.</p>
             </div>
             <div>
               <h3>O atendente entregue funcionando</h3>
@@ -237,7 +238,7 @@ function CostSections() {
         <div className="lp-columns lp-care">
           <div>
             <h3>Integração</h3>
-            <p>Responder pelos seus documentos cabe no Pro. Marcar horário também, com o módulo de agenda. Consultar estoque, receber pagamento ou usar a agenda de outro sistema leva ao Corporate.</p>
+            <p>Responder pelos seus documentos cabe no Pro. Marcar horário também, com o módulo de agenda. Consultar estoque, receber pagamento ou usar a agenda de outro sistema leva ao Corporate. O módulo de pagamentos é sempre somado à parte.</p>
           </div>
           <div>
             <h3>Volume</h3>
