@@ -376,7 +376,7 @@ export const faq = [
   {
     question: "Quanto custa um agente personalizado?",
     answer:
-      "Ele é contratado no Corporate, e o valor final sai na proposta, porque muda com os agentes, os módulos e os sistemas integrados. Quem precisa só de atendimento no WhatsApp também pode escolher os planos Start e Pro.",
+      "Ele é contratado no Corporate, que parte de R$ 597 por mês, com implantação a partir de R$ 397, e inclui 1 agente e até 2 módulos. O valor final sai na proposta, porque muda com os agentes, os módulos e os sistemas integrados. Quem precisa só de atendimento no WhatsApp pode escolher o Start ou o Pro, que aceita o módulo de agenda.",
   },
   {
     question: "Posso começar com um agente e aumentar depois?",

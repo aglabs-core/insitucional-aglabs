@@ -55,7 +55,7 @@ function GuideHero({ guide }: { guide: Guide }) {
                 {keepPrice(message.text)}
               </Bubble>
             ))}
-            <figcaption>Negócio e conversa de exemplo. Agenda, estoque, pedidos e pagamentos são integrados no Corporate.</figcaption>
+            <figcaption>Negócio e conversa de exemplo. A agenda é um módulo do Pro ou do Corporate. Outros sistemas são integrados no Corporate.</figcaption>
           </figure>
         ) : (
           <Receipt />
@@ -237,7 +237,7 @@ function CostSections() {
         <div className="lp-columns lp-care">
           <div>
             <h3>Integração</h3>
-            <p>Responder pelos seus documentos cabe no Pro. Marcar horário, consultar estoque ou receber pagamento leva ao Corporate.</p>
+            <p>Responder pelos seus documentos cabe no Pro. Marcar horário também, com o módulo de agenda. Consultar estoque, receber pagamento ou usar a agenda de outro sistema leva ao Corporate.</p>
           </div>
           <div>
             <h3>Volume</h3>
