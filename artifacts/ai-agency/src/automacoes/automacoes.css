@@ -1,0 +1,235 @@
+@import "tailwindcss" source(none);
+@source "./";
+
+@font-face {
+  font-family: "Urbanist";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/automacoes/urbanist-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Urbanist";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/automacoes/urbanist-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Medidas da Arial ajustadas às da Urbanist, para o texto não pular ao trocar de fonte. */
+@font-face {
+  font-family: "Urbanist Fallback";
+  src: local("Arial");
+  ascent-override: 95.93%;
+  descent-override: 25.24%;
+  line-gap-override: 0%;
+  size-adjust: 99.04%;
+}
+
+@theme {
+  --font-sans: "Urbanist", "Urbanist Fallback", system-ui, sans-serif;
+
+  --color-ink: #0a0c0a;
+  --color-ink-900: #070907;
+  --color-surface-glass: rgba(255, 255, 255, 0.03);
+  --color-emerald: #34e27e;
+  --color-emerald-bright: #5bf59b;
+  --color-line: rgba(255, 255, 255, 0.07);
+  --color-cloud: #edefed;
+  --color-mist: #9aa09a;
+  --color-faint: #5a605a;
+  --color-sky-400: #38bdf8;
+
+  --tracking-tightest: -0.04em;
+  /* A página nasceu no Tailwind 3, em que rounded-sm vale 2px. */
+  --radius-sm: 0.125rem;
+  --shadow-card: 0 24px 70px -28px rgba(0, 0, 0, 0.8);
+
+  --background-image-radial-glow: radial-gradient(circle at center, rgba(52, 226, 126, 0.35) 0%, rgba(52, 226, 126, 0.08) 35%, transparent 70%);
+
+  --animate-flow-dash: flow-dash 1s linear infinite;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-glow-breathe: glow-breathe 5s ease-in-out infinite;
+
+  @keyframes flow-dash {
+    to { stroke-dashoffset: -24; }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes glow-breathe {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.85; }
+  }
+}
+
+@layer base {
+  button:not(:disabled) { cursor: pointer; }
+  ::selection { background: rgba(52, 226, 126, 0.3); color: #fff; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes marquee-reverse {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+:root {
+  --grid: rgba(255, 255, 255, 0.035);
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0c0a;
+  color: #edefed;
+  overflow-x: hidden;
+}
+
+/* ---- Dotted grid background (assinatura FlowTune) ---- */
+.bg-dotgrid {
+  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 26px 26px;
+  background-position: -13px -13px;
+}
+
+.bg-linegrid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Fade radial das bordas — vinheta escura */
+.vignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(7, 9, 7, 0.9) 100%
+  );
+}
+
+/* Headline bicolor — palavras apagadas (cinza médio legível, como nas refs) */
+.dim {
+  color: rgba(237, 239, 237, 0.4);
+}
+
+/* Wordmark fantasma gigante atrás do device (estilo FlowTune) */
+.ghost-word {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.07);
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* Palco 3D para o mockup do dashboard */
+.stage-3d {
+  perspective: 1400px;
+  perspective-origin: 45% 15%;
+}
+.device-tilt {
+  transform: rotateX(8deg) rotateY(-12deg);
+}
+@media (max-width: 900px) {
+  .device-tilt {
+    transform: rotateX(4deg) rotateY(-6deg);
+  }
+}
+
+/* Glass card */
+.glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.045),
+    rgba(255, 255, 255, 0.008)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+}
+
+.glass-strong {
+  background: linear-gradient(
+    160deg,
+    rgba(20, 24, 20, 0.9),
+    rgba(10, 12, 10, 0.85)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+/* Texto com gradiente verde */
+.text-gradient-green {
+  background: linear-gradient(180deg, #eafff3 0%, #5bf59b 55%, #25c46a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Botão primário com glow */
+.btn-glow {
+  position: relative;
+  background: linear-gradient(180deg, #5bf59b 0%, #2bd86f 100%);
+  color: #06210f;
+  box-shadow:
+    0 0 0 1px rgba(91, 245, 155, 0.4),
+    0 10px 40px -10px rgba(52, 226, 126, 0.6);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s;
+}
+.btn-glow:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(91, 245, 155, 0.6),
+    0 16px 50px -10px rgba(52, 226, 126, 0.8);
+}
+
+.btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.25s, background 0.25s;
+}
+.btn-ghost:hover {
+  border-color: rgba(91, 245, 155, 0.4);
+  background: rgba(52, 226, 126, 0.06);
+}
+
+/* Scrollbar discreta */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #070907;
+}
+::-webkit-scrollbar-thumb {
+  background: #1c221c;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2a322a;
+}
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}

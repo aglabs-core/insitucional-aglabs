@@ -19,7 +19,7 @@
       "variant": "news",
       "product": {
         "name": "Serviços de Automação",
-        "url": "https://wf.aglabs.ia.br/",
+        "url": "https://aglabs.ia.br/automacoes",
         "cta": "Ver automações da AG LABS",
         "pitch": "Mapeamos a tarefa repetitiva e montamos o fluxo com n8n e IA, ligado às ferramentas que você já usa."
       }
@@ -50,7 +50,7 @@
       "variant": "ambar",
       "product": {
         "name": "Serviços de Automação",
-        "url": "https://wf.aglabs.ia.br/",
+        "url": "https://aglabs.ia.br/automacoes",
         "cta": "Pedir um diagnóstico",
         "pitch": "Descubra por onde começar: a AG LABS avalia o seu processo e indica o que vale automatizar primeiro."
       }

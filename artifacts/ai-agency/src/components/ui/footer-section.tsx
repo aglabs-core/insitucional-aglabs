@@ -52,7 +52,7 @@ const footerLinks: FooterSection[] = [
     label: "Soluções",
     links: [
       { title: "Atendente de IA", href: "/atendente-de-ia" },
-      { title: "Automações", href: "https://wf.aglabs.ia.br/" },
+      { title: "Automações", href: "/automacoes" },
       { title: "Desenvolvimento web", href: "https://lp.aglabs.ia.br/" },
     ],
   },
