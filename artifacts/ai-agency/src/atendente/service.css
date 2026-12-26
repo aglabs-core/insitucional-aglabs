@@ -389,6 +389,7 @@
     padding: 32px 28px;
     border: 1px solid color-mix(in srgb, var(--forest) 30%, transparent);
     border-radius: 28px;
+    align-self: start;
 
     & h3 { font-size: 26px; }
     & p { color: var(--ink-soft); }
