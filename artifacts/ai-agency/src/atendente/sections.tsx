@@ -39,8 +39,8 @@ export function Hero() {
         <div className="lp-hero-text">
           <h1>Atendente de IA para WhatsApp que não fecha às 18h</h1>
           <p>
-            Responde seus clientes 24 horas por dia com as informações que você aprovou. O que não sabe, passa para a
-            sua equipe.
+            Responde seus clientes 24 horas por dia com as informações que você aprovou. No Corporate, também agenda,
+            monta pedidos e confirma pagamentos.
           </p>
           <div className="lp-actions">
             <WhatsAppLink message="Oi, Maia! Quero ver como você atende.">Testar no WhatsApp</WhatsAppLink>
@@ -61,10 +61,10 @@ export function Demo() {
     <section id="demo" className="lp-wrap lp-section">
       <div className="lp-heading">
         <h2>Escolha uma conversa e veja ele atender</h2>
-        <p>Toque em um negócio. Repare em duas coisas: de onde sai cada resposta e em que momento ele chama uma pessoa.</p>
+        <p>Toque em um negócio. Repare em duas coisas: de onde sai cada resposta e como ele resolve o pedido até o fim.</p>
       </div>
       <DemoChat />
-      <p className="lp-note">Negócios e conversas de exemplo.</p>
+      <p className="lp-note">Negócios e conversas de exemplo. Agenda, pedidos e confirmação de pagamento fazem parte do Corporate.</p>
     </section>
   );
 }
@@ -93,7 +93,7 @@ export function HowItWorks() {
             <div className="lp-how-answer">
               <Maia className="lp-maia-small" />
               <div className="lp-bubble lp-bubble-maia">
-                O plano mensal custa <mark>R$ 89</mark>. Quer que eu passe seu contato para a equipe fazer a matrícula?
+                O plano mensal custa <mark>R$ 89</mark>. Quer marcar uma aula experimental?
                 <small>Fonte: Tabela de preços</small>
               </div>
             </div>
@@ -110,7 +110,7 @@ export function HowItWorks() {
           </li>
           <li>
             <h3>Ele entra no seu WhatsApp</h3>
-            <p>Responde em segundos, registra nome e contato e encaminha o que não encontra na base.</p>
+            <p>Responde em segundos, registra nome e contato e resolve o que você combinou com a gente.</p>
           </li>
         </ol>
       </div>
@@ -125,16 +125,16 @@ export function Limits() {
         <div className="lp-heading">
           <h2>Você decide até onde ele vai</h2>
           <p>
-            Antes de entrar no ar, a gente combina o que ele responde sozinho e o que sempre fica com a sua equipe.
+            Antes de entrar no ar, a gente combina o que ele resolve sozinho e o que você prefere deixar com a sua equipe.
           </p>
         </div>
         <div className="lp-limits">
           <div className="lp-limit-alone">
-            <h3>Ele responde sozinho</h3>
+            <h3>Ele resolve sozinho</h3>
             <Bubble time="12:05">Vocês abrem no sábado?</Bubble>
-            <Bubble time="12:05" sent read>Abrimos, das 9h às 13h.</Bubble>
-            <Bubble time="12:06">E se não servir, dá pra trocar?</Bubble>
-            <Bubble time="12:06" sent read>Dá sim. São 7 dias, com a etiqueta e a nota.</Bubble>
+            <Bubble time="12:05" sent read>Abrimos, das 9h às 13h. Às 10h tem horário livre. Quer marcar?</Bubble>
+            <Bubble time="12:06">Quero, pode ser às 10h.</Bubble>
+            <Bubble time="12:06" sent read>Marcado! Sábado, às 10h. Até lá.</Bubble>
           </div>
           <div className="lp-limit-team">
             <h3>Ele chama uma pessoa</h3>
@@ -296,9 +296,9 @@ export function Closing() {
         </div>
         <div className="lp-hero-chat">
           <Bubble time="07:58">
-            <strong>Encaminhado para você</strong>
+            <strong>Resumo da noite</strong>
             <br />
-            Bolo para sábado, 40 pessoas. O cliente já sabe que a equipe confirma o valor hoje cedo.
+            Bolo para sábado, 40 pessoas: pedido registrado e pagamento confirmado. Retirada às 10h.
           </Bubble>
         </div>
       </section>

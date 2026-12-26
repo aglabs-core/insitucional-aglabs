@@ -35,7 +35,7 @@ export interface Plan {
 }
 
 // A fonte dos planos é a ficha "Produto - Atendente de IA" do ag-labs-knowledge.
-// Agenda é integração, então fica só no Corporate.
+// Agenda, pedidos e pagamentos são integrações, então ficam só no Corporate.
 export const plans: Plan[] = [
   {
     name: "Start",
@@ -72,9 +72,10 @@ export const plans: Plan[] = [
     startingAt: true,
     features: [
       "Agente avançado, com a personalidade da marca",
-      "Integrações conforme o escopo: agenda, CRM, APIs e MCPs",
+      "Agenda, pedidos e confirmação de pagamento, com o seu sistema integrado",
+      "Integrações conforme o escopo: CRM, APIs e MCPs",
       "Canais adicionais avaliados, por exemplo Telegram",
-      "Ações críticas com aprovação humana",
+      "Aprovação sua nas ações que você escolher",
       "Escopo, limites e preço final em proposta",
     ],
   },
@@ -86,15 +87,20 @@ export const agentRoles = [
   { icon: "tool", color: "#1777b8", title: "Suporte técnico", description: "Consulta os manuais e ajuda a resolver o problema." },
   { icon: "file", color: "#43209f", title: "Equipe comercial", description: "Explica contratos e condições na hora da negociação." },
   { icon: "team", color: "#8a5a12", title: "Colaboradores internos", description: "Tira as dúvidas rápidas da equipe no dia a dia." },
-  { icon: "cart", color: "#a83244", title: "E-commerce", description: "Informa sobre produtos, trocas e entregas." },
-  { icon: "calendar", color: "#b84e2b", title: "Agendamentos", description: "Marca reuniões e consultas, com a agenda integrada no Corporate." },
+  { icon: "cart", color: "#a83244", title: "E-commerce", description: "Informa entregas e trocas. No Corporate, monta o pedido e confirma o pagamento." },
+  { icon: "calendar", color: "#b84e2b", title: "Agendamentos", description: "Marca e remarca reuniões e consultas, com a agenda integrada no Corporate." },
 ] as const;
 
 export const faq = [
   {
     question: "O que é um atendente de IA para WhatsApp?",
     answer:
-      "É um assistente que responde os clientes no WhatsApp da empresa usando as informações que ela aprovou. O da AG LABS atende 24 horas por dia, registra nome e contato e passa para a sua equipe o que não sabe responder.",
+      "É um assistente que responde os clientes no WhatsApp da empresa usando as informações que ela aprovou. O da AG LABS atende 24 horas por dia e registra nome e contato. No Corporate, também agenda, monta pedidos e confirma pagamentos.",
+  },
+  {
+    question: "Ele agenda, registra pedidos e confirma pagamentos?",
+    answer:
+      "Sim, no Corporate. Ele mostra os horários livres e marca, monta o pedido na conversa e confere no banco se o pagamento caiu, sem esperar alguém da equipe. Cada função é ligada ao sistema que você usa, e o diagnóstico confirma a integração.",
   },
   {
     question: "Quanto custa?",
@@ -143,7 +149,9 @@ export const demos: { name: string; initial: string; color: string; messages: De
       { text: "Fazem corte infantil? Quanto fica?", time: "19:12" },
       { text: "Fazemos sim. O corte infantil custa R$ 40, de terça a sábado.", time: "19:12", source: "Tabela de serviços" },
       { text: "Consigo levar meus dois filhos amanhã às 10h?", time: "19:13" },
-      { text: "Quem confirma o horário é o pessoal da barbearia. Me diz seu nome que eu já deixo o pedido com eles.", time: "19:13" },
+      { text: "Consegue! Tenho 10h e 10h40 livres. Quer que eu marque os dois?", time: "19:13", source: "Agenda" },
+      { text: "Pode marcar. Theo e Caio.", time: "19:14" },
+      { text: "Marcado! Theo às 10h e Caio às 10h40, amanhã. Se precisar mudar, é só me chamar aqui.", time: "19:14" },
     ],
   },
   {
@@ -153,8 +161,10 @@ export const demos: { name: string; initial: string; color: string; messages: De
     messages: [
       { text: "Boa noite, vocês atendem por convênio?", time: "21:05" },
       { text: "Boa noite! Sim, por convênio de segunda a quinta. Consulta particular, também às sextas.", time: "21:05", source: "Convênios aceitos" },
-      { text: "Posso parar meu remédio antes do exame?", time: "21:06" },
-      { text: "Isso só a equipe da clínica pode orientar. Não pare por conta própria. Já encaminhei sua pergunta para eles.", time: "21:06" },
+      { text: "Quero marcar com a dermatologista na terça.", time: "21:06" },
+      { text: "Na terça ela tem 9h20 e 15h. Qual fica melhor?", time: "21:06", source: "Agenda" },
+      { text: "15h.", time: "21:07" },
+      { text: "Consulta marcada: terça, às 15h. Leve a carteirinha e um documento com foto.", time: "21:07" },
     ],
   },
   {
@@ -163,9 +173,11 @@ export const demos: { name: string; initial: string; color: string; messages: De
     color: "#8A5A12",
     messages: [
       { text: "Comprei um vestido e ficou grande. Troca?", time: "12:31" },
-      { text: "Troca sim, em até 30 dias, com a etiqueta e a nota fiscal.", time: "12:31", source: "Política de trocas" },
+      { text: "Troca sim, em até 30 dias, com a etiqueta.", time: "12:31", source: "Política de trocas" },
       { text: "Perdi a nota. E agora?", time: "12:32" },
-      { text: "Vou pedir para a equipe localizar sua compra. Qual é o seu nome completo?", time: "12:32" },
+      { text: "Sem problema. Achei a compra pelo seu número: vestido midi, tamanho M. Quer trocar pelo P?", time: "12:32", source: "Pedidos" },
+      { text: "Quero!", time: "12:33" },
+      { text: "Troca registrada. O P está separado no seu nome até sábado.", time: "12:33" },
     ],
   },
   {
@@ -173,10 +185,10 @@ export const demos: { name: string; initial: string; color: string; messages: De
     initial: "R",
     color: "#A83244",
     messages: [
-      { text: "Tem opção sem glúten?", time: "20:18" },
-      { text: "Temos risoto de funghi e salada caprese. A cozinha é a mesma dos outros pratos.", time: "20:18", source: "Cardápio" },
-      { text: "Sou celíaca, é seguro?", time: "20:19" },
-      { text: "Prefiro que a cozinha responda isso com você. Já chamei alguém da equipe.", time: "20:19" },
+      { text: "Quero uma lasanha e um suco de uva para entregar.", time: "20:18" },
+      { text: "Lasanha R$ 42, suco R$ 10 e entrega R$ 6. Total de R$ 58. Vou mandar o Pix copia e cola, tudo bem?", time: "20:18", source: "Cardápio" },
+      { text: "Paguei.", time: "20:21" },
+      { text: "Pagamento confirmado! Seu pedido já foi para a cozinha e chega em cerca de 40 minutos.", time: "20:21", source: "Conta da loja" },
     ],
   },
 ];

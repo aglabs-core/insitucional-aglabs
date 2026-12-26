@@ -47,7 +47,7 @@ export function DemoChat() {
                   {message.source}
                 </span>
               )}
-              {message.text}
+              {message.text.replace(/R\$ /g, "R$\u00a0")}
             </Bubble>
           ))}
         </div>
