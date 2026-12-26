@@ -14,7 +14,7 @@ const slides: SlideData[] = [
   // Quatro serviços e, por último, os templates, que são produto com venda própria.
   // Cada anúncio leva o nome da página que abre. O Atendente vem primeiro por ser o mais procurado.
   {
-    title: "Atendente de IA",
+    title: "Atendente de\u00a0IA",
     subtitle: "Seu WhatsApp, 24 horas",
     description:
       "Responde seus clientes a qualquer hora com as informações que você aprovou e chama uma pessoa da equipe quando precisa. Com os módulos, também agenda, monta pedidos e confirma pagamentos.",
