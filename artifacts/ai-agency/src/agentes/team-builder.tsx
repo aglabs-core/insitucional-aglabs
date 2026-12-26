@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Sparkles, X } from "lucide-react";
 import {
   type AgentRole,
   type Selection,
   ORCHESTRATOR,
   areas,
+  countAgents,
   describeSelection,
-  isTeam,
   presets,
   roles,
   selectionMessage,
@@ -62,7 +62,7 @@ function RoleCard({ role, chosen, onToggleRole, onToggleModule }: RoleCardProps)
         </label>
       </h4>
 
-      {!active && <p className="mt-4 text-sm leading-relaxed text-white/60 md:pl-10">Já vem: {included.join("; ").toLowerCase().replace("crm", "CRM")}.</p>}
+      {!active && <p className="mt-4 text-sm leading-relaxed text-white/60 md:pl-10">Já vem: {included.map((item) => (item.startsWith("CRM") ? item : item[0].toLowerCase() + item.slice(1))).join("; ")}.</p>}
 
       {/* Escondido até o agente ser escolhido, para a lista de cargos caber na leitura. */}
       <div hidden={!active} className="mt-6 grid gap-6 border-t border-white/10 pt-6 md:grid-cols-2 md:gap-8 [&[hidden]]:hidden">
@@ -103,22 +103,78 @@ function RoleCard({ role, chosen, onToggleRole, onToggleModule }: RoleCardProps)
   );
 }
 
-function Summary({ selection }: { selection: Selection }) {
-  const chosen = roles.filter(({ id }) => selection[id]);
+function CustomAgent({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  const active = value.trim() !== "";
   return (
-    <aside aria-label="Sua equipe" className="rounded-3xl bg-white p-6 text-neutral-900 md:p-8 lg:sticky lg:top-6 lg:mt-11">
-      <p aria-live="polite" className="text-2xl font-semibold leading-tight text-balance">{describeSelection(selection)}</p>
-      {chosen.length > 0 && (
+    <div className={`rounded-3xl border p-6 transition-colors md:p-8 ${active ? "border-blue-500 bg-[#0b1020]" : "border-white/25 bg-[#0a0a0a]"}`}>
+      <div className="flex gap-4">
+        <Sparkles className="mt-1 size-6 shrink-0 text-blue-400" aria-hidden="true" />
+        <div>
+          <h3 className="text-xl font-semibold text-white">Agente sob medida</h3>
+          <p className="mt-1 leading-relaxed text-white/75">
+            Não achou o cargo? Conte o que você quer passar para um agente, e ele entra na sua equipe.
+          </p>
+        </div>
+      </div>
+      <label htmlFor="funcao" className="mt-6 block text-sm font-semibold text-white">O que ele vai fazer</label>
+      <textarea
+        id="funcao"
+        rows={3}
+        maxLength={300}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        placeholder="Ex.: conferir as notas de entrega e avisar quando faltar item"
+        className={`mt-2 w-full resize-y rounded-xl border border-white/40 bg-black p-4 text-base leading-relaxed text-white placeholder:text-white/60 ${focus}`}
+      />
+    </div>
+  );
+}
+
+interface SummaryProps {
+  selection: Selection;
+  custom: string;
+  onRemove: (id: string) => void;
+  onRemoveCustom: () => void;
+}
+
+function Summary({ selection, custom, onRemove, onRemoveCustom }: SummaryProps) {
+  const agents = countAgents(selection, custom);
+  const remove = (title: string, onClick: () => void) => (
+    <button
+      type="button"
+      aria-label={`Tirar ${title}`}
+      onClick={onClick}
+      className={`-my-2.5 -mr-3 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-neutral-600 hover:text-neutral-900 ${focus}`}
+    >
+      <X className="size-4" aria-hidden="true" />
+    </button>
+  );
+  return (
+    <aside aria-label="Sua equipe" className="rounded-3xl bg-white p-6 text-neutral-900 md:p-8 lg:sticky lg:top-6">
+      <p aria-live="polite" className="text-2xl font-semibold leading-tight text-balance">{describeSelection(selection, custom)}</p>
+      {agents > 0 && (
         <ul className="mt-5 divide-y divide-neutral-200 border-y border-neutral-200">
-          {chosen.map(({ id, title, modules }) => (
+          {roles.filter(({ id }) => selection[id]).map(({ id, title, modules }) => (
             <li key={id} className="py-4">
-              <p className="font-semibold">{title}</p>
+              <div className="flex items-start justify-between gap-3">
+                <p className="font-semibold">{title}</p>
+                {remove(title, () => onRemove(id))}
+              </div>
               {modules.filter((module) => selection[id].includes(module.id)).map((module) => (
                 <p key={module.id} className="mt-1 text-sm text-neutral-600">+ {module.title}</p>
               ))}
             </li>
           ))}
-          {isTeam(selection) && (
+          {custom.trim() && (
+            <li className="py-4">
+              <div className="flex items-start justify-between gap-3">
+                <p className="font-semibold">Agente sob medida</p>
+                {remove("agente sob medida", onRemoveCustom)}
+              </div>
+              <p className="mt-1 text-sm break-words text-neutral-600">{custom}</p>
+            </li>
+          )}
+          {agents > 1 && (
             <li className="py-4">
               <p className="flex items-center justify-between gap-3 font-semibold">
                 {ORCHESTRATOR.title}
@@ -129,17 +185,17 @@ function Summary({ selection }: { selection: Selection }) {
           )}
         </ul>
       )}
-      {chosen.length === 1 && (
+      {agents === 1 && (
         <p className="mt-5 text-sm leading-relaxed text-neutral-900">
           Escolha mais um agente e o orquestrador entra de bônus para coordenar a equipe.
         </p>
       )}
       <p className="mt-5 text-sm leading-relaxed text-neutral-600">
-        Contratação no Corporate. O valor final sai na proposta, depois do diagnóstico.
+        O CRM já vem incluso. A contratação é no Corporate, e o valor final sai na proposta, depois do diagnóstico.
       </p>
-      {chosen.length > 0 && (
+      {agents > 0 && (
         <a
-          href={whatsappUrl(selectionMessage(selection))}
+          href={whatsappUrl(selectionMessage(selection, custom))}
           target="_blank"
           rel="noopener noreferrer"
           className={`mt-6 flex min-h-12 items-center justify-center rounded-full bg-blue-600 px-6 text-center text-sm font-semibold text-white transition-colors hover:bg-blue-700 ${focus}`}
@@ -153,12 +209,13 @@ function Summary({ selection }: { selection: Selection }) {
 
 export function TeamBuilder() {
   const [selection, setSelection] = useState<Selection>(START);
+  const [custom, setCustom] = useState("");
+  const [area, setArea] = useState(areas[0]);
 
   function toggleRole(id: string) {
     setSelection(({ [id]: current, ...others }) => (current ? others : { ...others, [id]: [] }));
   }
 
-  // Marcar um módulo já inclui o agente dele.
   function toggleModule(roleId: string, moduleId: string) {
     setSelection((current) => {
       const modules = current[roleId] ?? [];
@@ -167,14 +224,20 @@ export function TeamBuilder() {
     });
   }
 
+  // Abre a área do primeiro agente do exemplo, para a escolha aparecer na tela.
+  function applyPreset(preset: Selection) {
+    setSelection(preset);
+    setArea(roles.find(({ id }) => preset[id])?.area ?? areas[0]);
+  }
+
   return (
     <section id="equipe" className={`${container} scroll-mt-6 py-20 md:py-28`}>
       <h2 className={heading}>Escolha quem entra na equipe</h2>
       <p className={lead}>
-        Comece por um exemplo ou marque os cargos um a um. Ao marcar, você vê os módulos de cada agente. Se o cargo que você
-        procura não está aqui, conte para a gente.
+        Comece por um exemplo ou escolha os cargos por área. A lista é um ponto de partida: cada agente é personalizado, e
+        também criamos cargos que não estão aqui.
       </p>
-      <div role="group" aria-label="Exemplos de equipe" className="mt-8 flex flex-wrap gap-3">
+      <div role="group" aria-label="Exemplos de equipe" className="-mx-6 mt-8 flex gap-3 overflow-x-auto px-6 py-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
         {presets.map((preset) => {
           const active = sameSelection(preset.selection, selection);
           return (
@@ -182,8 +245,8 @@ export function TeamBuilder() {
               key={preset.title}
               type="button"
               aria-pressed={active}
-              onClick={() => setSelection(preset.selection)}
-              className={`min-h-11 cursor-pointer rounded-full border px-5 text-sm font-medium transition-colors ${focus} ${
+              onClick={() => applyPreset(preset.selection)}
+              className={`min-h-11 shrink-0 cursor-pointer rounded-full border px-5 text-sm font-medium transition-colors ${focus} ${
                 active ? "border-white bg-white text-neutral-900" : "border-white/25 text-white hover:border-white/60"
               }`}
             >
@@ -192,13 +255,39 @@ export function TeamBuilder() {
           );
         })}
       </div>
-      <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1fr_340px]">
-        <div className="grid gap-10">
-          {areas.map((area) => (
-            <div key={area}>
-              <h3 className="text-lg font-semibold text-white">{area}</h3>
-              <ul className="mt-4 grid gap-4">
-                {roles.filter((role) => role.area === area).map((role) => (
+      <div role="group" aria-label="Áreas" className="mt-12 grid grid-cols-2 gap-x-4 border-white/20 sm:grid-cols-3 lg:flex lg:gap-8 lg:border-b">
+        {areas.map((name) => {
+          const active = name === area;
+          const chosen = roles.filter((role) => role.area === name && selection[role.id]).length;
+          return (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setArea(name)}
+              className={`flex min-h-12 cursor-pointer items-center gap-2 border-b-2 text-left font-medium transition-colors lg:-mb-px ${focus} ${
+                active ? "border-blue-400 text-white" : "border-white/15 text-white/70 hover:text-white lg:border-transparent"
+              }`}
+            >
+              {name}
+              {chosen > 0 && (
+                <span className="flex size-5 items-center justify-center rounded-full bg-blue-600 text-xs text-white">
+                  {chosen}
+                  <span className="sr-only"> na equipe</span>
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+      <div className="mt-8 grid items-start gap-6 lg:grid-cols-[1fr_340px]">
+        <div className="grid gap-6">
+          {/* Todas as áreas ficam no HTML para o buscador; só a escolhida aparece. */}
+          {areas.map((name) => (
+            <div key={name} hidden={name !== area}>
+              <h3 className="sr-only">{name}</h3>
+              <ul className="grid gap-4">
+                {roles.filter((role) => role.area === name).map((role) => (
                   <RoleCard
                     key={role.id}
                     role={role}
@@ -210,8 +299,9 @@ export function TeamBuilder() {
               </ul>
             </div>
           ))}
+          <CustomAgent value={custom} onChange={setCustom} />
         </div>
-        <Summary selection={selection} />
+        <Summary selection={selection} custom={custom} onRemove={toggleRole} onRemoveCustom={() => setCustom("")} />
       </div>
     </section>
   );

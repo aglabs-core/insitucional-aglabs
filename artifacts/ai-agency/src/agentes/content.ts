@@ -1,5 +1,28 @@
 import type { LucideIcon } from "lucide-react";
-import { FolderCheck, Handshake, Images, Megaphone, MessageCircle, UserSearch, Wallet } from "lucide-react";
+import {
+  BookOpen,
+  CalendarCheck,
+  ChartColumn,
+  FileText,
+  FolderCheck,
+  Handshake,
+  Headset,
+  IdCard,
+  Images,
+  ListChecks,
+  Mail,
+  Megaphone,
+  MessageCircle,
+  Package,
+  Phone,
+  ReceiptText,
+  Search,
+  Store,
+  Target,
+  UserPlus,
+  UserSearch,
+  Wallet,
+} from "lucide-react";
 
 // Textos da página de agentes de IA. O shell.tsx lê o mesmo arquivo para os
 // dados estruturados, então o que o buscador recebe é o que está na tela.
@@ -9,7 +32,7 @@ export const LAST_UPDATED = "2026-12-26";
 export const seo = {
   title: "Equipe de agentes de IA para empresas | AG LABS",
   description:
-    "Monte sua equipe de agentes de IA para atendimento, vendas, marketing e administrativo. Escolha os cargos e os módulos e receba a proposta.",
+    "Monte sua equipe de agentes de IA para atendimento, vendas, marketing, financeiro, RH e operação. Escolha os cargos ou peça um agente sob medida.",
 };
 
 export function whatsappUrl(message: string) {
@@ -48,6 +71,43 @@ export const roles: AgentRole[] = [
     link: { label: "Só precisa responder no WhatsApp? Veja os planos", href: "/atendente-de-ia#planos" },
   },
   {
+    id: "suporte",
+    area: "Atendimento",
+    icon: Headset,
+    title: "Suporte ao cliente",
+    description: "Resolve dúvidas de quem já comprou e acompanha cada chamado.",
+    included: ["Registro do chamado", "Solução com a informação que você aprovou", "Aviso de prazo"],
+    approval: "O caso que não tem resposta na base.",
+    modules: [
+      { id: "satisfacao", title: "Pesquisa de satisfação", description: "Pergunta como foi o atendimento e reúne as respostas." },
+    ],
+  },
+  {
+    id: "telefone",
+    area: "Atendimento",
+    icon: Phone,
+    title: "Recepcionista por telefone",
+    description: "Atende a ligação e leva o recado para a pessoa certa.",
+    included: ["Atendimento da ligação", "Recado anotado", "Encaminhamento para a equipe"],
+    approval: "Assunto urgente ou delicado.",
+    modules: [
+      { id: "agenda", title: "Agenda", description: "Marca o horário durante a ligação." },
+    ],
+  },
+  {
+    id: "sdr",
+    area: "Comercial",
+    icon: Target,
+    title: "Vendedor (SDR)",
+    description: "Qualifica o interessado e entrega o contato pronto para o seu vendedor.",
+    included: ["Perguntas para entender a necessidade", "Contato qualificado no CRM"],
+    approval: "Negociação e fechamento.",
+    modules: [
+      { id: "reunioes", title: "Agenda de reuniões", description: "Marca a conversa com o vendedor." },
+      { id: "proposta", title: "Rascunho de proposta", description: "Preenche o seu modelo para alguém revisar." },
+    ],
+  },
+  {
     id: "prospeccao",
     area: "Comercial",
     icon: UserSearch,
@@ -81,7 +141,6 @@ export const roles: AgentRole[] = [
     included: ["Pesquisa de temas e concorrentes", "Calendário de conteúdo", "Ideias de campanha"],
     approval: "Verba e campanha nova.",
     modules: [
-      { id: "artigos", title: "Artigos para o blog", description: "Escreve o texto e deixa pronto para revisão." },
       { id: "resultados", title: "Relatório de resultados", description: "Mostra o que funcionou e sugere o próximo passo." },
     ],
   },
@@ -99,8 +158,32 @@ export const roles: AgentRole[] = [
     ],
   },
   {
+    id: "seo",
+    area: "Marketing",
+    icon: Search,
+    title: "SEO e conteúdo",
+    description: "Escreve para o site aparecer nas buscas do seu cliente.",
+    included: ["Pesquisa de termos", "Artigos para o site"],
+    approval: "A aprovação de cada artigo.",
+    modules: [
+      { id: "posicoes", title: "Acompanhamento de posições", description: "Mostra como o site está nas buscas." },
+    ],
+  },
+  {
+    id: "email",
+    area: "Marketing",
+    icon: Mail,
+    title: "E-mail marketing",
+    description: "Prepara os e-mails que mantêm a sua lista por perto.",
+    included: ["Textos", "Sequências de mensagens", "Calendário de envio"],
+    approval: "A lista de contatos e a aprovação do envio.",
+    modules: [
+      { id: "resultados", title: "Relatório de resultados", description: "Mostra aberturas, cliques e o que ajustar." },
+    ],
+  },
+  {
     id: "financeiro",
-    area: "Administrativo",
+    area: "Financeiro",
     icon: Wallet,
     title: "Financeiro",
     description: "Organiza as contas e mostra como está o caixa.",
@@ -108,12 +191,23 @@ export const roles: AgentRole[] = [
     approval: "Todo pagamento.",
     modules: [
       { id: "recebimentos", title: "Conferência de recebimentos", description: "Compara o que entrou com o que era esperado." },
-      { id: "cobranca", title: "Lembrete de cobrança", description: "Avisa o cliente sobre o vencimento, com o texto que você aprovou." },
+    ],
+  },
+  {
+    id: "cobranca",
+    area: "Financeiro",
+    icon: ReceiptText,
+    title: "Cobrança",
+    description: "Lembra o cliente da conta vencida, com o texto que você aprovou.",
+    included: ["Lembretes de contas vencidas", "Registro das respostas"],
+    approval: "Desconto, acordo e negativação.",
+    modules: [
+      { id: "pix", title: "Envio de Pix ou boleto", description: "Manda os dados para pagamento na conversa." },
     ],
   },
   {
     id: "contabil",
-    area: "Administrativo",
+    area: "Financeiro",
     icon: FolderCheck,
     title: "Assistente contábil",
     description: "Deixa documentos e prazos em ordem para o contador trabalhar.",
@@ -121,6 +215,114 @@ export const roles: AgentRole[] = [
     approval: "Apuração e envio, sempre com o contador.",
     modules: [
       { id: "documentos", title: "Cobrança de documentos", description: "Pede o que falta e acompanha até receber." },
+    ],
+  },
+  {
+    id: "recrutamento",
+    area: "Pessoas",
+    icon: UserPlus,
+    title: "Recrutamento",
+    description: "Divulga a vaga e organiza quem se candidatou.",
+    included: ["Anúncio da vaga", "Organização dos currículos"],
+    approval: "Aprovar ou recusar candidato.",
+    modules: [
+      { id: "entrevistas", title: "Agenda de entrevistas", description: "Combina o horário com cada candidato." },
+    ],
+  },
+  {
+    id: "rh",
+    area: "Pessoas",
+    icon: IdCard,
+    title: "Assistente de RH",
+    description: "Acompanha os documentos e os prazos de quem trabalha na empresa.",
+    included: ["Documentos da equipe", "Férias e prazos"],
+    approval: "Folha, férias e desligamento.",
+    modules: [
+      { id: "integracao", title: "Integração de novos funcionários", description: "Orienta os primeiros dias e acompanha o que falta." },
+    ],
+  },
+  {
+    id: "interno",
+    area: "Pessoas",
+    icon: BookOpen,
+    title: "Assistente da equipe",
+    description: "Responde às dúvidas de quem trabalha com você, com base nos seus documentos.",
+    included: ["Respostas sobre manuais e processos", "Fonte indicada em cada resposta"],
+    approval: "Exceções e dados restritos.",
+    modules: [
+      { id: "solicitacoes", title: "Solicitações internas", description: "Recebe o pedido e leva para o responsável." },
+    ],
+  },
+  {
+    id: "estoque",
+    area: "Operação",
+    icon: Package,
+    title: "Estoque e compras",
+    description: "Avisa antes de faltar produto e sugere a reposição.",
+    included: ["Alerta de falta", "Sugestão de reposição"],
+    approval: "Toda compra.",
+    modules: [
+      { id: "cotacoes", title: "Comparação de cotações", description: "Coloca preços e prazos lado a lado." },
+    ],
+  },
+  {
+    id: "marketplace",
+    area: "Operação",
+    icon: Store,
+    title: "Marketplace",
+    description: "Cuida da sua loja nos marketplaces.",
+    included: ["Anúncios", "Resposta a perguntas", "Acompanhamento da reputação"],
+    approval: "Preço e disputa.",
+    modules: [
+      { id: "concorrentes", title: "Acompanhamento de concorrentes", description: "Mostra mudanças nos anúncios parecidos com os seus." },
+    ],
+  },
+  {
+    id: "contratos",
+    area: "Operação",
+    icon: FileText,
+    title: "Contratos e documentos",
+    description: "Prepara documentos pelo seu modelo e acompanha os prazos.",
+    included: ["Rascunho pelo seu modelo", "Resumo do documento", "Controle de prazos"],
+    approval: "A revisão de um advogado e a assinatura.",
+    modules: [
+      { id: "assinatura", title: "Envio para assinatura", description: "Manda o documento aprovado e avisa quando voltar." },
+    ],
+  },
+  {
+    id: "dados",
+    area: "Operação",
+    icon: ChartColumn,
+    title: "Analista de dados",
+    description: "Reúne os números da empresa e explica o que mudou.",
+    included: ["Relatório no dia combinado", "Acesso só de leitura"],
+    approval: "A decisão sobre os números.",
+    modules: [
+      { id: "alertas", title: "Alertas", description: "Avisa quando um número sai do limite que você definiu." },
+    ],
+  },
+  {
+    id: "executivo",
+    area: "Operação",
+    icon: CalendarCheck,
+    title: "Assistente executivo",
+    description: "Organiza a rotina de quem dirige a empresa.",
+    included: ["Agenda", "E-mails e resumos", "Lembretes"],
+    approval: "O envio de mensagens em seu nome.",
+    modules: [
+      { id: "preparo", title: "Preparação de reuniões", description: "Reúne o contexto e os pontos para decidir." },
+    ],
+  },
+  {
+    id: "projetos",
+    area: "Operação",
+    icon: ListChecks,
+    title: "Gestor de projetos",
+    description: "Acompanha as tarefas e avisa quando um prazo está em risco.",
+    included: ["Tarefas e prazos", "Aviso de atraso"],
+    approval: "Mudança de prazo ou prioridade.",
+    modules: [
+      { id: "relatorio", title: "Relatório do projeto", description: "Resume o que andou e o que está parado." },
     ],
   },
 ];
@@ -139,34 +341,37 @@ export type Selection = Record<string, string[]>;
 export const presets: { title: string; selection: Selection }[] = [
   { title: "Vender pelo WhatsApp", selection: { atendente: ["catalogo", "pedidos", "pagamentos"] } },
   { title: "Atender com hora marcada", selection: { atendente: ["agenda"] } },
-  { title: "Equipe de vendas", selection: { prospeccao: [], atendente: [], acompanhamento: [] } },
-  { title: "Equipe de marketing", selection: { marketing: [], social: [] } },
-  { title: "Equipe administrativa", selection: { financeiro: [], contabil: [] } },
-  { title: "Equipe completa", selection: Object.fromEntries(roles.map(({ id }) => [id, []])) },
+  { title: "Equipe de vendas", selection: { prospeccao: [], sdr: [], acompanhamento: [] } },
+  { title: "Equipe de marketing", selection: { marketing: [], social: [], seo: [] } },
+  { title: "Equipe financeira", selection: { financeiro: [], cobranca: [], contabil: [] } },
+  { title: "Equipe de loja online", selection: { atendente: [], marketplace: [], estoque: [] } },
+  { title: "Equipe de pessoas", selection: { recrutamento: [], rh: [] } },
 ];
 
-export function isTeam(selection: Selection) {
-  return Object.keys(selection).length > 1;
+/** `custom` é a função que o visitante descreveu para o agente sob medida. */
+export function countAgents(selection: Selection, custom: string) {
+  return Object.keys(selection).length + (custom.trim() ? 1 : 0);
 }
 
-export function describeSelection(selection: Selection) {
-  const agents = Object.keys(selection).length;
+export function describeSelection(selection: Selection, custom: string) {
+  const agents = countAgents(selection, custom);
   const modules = Object.values(selection).flat().length;
   const extra = modules === 0 ? "" : modules === 1 ? " com 1 módulo" : ` com ${modules} módulos`;
   if (agents === 0) return "Escolha o primeiro agente";
   return agents === 1 ? `Um agente${extra}` : `Equipe de ${agents} agentes${extra}`;
 }
 
-export function selectionMessage(selection: Selection) {
+export function selectionMessage(selection: Selection, custom: string) {
+  const team = countAgents(selection, custom) > 1;
   const lines = roles
     .filter(({ id }) => selection[id])
     .map(({ id, title, modules }) => {
       const names = modules.filter((module) => selection[id].includes(module.id)).map((module) => module.title);
       return names.length ? `- ${title}: ${names.join(", ")}` : `- ${title}`;
     });
-  if (isTeam(selection)) lines.push(`- ${ORCHESTRATOR.title} (bônus)`);
-  const intro = isTeam(selection) ? "Montei esta equipe" : "Escolhi este agente";
-  return [`Olá! ${intro} no site e quero uma proposta:`, ...lines].join("\n");
+  if (custom.trim()) lines.push(`- Agente sob medida: ${custom.trim()}`);
+  if (team) lines.push(`- ${ORCHESTRATOR.title} (bônus)`);
+  return [`Olá! ${team ? "Montei esta equipe" : "Escolhi este agente"} no site e quero uma proposta:`, ...lines].join("\n");
 }
 
 export const concepts = [
@@ -196,6 +401,14 @@ export const faq = [
   {
     question: "Posso começar com um agente e aumentar depois?",
     answer: "Pode. Você começa com um cargo e acrescenta módulos ou outros agentes quando fizer sentido. Cada mudança tem o escopo e o valor combinados antes.",
+  },
+  {
+    question: "E se o cargo que eu preciso não estiver na lista?",
+    answer: "Criamos um agente sob medida. A lista é um ponto de partida: você descreve a função, e o diagnóstico define o que ele faz, quais sistemas acessa e o que depende de uma pessoa.",
+  },
+  {
+    question: "O agente já chega sabendo o trabalho?",
+    answer: "Ele é preparado com os documentos, as regras e os exemplos da sua empresa. Antes de entrar em uso, passa por um período de teste com você, e a AG LABS coordena os ajustes.",
   },
   {
     question: "O que o orquestrador faz?",

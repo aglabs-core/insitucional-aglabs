@@ -97,8 +97,8 @@ function Hero() {
           Monte sua equipe de agentes de IA
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
-          Cada agente ocupa um cargo na sua empresa. Comece com um, acrescente as funções de que precisa e junte outros
-          quando fizer sentido. A AG LABS usa agentes assim na própria operação.
+          Escolha os cargos que a sua empresa precisa ou descreva um novo. Cada agente é personalizado, aprende a sua
+          operação e tem a coordenação da AG LABS, que também trabalha com agentes no dia a dia.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
           <a href="#equipe" className={`${button} bg-blue-600 text-white hover:bg-blue-500`}>Montar minha equipe</a>
