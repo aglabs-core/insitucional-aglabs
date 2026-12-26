@@ -8,7 +8,7 @@ const WEBSITE = { "@id": `${SITE_URL}/#website` };
 const SERVICE = { "@id": `${SERVICE_URL}#servico` };
 
 // Os mesmos @id da página inicial: para o buscador, é a mesma empresa e o mesmo site.
-const company = [
+export const company = [
   {
     "@type": "Organization",
     ...ORGANIZATION,
@@ -42,7 +42,7 @@ function setupPrice(plan: Plan) {
   };
 }
 
-function breadcrumb(...pages: { name: string; path: string }[]) {
+export function breadcrumb(...pages: { name: string; path: string }[]) {
   return {
     "@type": "BreadcrumbList",
     itemListElement: [{ name: "AG LABS", path: "/" }, ...pages].map(({ name, path }, index) => ({
@@ -54,7 +54,7 @@ function breadcrumb(...pages: { name: string; path: string }[]) {
   };
 }
 
-function faqPage(url: string, questions: { question: string; answer: string }[]) {
+export function faqPage(url: string, questions: { question: string; answer: string }[]) {
   return {
     "@type": "FAQPage",
     "@id": `${url}#faq`,

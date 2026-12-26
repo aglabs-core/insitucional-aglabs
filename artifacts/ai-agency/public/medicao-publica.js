@@ -18,6 +18,8 @@
       "/atendente-de-ia/contabilidade",
       "/atendente-de-ia/lojas",
       "/atendente-de-ia/quanto-custa",
+      "/automacoes",
+      "/automacoes/solucoes",
       "/blog",
       "/blog/5-erros-empresas-implementar-ia-internamente",
       "/blog/agentes-ia-para-vendas-automacao-prospeccao-fechamento-2026",

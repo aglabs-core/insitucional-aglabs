@@ -13,7 +13,8 @@ Slogan: "IA aplicada — agentes, automações e sistemas para negócios em esca
   - Para lojas: https://aglabs.ia.br/atendente-de-ia/lojas
   - Para escritórios de contabilidade: https://aglabs.ia.br/atendente-de-ia/contabilidade
   - Quanto custa: https://aglabs.ia.br/atendente-de-ia/quanto-custa
-- Automação de processos e fluxos de trabalho: https://wf.aglabs.ia.br/
+- Automação de processos e fluxos de trabalho: https://aglabs.ia.br/automacoes
+  - Soluções em detalhe e dúvidas frequentes: https://aglabs.ia.br/automacoes/solucoes
 - Integrações, dados e analytics
 - Desenvolvimento web e software (sites, landing pages, sistemas e redesenho de interfaces): https://aglabs.ia.br/desenvolvimento-web
   - Portfólio: https://aglabs.ia.br/desenvolvimento-web/portfolio

@@ -20,6 +20,7 @@ export default defineConfig({
       configureServer(server) {
         server.middlewares.use((req, _res, next) => {
           if (/^\/atendente-de-ia\/[\w-]+\/?(\?|$)/.test(req.url ?? "")) req.url = "/atendente-de-ia.html";
+          if (/^\/automacoes(\/solucoes)?\/?(\?|$)/.test(req.url ?? "")) req.url = "/automacoes.html";
           if (/^\/desenvolvimento-web\/portfolio(\/[\w-]+)?\/?(\?|$)/.test(req.url ?? "")) req.url = "/desenvolvimento-web.html";
           next();
         });
@@ -54,6 +55,8 @@ export default defineConfig({
         main: path.resolve(import.meta.dirname, "index.html"),
         // Visual próprio, sem o CSS e o código da home (uma pasta de src por serviço).
         atendente: path.resolve(import.meta.dirname, "atendente-de-ia.html"),
+        // Idem, para as Automações (src/automacoes).
+        automacoes: path.resolve(import.meta.dirname, "automacoes.html"),
         desenvolvimentoWeb: path.resolve(import.meta.dirname, "desenvolvimento-web.html"),
       },
       output: {
