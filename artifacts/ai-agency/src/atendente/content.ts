@@ -35,7 +35,8 @@ export interface Plan {
 }
 
 // A fonte dos planos é a ficha "Produto - Atendente de IA" do ag-labs-knowledge.
-// Agenda, pedidos e pagamentos são integrações, então ficam só no Corporate.
+// O Pro aceita um único módulo, o de agenda, na agenda do próprio painel.
+// Pedidos, pagamentos e agenda em sistema externo ficam no Corporate.
 export const plans: Plan[] = [
   {
     name: "Start",
@@ -61,6 +62,7 @@ export const plans: Plan[] = [
       "Respostas pela sua documentação: lista de preços, políticas, contratos",
       "Follow-up com regras, limites e critérios de parada",
       "Relatório mensal de atendimentos e leads",
+      "Módulo de agenda opcional por mais R$ 97/mês, com implantação a partir de R$ 197",
     ],
   },
   {
@@ -71,8 +73,8 @@ export const plans: Plan[] = [
     setupLabel: "+ implantação a partir de R$ 397",
     startingAt: true,
     features: [
-      "Agente avançado, com a personalidade da marca",
-      "Agenda, pedidos e confirmação de pagamento, com o seu sistema integrado",
+      "1 agente avançado, com a personalidade da marca",
+      "Até 2 módulos inclusos, como agenda, pedidos e pagamentos",
       "Integrações conforme o escopo: CRM, APIs e MCPs",
       "Canais adicionais avaliados, por exemplo Telegram",
       "Aprovação sua nas ações que você escolher",
@@ -88,24 +90,24 @@ export const agentRoles = [
   { icon: "file", color: "#43209f", title: "Equipe comercial", description: "Explica contratos e condições na hora da negociação." },
   { icon: "team", color: "#8a5a12", title: "Colaboradores internos", description: "Tira as dúvidas rápidas da equipe no dia a dia." },
   { icon: "cart", color: "#a83244", title: "E-commerce", description: "Informa entregas e trocas. No Corporate, monta o pedido e confirma o pagamento." },
-  { icon: "calendar", color: "#b84e2b", title: "Agendamentos", description: "Marca e remarca reuniões e consultas, com a agenda integrada no Corporate." },
+  { icon: "calendar", color: "#b84e2b", title: "Agendamentos", description: "Marca e remarca reuniões e consultas, com o módulo de agenda, no Pro ou no Corporate." },
 ] as const;
 
 export const faq = [
   {
     question: "O que é um atendente de IA para WhatsApp?",
     answer:
-      "É um assistente que responde os clientes no WhatsApp da empresa usando as informações que ela aprovou. O da AG LABS atende 24 horas por dia e registra nome e contato. No Corporate, também agenda, monta pedidos e confirma pagamentos.",
+      "É um assistente que responde os clientes no WhatsApp da empresa usando as informações que ela aprovou. O da AG LABS atende 24 horas por dia e registra nome e contato. Com os módulos, também agenda, monta pedidos e confirma pagamentos.",
   },
   {
     question: "Ele agenda, registra pedidos e confirma pagamentos?",
     answer:
-      "Sim, no Corporate. Ele mostra os horários livres e marca, monta o pedido na conversa e confere no banco se o pagamento caiu, sem esperar alguém da equipe. Cada função é ligada ao sistema que você usa, e o diagnóstico confirma a integração.",
+      "Sim. Ele mostra os horários livres e marca, monta o pedido na conversa e confere no banco se o pagamento caiu, sem esperar alguém da equipe. A agenda do painel pode entrar no Pro, como módulo. Pedidos, pagamentos e agenda em outro sistema fazem parte do Corporate, e o diagnóstico confirma a integração.",
   },
   {
     question: "Quanto custa?",
     answer:
-      "O plano Start custa R$ 147 por mês, sem taxa de implantação separada. O Pro custa R$ 297 por mês, com implantação de R$ 197. O Corporate parte de R$ 597 por mês, com implantação a partir de R$ 397.",
+      "O plano Start custa R$ 147 por mês, sem taxa de implantação separada. O Pro custa R$ 297 por mês, com implantação de R$ 197, e aceita o módulo de agenda por mais R$ 97 por mês, com implantação a partir de R$ 197. O Corporate, com 1 agente e até 2 módulos, parte de R$ 597 por mês, com implantação a partir de R$ 397.",
   },
   {
     question: "Existe algum custo além da mensalidade?",

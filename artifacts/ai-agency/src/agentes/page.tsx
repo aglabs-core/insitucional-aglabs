@@ -85,7 +85,7 @@ function Project() {
         <h2 className="display display-xl max-w-3xl">Da ideia ao primeiro dia de trabalho</h2>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#3b465c]">
           O agente personalizado é contratado no Corporate. Como cada equipe é diferente, o valor final sai na proposta. Se você
-          precisa só de atendimento no WhatsApp, veja os{" "}
+          precisa só de atendimento no WhatsApp, com ou sem agenda, veja os{" "}
           <a href="/atendente-de-ia#planos" className={`font-medium text-blue-700 underline underline-offset-4 ${focus}`}>
             planos do Atendente de IA
           </a>

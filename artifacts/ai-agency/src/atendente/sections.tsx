@@ -39,7 +39,7 @@ export function Hero() {
         <div className="lp-hero-text">
           <h1>Atendente de IA para WhatsApp que não fecha às 18h</h1>
           <p>
-            Responde seus clientes 24 horas por dia com as informações que você aprovou. No Corporate, também agenda,
+            Responde seus clientes 24 horas por dia com as informações que você aprovou. Com os módulos, também agenda,
             monta pedidos e confirma pagamentos.
           </p>
           <div className="lp-actions">
@@ -64,7 +64,7 @@ export function Demo() {
         <p>Toque em um negócio. Repare em duas coisas: de onde sai cada resposta e como ele resolve o pedido até o fim.</p>
       </div>
       <DemoChat />
-      <p className="lp-note">Negócios e conversas de exemplo. Agenda, pedidos e confirmação de pagamento fazem parte do Corporate.</p>
+      <p className="lp-note">Negócios e conversas de exemplo. A agenda é um módulo do Pro ou do Corporate. Pedidos e pagamentos fazem parte do Corporate.</p>
     </section>
   );
 }
@@ -235,7 +235,7 @@ export function Plans() {
                   <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
                     <path d="M3 9.5l4 4L15 5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                  {feature}
+                  {feature.replace(/R\$ /g, "R$\u00a0")}
                 </li>
               ))}
             </ul>

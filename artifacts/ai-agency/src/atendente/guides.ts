@@ -49,9 +49,9 @@ const clinics: SegmentGuide = {
   label: "Clínicas e consultórios",
   title: "Atendente de IA para clínicas no WhatsApp | AG LABS",
   description:
-    "Atendente de IA que responde pacientes no WhatsApp sobre convênio, preparo e valores. Com a agenda integrada, marca a consulta sozinho.",
+    "Atendente de IA que responde pacientes no WhatsApp sobre convênio, preparo e valores. Com o módulo de agenda, marca a consulta sozinho.",
   h1: "Atendente de IA para clínicas e consultórios",
-  lead: "Responde no WhatsApp sobre convênio, preparo de exame, valores e endereço, mesmo com a recepção ocupada. Com a agenda integrada, marca e remarca consultas sozinho. Dúvida de saúde vai para a sua equipe.",
+  lead: "Responde no WhatsApp sobre convênio, preparo de exame, valores e endereço, mesmo com a recepção ocupada. Com o módulo de agenda, marca e remarca consultas sozinho. Dúvida de saúde vai para a sua equipe.",
   message: "Oi, Maia! Vi a página para clínicas e quero saber mais.",
   chat: {
     name: "Clínica Vida Leve",
@@ -71,7 +71,7 @@ const clinics: SegmentGuide = {
       { asks: "Vocês atendem o meu convênio?", source: "Lista de convênios e planos aceitos", outcome: "Ele responde" },
       { asks: "Como é o preparo do exame?", source: "Orientações escritas pela clínica", outcome: "Ele responde" },
       { asks: "Quanto custa a consulta particular?", source: "Tabela de valores", outcome: "Ele responde" },
-      { asks: "Preciso remarcar minha consulta.", source: "Agenda integrada, no Corporate", outcome: "Ele remarca" },
+      { asks: "Preciso remarcar minha consulta.", source: "Módulo de agenda, no Pro ou no Corporate", outcome: "Ele remarca" },
       { asks: "Meu exame deu alterado. É grave?", source: "Não busca resposta", outcome: "A equipe responde", team: true },
       { asks: "Estou passando mal agora.", source: "Aviso de urgência definido pela clínica", outcome: "Avisa e chama a equipe", team: true },
     ],
@@ -104,13 +104,13 @@ const clinics: SegmentGuide = {
   },
   plan: {
     name: "Pro",
-    why: "Responde pelos documentos da clínica: convênios, preparos e valores. O pedido de horário chega registrado para a recepção.",
-    upgrade: "No Corporate, ele consulta a agenda, marca, remarca e confirma a consulta sozinho. O diagnóstico verifica se o sistema da clínica permite a integração.",
+    why: "Responde pelos documentos da clínica: convênios, preparos e valores. Com o módulo de agenda, por mais R$ 97 por mês e implantação a partir de R$ 197, também marca, remarca e confirma consultas na agenda do painel.",
+    upgrade: "Se a clínica já usa outro sistema de agenda, a integração é feita no Corporate. O diagnóstico verifica se o sistema permite.",
   },
   faq: [
     {
       question: "O atendente de IA marca consulta sozinho?",
-      answer: "Marca, no Corporate. Com a agenda da clínica integrada, ele mostra os horários livres, marca, remarca e confirma sem passar pela recepção. O diagnóstico verifica se o sistema permite. O Start e o Pro não têm agenda: neles, o pedido de horário fica registrado para a recepção.",
+      answer: "Marca, com o módulo de agenda. Ele mostra os horários livres, marca, remarca e confirma sem passar pela recepção. No Pro, usa a agenda do próprio painel. Para usar o sistema que a clínica já tem, o plano é o Corporate, e o diagnóstico verifica a integração. Sem o módulo, o pedido de horário fica registrado para a recepção.",
     },
     {
       question: "Ele pode dar orientação médica?",
@@ -304,7 +304,7 @@ const cost: CostGuide = {
     },
     {
       question: "Quando a integração muda o preço?",
-      answer: "Agenda, pedidos, pagamentos, estoque e outros sistemas entram no Corporate. Ele parte de R$ 597 por mês, com implantação a partir de R$ 397. A equipe confirma o valor final na proposta.",
+      answer: "O módulo de agenda, no próprio painel, soma R$ 97 por mês ao Pro, com implantação a partir de R$ 197. Pedidos, pagamentos, estoque e agenda em outro sistema entram no Corporate, que inclui 1 agente e até 2 módulos. Ele parte de R$ 597 por mês, com implantação a partir de R$ 397. A equipe confirma o valor final na proposta.",
     },
   ],
 };
