@@ -263,10 +263,10 @@ export function TeamBuilder() {
               );
             })}
             {team.length > 0 && (
-              <div className="pointer-events-none sticky bottom-4 z-10 mt-6 flex justify-center">
+              <div className="mt-6 flex justify-center">
                 <a
                   href="#foto"
-                  className={`pointer-events-auto flex min-h-14 items-center gap-3 rounded-sm bg-[#03050b] py-1.5 pl-4 pr-5 font-semibold text-white shadow-[0_14px_40px_-12px_rgba(3,5,11,0.7)] ${focus}`}
+                  className={`flex min-h-14 items-center gap-3 rounded-sm bg-[#03050b] py-1.5 pl-4 pr-5 font-semibold text-white ${focus}`}
                 >
                   <span aria-hidden="true" className="flex -space-x-1.5">
                     {team.slice(0, 4).map(({ id }) => <Bot key={id} id={id} className="w-8 sm:w-10" />)}
