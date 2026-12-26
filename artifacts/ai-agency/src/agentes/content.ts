@@ -7,9 +7,9 @@ export const PATH = "/agentes-de-ia";
 export const LAST_UPDATED = "2026-12-26";
 
 export const seo = {
-  title: "Agentes de IA para empresas | AG LABS",
+  title: "Agentes de IA personalizados para empresas | AG LABS",
   description:
-    "Agentes de IA para atendimento, vendas, relatórios, conteúdo e processos internos. A AG LABS cria o agente com as informações, os sistemas e os limites da sua empresa.",
+    "Agentes de IA sob medida para vendas, relatórios, conteúdo, atendimento e processos internos. A AG LABS faz o diagnóstico e define escopo e valor em proposta.",
 };
 
 export const WHATSAPP_URL = `https://wa.me/5564993259857?text=${encodeURIComponent(
@@ -85,7 +85,7 @@ export const faq = [
   {
     question: "Quanto custa um agente de IA?",
     answer:
-      "O Atendente de IA para WhatsApp tem planos com preço publicado. Os outros agentes são orçados por proposta, depois do diagnóstico, porque o valor depende das tarefas e dos sistemas que serão integrados.",
+      "O agente personalizado é o Corporate, com valor definido em proposta depois do diagnóstico, porque depende das tarefas e dos sistemas que serão integrados. Para atender clientes no WhatsApp, há também os planos Start e Pro, com preço publicado.",
   },
   {
     question: "O agente pode usar os sistemas que a empresa já tem?",

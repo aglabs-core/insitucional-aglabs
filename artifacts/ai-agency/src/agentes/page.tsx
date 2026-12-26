@@ -91,11 +91,11 @@ function Hero() {
     <section className={`${container} grid items-center gap-12 pb-20 pt-10 md:pb-28 md:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16`}>
       <div>
         <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-white text-balance md:text-5xl lg:text-6xl">
-          Agentes de IA para a rotina da sua empresa
+          Agentes de IA personalizados para a sua empresa
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
           O agente recebe uma tarefa, consulta as informações da empresa, usa os sistemas que você liberou e entrega o
-          resultado. Atender clientes no WhatsApp é uma dessas tarefas, e há várias outras.
+          resultado. Cada um é feito sob medida para uma função.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
           <ContactButton>Falar sobre um agente</ContactButton>
@@ -230,11 +230,12 @@ function Project() {
         <div>
           <h2 className={heading}>Como contratar</h2>
           <p className={lead}>
-            O Atendente de IA para WhatsApp tem{" "}
+            O agente personalizado é o nosso Corporate: não tem pacote fechado, e o valor sai em proposta depois do
+            diagnóstico. Se você precisa só de atendimento no WhatsApp, veja os{" "}
             <a href="/atendente-de-ia#planos" className={`text-white underline underline-offset-4 ${focus}`}>
-              planos com preço publicado
+              planos do Atendente de IA
             </a>
-            . Os outros agentes são feitos sob medida, com valor definido em proposta depois do diagnóstico.
+            .
           </p>
         </div>
         <ol className="space-y-8">
