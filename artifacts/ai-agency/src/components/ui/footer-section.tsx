@@ -51,8 +51,7 @@ const footerLinks: FooterSection[] = [
   {
     label: "Soluções",
     links: [
-      { title: "Agentes de IA", href: "/agentes-de-ia" },
-      { title: "Atendente de IA", href: "/atendente-de-ia" },
+      { title: "Agentes de IA", href: "/atendente-de-ia" },
       { title: "Automações", href: "/automacoes" },
       { title: "Desenvolvimento web", href: "/desenvolvimento-web" },
     ],

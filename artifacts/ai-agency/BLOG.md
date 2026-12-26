@@ -55,7 +55,6 @@ a variação da capa.
 Produtos de nicho entram como CTA do post quando a pauta é do público deles (campo `product`
 no `blog-meta.json`):
 
-- **Agentes de IA** (https://aglabs.ia.br/agentes-de-ia) — pautas sobre agentes além do atendimento: vendas, relatórios, equipe de agentes. Pilares `automacao` e `estrategia`.
 - **Barberias** (https://barberias.com.br/) — pautas de barbearia: agenda, faltas, equipe, comissão. Pilar `atendimento`.
 - **Members** (https://members.ia.br/) — pautas de quem vende curso ou conteúdo digital. Pilar `criar-com-ia`.
 - **Viajeki** (https://viajeki.com.br/) — pautas de planejamento de viagem com IA. Pilar `criar-com-ia`.
