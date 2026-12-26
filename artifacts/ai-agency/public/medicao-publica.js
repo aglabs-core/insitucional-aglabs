@@ -13,6 +13,7 @@
     "prefix": "agsite",
     "paths": [
       "/",
+      "/agentes-de-ia",
       "/atendente-de-ia",
       "/atendente-de-ia/clinicas",
       "/atendente-de-ia/contabilidade",

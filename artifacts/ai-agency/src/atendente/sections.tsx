@@ -280,6 +280,7 @@ export function Footer() {
           <a href="/atendente-de-ia/lojas">Para lojas</a>
           <a href="/atendente-de-ia/contabilidade">Para contabilidade</a>
           <a href="/atendente-de-ia/quanto-custa">Quanto custa</a>
+          <a href="/agentes-de-ia">Outros agentes de IA</a>
           <a href="/">Site da AG LABS</a>
           <a href="https://aglabs.app.br/">App AGLabs</a>
           <a href="https://www.instagram.com/ag_labs/">Instagram</a>
