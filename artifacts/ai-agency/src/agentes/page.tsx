@@ -1,22 +1,24 @@
-import { ArrowRight, Check, ChevronDown, Clock, UserCheck } from "lucide-react";
+import { Check, ChevronDown, Clock, UserCheck } from "lucide-react";
 import { Footer } from "@/components/ui/footer-section";
-import { WHATSAPP_URL, areas, comparison, faq, steps } from "./content";
+import { concepts, faq, steps, whatsappUrl } from "./content";
+import { TeamBuilder } from "./team-builder";
+import { container, focus, heading, lead } from "./styles";
+
+const CONTACT_URL = whatsappUrl("Olá! Vi a página de agentes de IA e quero falar sobre um agente para a minha empresa.");
 
 // Sai pronta no HTML do build (shell.tsx) e o React só a hidrata. Por isso
 // nada aqui pode depender de window durante o render.
 
-const container = "mx-auto w-full max-w-6xl px-6";
-const heading = "text-3xl font-semibold leading-tight text-white text-balance md:text-4xl";
-const lead = "mt-4 max-w-2xl leading-relaxed text-white/70";
-const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400";
+
+const button = `inline-flex min-h-12 items-center justify-center rounded-full px-6 text-sm font-semibold transition-colors ${focus}`;
 
 function ContactButton({ children }: { children: string }) {
   return (
     <a
-      href={WHATSAPP_URL}
+      href={CONTACT_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex min-h-12 items-center justify-center rounded-full bg-blue-600 px-6 text-sm font-semibold text-white transition-colors hover:bg-blue-500 ${focus}`}
+      className={`${button} bg-blue-600 text-white hover:bg-blue-500`}
     >
       {children}
     </a>
@@ -31,13 +33,13 @@ function Header() {
         AG LABS
       </a>
       <nav aria-label="Principal" className="hidden items-center gap-8 md:flex">
-        <a href="#areas" className={link}>O que fazem</a>
+        <a href="#equipe" className={link}>Monte a equipe</a>
         <a href="#limites" className={link}>Limites</a>
         <a href="#projeto" className={link}>Como contratar</a>
         <a href="#duvidas" className={link}>Dúvidas</a>
       </nav>
       <a
-        href={WHATSAPP_URL}
+        href={CONTACT_URL}
         target="_blank"
         rel="noopener noreferrer"
         className={`inline-flex min-h-11 items-center rounded-full border border-white/25 px-5 text-sm font-medium text-white transition-colors hover:border-white/60 ${focus}`}
@@ -48,40 +50,41 @@ function Header() {
   );
 }
 
-const taskSteps = [
-  "Leu as vendas da semana na planilha",
-  "Comparou com a semana anterior",
-  "Escreveu o resumo e montou o relatório",
+const chat = [
+  { from: "client", text: "Quero 20 canecas com a logo da empresa." },
+  { from: "agent", text: "Certo, 20 canecas com a sua logo. O total é R$ 700. Posso enviar o Pix?" },
+  { from: "client", text: "Pode. Acabei de pagar." },
+  { from: "agent", text: "Pagamento confirmado. Seu pedido já foi para a produção." },
 ];
 
-/** Exemplo de tarefa: o agente trabalha sozinho até o ponto que pede uma pessoa. */
-function TaskExample() {
+/** Exemplo fictício de uma conversa e do módulo que cuida de cada parte. */
+function ChatExample() {
   return (
     <figure className="w-full">
-      <div className="rounded-3xl border border-white/10 bg-[#0b1020] p-6 shadow-[0_30px_80px_-30px_rgba(37,99,235,0.55)] md:p-8">
-        <p className="text-sm text-white/60">Pedido</p>
-        <p className="mt-1 text-lg font-medium leading-snug text-white">
-          Toda segunda, envie o relatório de vendas para a diretoria.
-        </p>
-        <ul className="mt-6 space-y-4 border-t border-white/10 pt-6">
-          {taskSteps.map((step) => (
-            <li key={step} className="flex items-start gap-3 text-sm text-white/80">
-              <Check className="mt-0.5 size-4 shrink-0 text-blue-400" aria-hidden="true" />
-              {step}
+      <div className="rounded-3xl border border-white/10 bg-[#0b1020] p-5 shadow-[0_30px_80px_-30px_rgba(37,99,235,0.55)] md:p-8">
+        <p className="text-sm font-semibold text-white">Atendente com três módulos</p>
+        <ul className="mt-5 space-y-3">
+          {chat.map(({ from, text }) => (
+            <li
+              key={text}
+              className={`w-fit max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                from === "agent" ? "ml-auto rounded-br-sm bg-blue-600 text-white" : "rounded-bl-sm bg-white/10 text-white/90"
+              }`}
+            >
+              {text}
             </li>
           ))}
         </ul>
-        <div className="mt-6 rounded-2xl bg-blue-600 p-5 text-white">
-          <p className="flex items-center gap-2 text-sm font-semibold">
-            <UserCheck className="size-4 shrink-0" aria-hidden="true" />
-            Esperando a sua aprovação
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-white/90">
-            O relatório está pronto. Ele só segue para a diretoria depois que você conferir.
-          </p>
-        </div>
+        <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/10 pt-5">
+          {["Catálogo", "Pedidos", "Confirmação de pagamento"].map((name) => (
+            <li key={name} className="flex items-center gap-2 text-sm text-white/80">
+              <Check className="size-4 shrink-0 text-blue-400" aria-hidden="true" />
+              {name}
+            </li>
+          ))}
+        </ul>
       </div>
-      <figcaption className="mt-3 text-xs text-white/60">Exemplo de tarefa, criado para esta página.</figcaption>
+      <figcaption className="mt-3 text-xs text-white/60">Conversa fictícia, criada para esta página.</figcaption>
     </figure>
   );
 }
@@ -91,103 +94,42 @@ function Hero() {
     <section className={`${container} grid items-center gap-12 pb-20 pt-10 md:pb-28 md:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16`}>
       <div>
         <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-white text-balance md:text-5xl lg:text-6xl">
-          Agentes de IA personalizados para a sua empresa
+          Monte sua equipe de agentes de IA
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
-          O agente recebe uma tarefa, consulta as informações da empresa, usa os sistemas que você liberou e entrega o
-          resultado. Cada um é feito sob medida para uma função.
+          Cada agente ocupa um cargo na sua empresa. Comece com um, acrescente as funções de que precisa e junte outros
+          quando fizer sentido.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <ContactButton>Falar sobre um agente</ContactButton>
-          <a href="#areas" className={`text-sm font-medium text-white underline underline-offset-4 ${focus}`}>
-            Ver o que eles fazem
+          <a href="#equipe" className={`${button} bg-blue-600 text-white hover:bg-blue-500`}>Montar minha equipe</a>
+          <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center text-sm font-medium text-white underline underline-offset-4 ${focus}`}>
+            Prefiro conversar
           </a>
         </div>
       </div>
-      <TaskExample />
+      <ChatExample />
     </section>
   );
 }
 
-function Areas() {
+function Concepts() {
   return (
-    <section id="areas" className="scroll-mt-6 border-t border-white/10 bg-[#0a0a0a] py-20 md:py-28">
+    <section className="border-t border-white/10 bg-[#0a0a0a] py-20 md:py-28">
       <div className={container}>
-        <h2 className={heading}>O que um agente pode fazer</h2>
+        <h2 className={heading}>Agente, módulo ou equipe?</h2>
         <p className={lead}>
-          Cada agente é criado para uma função. Estes são alguns exemplos, e o que cabe no seu caso depende dos sistemas que
-          a empresa usa.
+          Se a função ajuda no mesmo trabalho, é um módulo. Se o trabalho é outro, é um novo agente.
         </p>
-        <ul className="mt-12 divide-y divide-white/10 border-y border-white/10">
-          {areas.map(({ icon: Icon, title, description, example, link }) => (
-            <li key={title} className="grid gap-4 py-8 md:grid-cols-[1fr_1.4fr_1fr] md:gap-10">
-              <h3 className="flex items-start gap-3 text-xl font-semibold text-white">
-                <Icon className="mt-1 size-5 shrink-0 text-blue-400" aria-hidden="true" />
-                {title}
-              </h3>
-              <div>
-                <p className="leading-relaxed text-white/75">{description}</p>
-                {link && (
-                  <a
-                    href={link.href}
-                    className={`mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-blue-400 hover:text-blue-300 ${focus}`}
-                  >
-                    {link.label}
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-              <p className="text-sm leading-relaxed text-white/60">
-                <span className="block text-xs text-white/60">Pedido de exemplo</span>
-                {example}
-              </p>
-            </li>
+        <dl className="mt-12 grid gap-10 md:grid-cols-3">
+          {concepts.map(({ title, text, example }) => (
+            <div key={title} className="border-t border-white/20 pt-6">
+              <dt className="text-xl font-semibold text-white">{title}</dt>
+              <dd className="mt-3 leading-relaxed text-white/75">{text}</dd>
+              <dd className="mt-3 text-sm leading-relaxed text-white/60">Exemplo: {example}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </div>
-    </section>
-  );
-}
-
-function Comparison() {
-  return (
-    <section className={`${container} py-20 md:py-28`}>
-      <h2 className={heading}>Agente ou automação?</h2>
-      <p className={lead}>
-        Se a tarefa tem sempre os mesmos passos, uma automação costuma bastar e é mais simples de manter. O agente entra
-        quando é preciso interpretar. Os dois também funcionam juntos.
-      </p>
-      <table className="mt-10 block w-full text-left md:table">
-        <thead className="sr-only md:not-sr-only md:table-header-group">
-          <tr className="text-sm text-white/60">
-            <td className="w-1/5 pb-4" />
-            <th scope="col" className="w-2/5 pb-4 pr-8 font-medium">Automação</th>
-            <th scope="col" className="w-2/5 pb-4 font-medium">Agente de IA</th>
-          </tr>
-        </thead>
-        <tbody className="block md:table-row-group">
-          {comparison.map(({ topic, automation, agent }) => (
-            <tr key={topic} className="block border-t border-white/10 py-6 md:table-row md:py-0">
-              <th scope="row" className="block font-semibold text-white md:table-cell md:py-6 md:pr-8 md:align-top">{topic}</th>
-              <td className="mt-3 block leading-relaxed text-white/75 md:mt-0 md:table-cell md:py-6 md:pr-8 md:align-top">
-                <span aria-hidden="true" className="block text-xs text-white/60 md:hidden">Automação</span>
-                {automation}
-              </td>
-              <td className="mt-3 block leading-relaxed text-white md:mt-0 md:table-cell md:py-6 md:align-top">
-                <span aria-hidden="true" className="block text-xs text-white/60 md:hidden">Agente de IA</span>
-                {agent}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <a
-        href="/automacoes"
-        className={`mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-blue-400 hover:text-blue-300 ${focus}`}
-      >
-        Conhecer as automações
-        <ArrowRight className="size-4" aria-hidden="true" />
-      </a>
     </section>
   );
 }
@@ -230,8 +172,8 @@ function Project() {
         <div>
           <h2 className={heading}>Como contratar</h2>
           <p className={lead}>
-            O agente personalizado é o nosso Corporate: não tem pacote fechado, e o valor sai em proposta depois do
-            diagnóstico. Se você precisa só de atendimento no WhatsApp, veja os{" "}
+            O agente personalizado é contratado no Corporate. Como cada equipe é diferente, o valor final sai na proposta.
+            Se você precisa só de atendimento no WhatsApp, veja os{" "}
             <a href="/atendente-de-ia#planos" className={`text-white underline underline-offset-4 ${focus}`}>
               planos do Atendente de IA
             </a>
@@ -298,8 +240,8 @@ export default function AgentsPage() {
       <Header />
       <main>
         <Hero />
-        <Areas />
-        <Comparison />
+        <Concepts />
+        <TeamBuilder />
         <Limits />
         <Project />
         <Faq />

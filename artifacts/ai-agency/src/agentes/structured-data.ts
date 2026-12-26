@@ -1,6 +1,6 @@
 import { SITE_URL } from "@/atendente/content";
 import { breadcrumb, company, faqPage } from "@/atendente/structured-data";
-import { LAST_UPDATED, PATH, areas, faq, seo } from "./content";
+import { LAST_UPDATED, PATH, faq, roles, seo } from "./content";
 
 const URL = `${SITE_URL}${PATH}`;
 const ORGANIZATION = { "@id": `${SITE_URL}/#organization` };
@@ -33,12 +33,12 @@ export function agentsStructuredData() {
         description: seo.description,
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Funções dos agentes",
-          itemListElement: areas.map(({ title, description, link }) => ({
+          name: "Agentes",
+          itemListElement: roles.map(({ title, description, link }) => ({
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: title,
+              name: `Agente de IA: ${title}`,
               description,
               ...(link && { url: `${SITE_URL}${link.href}` }),
             },
