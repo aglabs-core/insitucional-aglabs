@@ -37,7 +37,7 @@ const slides: SlideData[] = [
       "Criamos sites, landing pages e sistemas, e redesenhamos o software que você já tem para ficar mais claro e mais rápido de usar.",
     accent: "#C4956A",
     imageUrl: "/img/case-1.webp",
-    link: "https://lp.aglabs.ia.br/",
+    link: "/desenvolvimento-web",
   },
   {
     title: "Templates VibeKit",

@@ -84,7 +84,12 @@
       "/blog/vibecoding-para-pequenas-empresas-crm-simples-ia",
       "/blog/web-nasceu-organizar-informacao",
       "/blog/webhooks-idempotentes-evitar-pedidos-duplicados",
-      "/blog/whatsapp-business-ia-mudando-varejo"
+      "/blog/whatsapp-business-ia-mudando-varejo",
+      "/desenvolvimento-web",
+      "/desenvolvimento-web/portfolio",
+      "/desenvolvimento-web/portfolio/mecard",
+      "/desenvolvimento-web/portfolio/tom-crm",
+      "/desenvolvimento-web/portfolio/viajeki"
     ]
   };
   const framePath = '/ag-estatisticas.html';

@@ -6,7 +6,7 @@ import { SERVICE_PATH, SOLUTIONS_PATH } from "./paths";
 import SolutionsPage from "./solutions-page";
 import { serviceStructuredData, solutionsStructuredData } from "./structured-data";
 
-// Usado só no build (scripts/automacoes-shell.mjs): HTML completo de cada
+// Usado só no build (scripts/service-shell.mjs): HTML completo de cada
 // página, para quem não executa JavaScript ler as soluções e as dúvidas.
 
 interface PageSeo {

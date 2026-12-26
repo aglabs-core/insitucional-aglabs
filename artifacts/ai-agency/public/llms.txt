@@ -16,7 +16,8 @@ Slogan: "IA aplicada — agentes, automações e sistemas para negócios em esca
 - Automação de processos e fluxos de trabalho: https://aglabs.ia.br/automacoes
   - Soluções em detalhe e dúvidas frequentes: https://aglabs.ia.br/automacoes/solucoes
 - Integrações, dados e analytics
-- Desenvolvimento web e software (sites, landing pages, sistemas e redesenho de interfaces): https://lp.aglabs.ia.br/
+- Desenvolvimento web e software (sites, landing pages, sistemas e redesenho de interfaces): https://aglabs.ia.br/desenvolvimento-web
+  - Portfólio: https://aglabs.ia.br/desenvolvimento-web/portfolio
 
 ## Produtos próprios
 - Tom CRM — CRM para atender e vender pelo WhatsApp em equipe, com o Tom, assistente de IA; plano grátis e CRM + Tom por R$ 149/mês: https://tom.aglabs.ia.br/

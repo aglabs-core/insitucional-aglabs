@@ -1,0 +1,44 @@
+.bio-reel { --phone: clamp(186px, 19vw, 252px); text-align: center; }
+.bio-stage {
+  position: relative; display: grid; place-items: center;
+  height: calc(var(--phone) * 2 + 52px);
+  perspective: 1500px; touch-action: pan-y pinch-zoom; user-select: none;
+  isolation: isolate;
+}
+.bio-glow {
+  position: absolute; width: 115%; height: 100%;
+  mask-image: radial-gradient(ellipse, #0009, transparent 69%);
+  transition: background-color .5s;
+}
+.bio-phone {
+  position: absolute; width: var(--phone); aspect-ratio: 1 / 2;
+  border: 5px solid #18181b; border-radius: calc(var(--phone) * .125);
+  background: #fff; overflow: hidden; cursor: grab;
+  box-shadow: 0 0 0 1px #aaa, 0 19px 30px -12px #10102045;
+  padding: 0; display: block;
+}
+.bio-phone:active { cursor: grabbing; }
+.bio-phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; }
+.bio-controls {
+  display: grid; grid-template-columns: 44px minmax(0,1fr) 44px;
+  align-items: center; margin: 15px auto 0; max-width: 440px;
+}
+.bio-reel .bio-controls button {
+  justify-content: center; padding: 0; gap: 0;
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border: 1px solid #c5c5cb; border-radius: 50%; cursor: pointer;
+}
+.bio-controls button:hover { color: white; background: #2454e6; }
+.bio-controls small { color: #585861; font: 600 11px Inter; letter-spacing: .04em; }
+.bio-controls strong { display: block; font-size: clamp(18px, 3vw, 26px); letter-spacing: -.045em; margin-block: 5px; }
+.bio-controls a, .bio-credit a { color: #2454e6; font-size: 14px; font-weight: 600; }
+.bio-controls button svg { display: block; margin: 0; }
+.bio-controls a svg { display: inline; vertical-align: middle; }
+.bio-credit { text-align: center; margin: 36px auto 0; font-size: 14px; color: #54545a; line-height: 1.65; }
+@media(max-width: 760px) {
+  .bio-reel { --phone: clamp(178px, 55vw, 225px); }
+  .bio-controls a { font-size: 12px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .bio-phone, .bio-glow { transition: none; }
+}

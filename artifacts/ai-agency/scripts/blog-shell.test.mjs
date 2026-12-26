@@ -40,7 +40,7 @@ test("blog and articles deliver the actual layout and sanitized readable content
   assert.match(article, /<strong[^>]*>legível<\/strong>/);
   assert.match(article, /journal-article/);
   assert.doesNotMatch(article, /<script|javascript:|onerror=|&lt;h2/);
-  const quote = "https://lp.aglabs.ia.br/?origem=blog-sites#orcamento";
+  const quote = "https://aglabs.ia.br/desenvolvimento-web?origem=blog-sites#orcamento";
   assert.ok(article.includes('href="' + quote + '"'));
   assert.match(article, /Pedir orçamento de site/);
   const contact = (html) => Array.from(html.matchAll(/href="(https:\/\/wa\.me\/\d+\?text=[^"]+)"/g),

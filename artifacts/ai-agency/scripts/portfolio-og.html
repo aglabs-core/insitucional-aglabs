@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Portfólio AG LABS • capa 1200 × 630</title>
+<style>
+@font-face{font-family:Inter;src:url(../public/desenvolvimento-web/fonts/inter-latin.woff2)}
+@font-face{font-family:Caveat;src:url(../public/desenvolvimento-web/fonts/caveat-latin.woff2)}
+body{margin:0;width:1200px;height:630px;overflow:hidden;background:#090909;color:white;font:500 25px Inter}
+main{position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at right top,#10286a 0%,transparent 49%)}
+canvas{position:absolute;z-index:-1}
+header{position:absolute;top:54px;left:69px;display:flex;align-items:center;gap:7px;font-weight:800;letter-spacing:-1px}
+img{width:52px;filter:brightness(0) invert(1)}
+h1{position:absolute;left:66px;top:191px;margin:0;padding:0 43px 21px 25px;font:740 175px/1.12 Inter;letter-spacing:-.085em;border:2px dashed #86a8ff;transform:rotate(-4deg);background:#090909e8}
+i{position:absolute;width:12px;height:12px;background:white;border:3px solid #2454e6;transform:translate(-50%,-50%)}
+footer{position:absolute;bottom:62px;left:73px;letter-spacing:-.04em;font-size:31px}
+aside{position:absolute;left:832px;top:441px;font:700 48px Caveat;transform:rotate(-8deg)}
+svg{position:absolute;left:785px;top:368px}
+</style>
+<main>
+<canvas width="1200" height="630"></canvas>
+<header><img src="../public/android-chrome-192x192.png"> LABS</header>
+<h1>Portfólio</h1>
+<svg width="99" height="115" viewBox="0 0 99 115"><path d="M6 5L89 61L49 65L27 100Z" fill="#2454e6" stroke="white" stroke-width="5" stroke-linejoin="round"/></svg>
+<aside>por Antonio Garcia</aside>
+<footer>Design &amp; desenvolvimento web</footer>
+</main>
+<script>
+for(const x of [0,50,100]) for(const y of [0,50,100]){
+ if(x===50 && y===50)continue
+ const handle=document.createElement('i')
+ handle.style.cssText='left:'+x+'%;top:'+y+'%'
+ document.querySelector('h1').append(handle)
+}
+const ctx=document.querySelector('canvas').getContext('2d')
+for(let i=0;i<120;i++){
+ ctx.beginPath()
+ ctx.ellipse(740+i*4,25+i*1.6,315,148,i*.017-1.2,0,Math.PI*2)
+ ctx.strokeStyle='hsl(224 100% '+(53+i*.22)+'%)'
+ ctx.lineWidth=2
+ ctx.stroke()
+}
+</script>
+</html>

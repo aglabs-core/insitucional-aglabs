@@ -205,7 +205,7 @@ const HomePage = () => {
             }
             description="Criamos Websites de alto desempenho com design profissional, copywriting estratégico e integração com IA, prontas para atrair, engajar e converter seus clientes."
             buttonText="Criar minha Landing Page"
-            buttonUrl="https://lp.aglabs.ia.br/"
+            buttonUrl="/desenvolvimento-web"
             imageSrc="/img/cta-websites.webp"
             imageAlt="AG LABS - Landing Pages"
           />
