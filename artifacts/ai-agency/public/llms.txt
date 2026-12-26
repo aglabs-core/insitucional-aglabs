@@ -8,6 +8,7 @@ Atuação: Brasil. Idioma principal: português do Brasil (pt-BR).
 Slogan: "IA aplicada — agentes, automações e sistemas para negócios em escala".
 
 ## Serviços
+- Agentes de IA para empresas (atendimento, vendas, relatórios, conteúdo e processos internos), por proposta: https://aglabs.ia.br/agentes-de-ia
 - Atendente de IA para WhatsApp, com planos a partir de R$ 147 por mês: https://aglabs.ia.br/atendente-de-ia
   - Para clínicas e consultórios: https://aglabs.ia.br/atendente-de-ia/clinicas
   - Para lojas: https://aglabs.ia.br/atendente-de-ia/lojas

@@ -67,6 +67,12 @@
     }
   },
   "products": {
+    "agentes": {
+      "name": "Agentes de IA",
+      "url": "https://aglabs.ia.br/agentes-de-ia",
+      "cta": "Conhecer os agentes de IA",
+      "pitch": "Agentes de IA para atendimento, vendas, relatórios e processos internos, com os limites definidos pela sua empresa."
+    },
     "app": {
       "name": "AG LABS App",
       "url": "https://lp.aglabs.app.br/",
@@ -123,6 +129,7 @@
     },
     "agentes-ia-para-vendas-automacao-prospeccao-fechamento-2026": {
       "pillar": "automacao",
+      "product": "agentes",
       "kicker": "Vendas com IA",
       "cover": "Agentes de IA para *vendas*: prospecção, follow-up e fechamento",
       "seoTitle": "Agentes de IA para vendas: prospecção e follow-up",
@@ -133,6 +140,7 @@
     },
     "agentic-ai-ia-que-age-sozinha": {
       "pillar": "estrategia",
+      "product": "agentes",
       "kicker": "Tendência",
       "cover": "Agentic AI: a IA que *age sozinha*",
       "seoTitle": "Agentic AI: o que é a IA que age sozinha",
@@ -375,6 +383,7 @@
     },
     "delegue-para-ia-equipe-agentes-inteligentes-2026": {
       "pillar": "automacao",
+      "product": "agentes",
       "kicker": "Agentes de IA",
       "cover": "Delegue para a IA: monte sua *equipe de agentes*",
       "seoTitle": "Como montar sua primeira equipe de agentes de IA",
@@ -385,6 +394,7 @@
     },
     "era-dos-agentes-gpt55-agentic-commerce-ia-que-executa": {
       "pillar": "estrategia",
+      "product": "agentes",
       "kicker": "Tendência",
       "cover": "A era dos agentes: a IA que *executa*, não só responde",
       "seoTitle": "A era dos agentes: GPT-5.5 e agentic commerce",

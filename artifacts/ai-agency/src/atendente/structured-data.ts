@@ -66,6 +66,7 @@ export function faqPage(url: string, questions: { question: string; answer: stri
   };
 }
 
+const agentsPage = { name: "Agentes de IA", path: "/agentes-de-ia" };
 const servicePage = { name: "Atendente de IA", path: SERVICE_PATH };
 
 export function serviceStructuredData() {
@@ -104,7 +105,7 @@ export function serviceStructuredData() {
           priceSpecification: plan.setup ? [monthlyPrice(plan), setupPrice(plan)] : monthlyPrice(plan),
         })),
       },
-      breadcrumb(servicePage),
+      breadcrumb(agentsPage, servicePage),
       faqPage(SERVICE_URL, faq),
     ],
   };
@@ -134,7 +135,7 @@ export function guideStructuredData(guide: Guide) {
         },
         inLanguage: "pt-BR",
       },
-      breadcrumb(servicePage, { name: guide.label, path: guide.path }),
+      breadcrumb(agentsPage, servicePage, { name: guide.label, path: guide.path }),
       faqPage(url, guide.faq),
     ],
   };
