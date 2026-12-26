@@ -28,7 +28,7 @@ const slides: SlideData[] = [
       "Automatize tarefas rotineiras como pesquisas, envio de mensagens, criação de mídias e textos, leads e relatórios, ligando as ferramentas que a sua empresa já usa.",
     accent: "#A78BFA",
     imageUrl: "/img/case-4.webp",
-    link: "https://wf.aglabs.ia.br/",
+    link: "/automacoes",
   },
   {
     title: "Desenvolvimento web",
