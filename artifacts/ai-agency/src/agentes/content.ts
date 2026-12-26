@@ -1,29 +1,3 @@
-import type { LucideIcon } from "lucide-react";
-import {
-  BookOpen,
-  CalendarCheck,
-  ChartColumn,
-  FileText,
-  FolderCheck,
-  Handshake,
-  Headset,
-  IdCard,
-  Images,
-  ListChecks,
-  Mail,
-  Megaphone,
-  MessageCircle,
-  Package,
-  Phone,
-  ReceiptText,
-  Search,
-  Store,
-  Target,
-  UserPlus,
-  UserSearch,
-  Wallet,
-} from "lucide-react";
-
 // Textos da página de agentes de IA. O shell.tsx lê o mesmo arquivo para os
 // dados estruturados, então o que o buscador recebe é o que está na tela.
 export const PATH = "/agentes-de-ia";
@@ -43,7 +17,6 @@ export function whatsappUrl(message: string) {
 export interface AgentRole {
   id: string;
   area: string;
-  icon: LucideIcon;
   title: string;
   description: string;
   /** Já vem no agente, sem módulo. */
@@ -57,7 +30,6 @@ export const roles: AgentRole[] = [
   {
     id: "atendente",
     area: "Atendimento",
-    icon: MessageCircle,
     title: "Atendente",
     description: "Conversa com os clientes no WhatsApp e passa para a equipe o que não sabe.",
     included: ["Respostas com a informação que você aprovou", "Repasse da conversa para a sua equipe", "CRM incluso, com contatos e conversas"],
@@ -73,7 +45,6 @@ export const roles: AgentRole[] = [
   {
     id: "suporte",
     area: "Atendimento",
-    icon: Headset,
     title: "Suporte ao cliente",
     description: "Resolve dúvidas de quem já comprou e acompanha cada chamado.",
     included: ["Registro do chamado", "Solução com a informação que você aprovou", "Aviso de prazo"],
@@ -85,7 +56,6 @@ export const roles: AgentRole[] = [
   {
     id: "telefone",
     area: "Atendimento",
-    icon: Phone,
     title: "Recepcionista por telefone",
     description: "Atende a ligação e leva o recado para a pessoa certa.",
     included: ["Atendimento da ligação", "Recado anotado", "Encaminhamento para a equipe"],
@@ -97,7 +67,6 @@ export const roles: AgentRole[] = [
   {
     id: "sdr",
     area: "Comercial",
-    icon: Target,
     title: "Vendedor (SDR)",
     description: "Qualifica o interessado e entrega o contato pronto para o seu vendedor.",
     included: ["Perguntas para entender a necessidade", "Contato qualificado no CRM"],
@@ -110,7 +79,6 @@ export const roles: AgentRole[] = [
   {
     id: "prospeccao",
     area: "Comercial",
-    icon: UserSearch,
     title: "Prospecção",
     description: "Encontra empresas que combinam com o que você vende.",
     included: ["Pesquisa por região e segmento", "Lista qualificada, registrada no CRM"],
@@ -122,7 +90,6 @@ export const roles: AgentRole[] = [
   {
     id: "acompanhamento",
     area: "Comercial",
-    icon: Handshake,
     title: "Acompanhamento de clientes",
     description: "Cuida de quem já conversou com a empresa para nenhuma proposta ficar esquecida.",
     included: ["Propostas sem resposta", "Avisos de vencimento", "Próximos contatos no CRM"],
@@ -135,7 +102,6 @@ export const roles: AgentRole[] = [
   {
     id: "marketing",
     area: "Marketing",
-    icon: Megaphone,
     title: "Marketing",
     description: "Pesquisa o mercado e planeja o que a empresa vai comunicar.",
     included: ["Pesquisa de temas e concorrentes", "Calendário de conteúdo", "Ideias de campanha"],
@@ -147,7 +113,6 @@ export const roles: AgentRole[] = [
   {
     id: "social",
     area: "Marketing",
-    icon: Images,
     title: "Social media",
     description: "Cria e publica os posts no tom da sua marca. O designer já vem junto.",
     included: ["Legendas", "Artes dos posts", "Publicação nas redes conectadas"],
@@ -160,7 +125,6 @@ export const roles: AgentRole[] = [
   {
     id: "seo",
     area: "Marketing",
-    icon: Search,
     title: "SEO e conteúdo",
     description: "Escreve para o site aparecer nas buscas do seu cliente.",
     included: ["Pesquisa de termos", "Artigos para o site"],
@@ -172,7 +136,6 @@ export const roles: AgentRole[] = [
   {
     id: "email",
     area: "Marketing",
-    icon: Mail,
     title: "E-mail marketing",
     description: "Prepara os e-mails que mantêm a sua lista por perto.",
     included: ["Textos", "Sequências de mensagens", "Calendário de envio"],
@@ -184,7 +147,6 @@ export const roles: AgentRole[] = [
   {
     id: "financeiro",
     area: "Financeiro",
-    icon: Wallet,
     title: "Financeiro",
     description: "Organiza as contas e mostra como está o caixa.",
     included: ["Contas a pagar e a receber", "Resumo do caixa"],
@@ -196,7 +158,6 @@ export const roles: AgentRole[] = [
   {
     id: "cobranca",
     area: "Financeiro",
-    icon: ReceiptText,
     title: "Cobrança",
     description: "Lembra o cliente da conta vencida, com o texto que você aprovou.",
     included: ["Lembretes de contas vencidas", "Registro das respostas"],
@@ -208,7 +169,6 @@ export const roles: AgentRole[] = [
   {
     id: "contabil",
     area: "Financeiro",
-    icon: FolderCheck,
     title: "Assistente contábil",
     description: "Deixa documentos e prazos em ordem para o contador trabalhar.",
     included: ["Organização de documentos", "Controle de prazos e pendências"],
@@ -220,7 +180,6 @@ export const roles: AgentRole[] = [
   {
     id: "recrutamento",
     area: "Pessoas",
-    icon: UserPlus,
     title: "Recrutamento",
     description: "Divulga a vaga e organiza quem se candidatou.",
     included: ["Anúncio da vaga", "Organização dos currículos"],
@@ -232,7 +191,6 @@ export const roles: AgentRole[] = [
   {
     id: "rh",
     area: "Pessoas",
-    icon: IdCard,
     title: "Assistente de RH",
     description: "Acompanha os documentos e os prazos de quem trabalha na empresa.",
     included: ["Documentos da equipe", "Férias e prazos"],
@@ -244,7 +202,6 @@ export const roles: AgentRole[] = [
   {
     id: "interno",
     area: "Pessoas",
-    icon: BookOpen,
     title: "Assistente da equipe",
     description: "Responde às dúvidas de quem trabalha com você, com base nos seus documentos.",
     included: ["Respostas sobre manuais e processos", "Fonte indicada em cada resposta"],
@@ -256,7 +213,6 @@ export const roles: AgentRole[] = [
   {
     id: "estoque",
     area: "Operação",
-    icon: Package,
     title: "Estoque e compras",
     description: "Avisa antes de faltar produto e sugere a reposição.",
     included: ["Alerta de falta", "Sugestão de reposição"],
@@ -268,7 +224,6 @@ export const roles: AgentRole[] = [
   {
     id: "marketplace",
     area: "Operação",
-    icon: Store,
     title: "Marketplace",
     description: "Cuida da sua loja nos marketplaces.",
     included: ["Anúncios", "Resposta a perguntas", "Acompanhamento da reputação"],
@@ -280,7 +235,6 @@ export const roles: AgentRole[] = [
   {
     id: "contratos",
     area: "Operação",
-    icon: FileText,
     title: "Contratos e documentos",
     description: "Prepara documentos pelo seu modelo e acompanha os prazos.",
     included: ["Rascunho pelo seu modelo", "Resumo do documento", "Controle de prazos"],
@@ -292,7 +246,6 @@ export const roles: AgentRole[] = [
   {
     id: "dados",
     area: "Operação",
-    icon: ChartColumn,
     title: "Analista de dados",
     description: "Reúne os números da empresa e explica o que mudou.",
     included: ["Relatório no dia combinado", "Acesso só de leitura"],
@@ -304,7 +257,6 @@ export const roles: AgentRole[] = [
   {
     id: "executivo",
     area: "Operação",
-    icon: CalendarCheck,
     title: "Assistente executivo",
     description: "Organiza a rotina de quem dirige a empresa.",
     included: ["Agenda", "E-mails e resumos", "Lembretes"],
@@ -316,7 +268,6 @@ export const roles: AgentRole[] = [
   {
     id: "projetos",
     area: "Operação",
-    icon: ListChecks,
     title: "Gestor de projetos",
     description: "Acompanha as tarefas e avisa quando um prazo está em risco.",
     included: ["Tarefas e prazos", "Aviso de atraso"],
@@ -328,6 +279,10 @@ export const roles: AgentRole[] = [
 ];
 
 export const areas = [...new Set(roles.map(({ area }) => area))];
+
+export function avatar(id: string) {
+  return `/agentes/${id}.webp`;
+}
 
 /** Entra sem custo a partir do segundo agente. */
 export const ORCHESTRATOR = {
@@ -375,9 +330,15 @@ export function selectionMessage(selection: Selection, custom: string) {
 }
 
 export const concepts = [
-  { title: "Agente", text: "Ocupa um cargo, com um objetivo e uma rotina.", example: "Um atendente que cuida do WhatsApp." },
-  { title: "Módulo", text: "Dá uma função nova ao mesmo agente.", example: "O atendente passa a marcar horário." },
-  { title: "Equipe", text: "Junta agentes de cargos diferentes.", example: "O atendente e o social media." },
+  { title: "Agente", headline: "Um agente ocupa um cargo", text: "Ele tem um objetivo, uma rotina e um responsável na sua empresa. O atendente, por exemplo, cuida das conversas no WhatsApp." },
+  { title: "Módulo", headline: "Módulos dão novas funções", text: "O mesmo atendente passa a marcar horário, montar o pedido e confirmar o pagamento, sem trocar de agente." },
+  { title: "Equipe", headline: "Cargos juntos formam uma equipe", text: "Um agente passa o trabalho para o outro. A partir do segundo, o orquestrador entra de bônus para coordenar todos." },
+];
+
+export const limits = [
+  { title: "Faz sozinho", text: "Consultar, organizar, resumir e preparar o que foi combinado no escopo." },
+  { title: "Espera aprovação", text: "O que a empresa quiser conferir antes, como enviar, publicar ou alterar um cadastro." },
+  { title: "Passa para você", text: "O que ele não sabe responder e as decisões que você não quer deixar com a IA." },
 ];
 
 export const steps = [

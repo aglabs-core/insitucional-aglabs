@@ -1,0 +1,49 @@
+/* Visual próprio da página de agentes. A Mona Sans tem eixo de largura: os
+   títulos usam a versão expandida e o texto corrido, a normal. */
+@import "@fontsource-variable/mona-sans/wdth.css";
+
+.agents {
+  --app-font-sans: "Mona Sans Variable", "Inter", sans-serif;
+  font-family: var(--app-font-sans);
+  font-stretch: 100%;
+}
+
+.agents .display {
+  font-stretch: 125%;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+
+/* Duas linhas que ocupam a largura toda no computador; no celular, quatro. */
+.agents .hero-title {
+  font-size: min(15.4vw, 17svh);
+}
+@media (min-width: 768px) {
+  .agents .hero-title {
+    font-size: min(9.6vw, 21svh);
+    white-space: nowrap;
+  }
+}
+
+.agents .display-xl { font-size: clamp(2.75rem, 8.4vw, 8.5rem); }
+.agents .display-lg { font-size: clamp(2.25rem, 5.6vw, 5.5rem); }
+
+/* Nome do cargo: largura normal no celular, para palavras longas caberem. */
+.agents .role-name { font-size: 1.125rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+@media (min-width: 768px) {
+  .agents .role-name { font-size: 1.5rem; font-stretch: 118%; letter-spacing: -0.035em; }
+}
+
+/* Fundo de estúdio dos retratos: muda quando o cargo entra na equipe. */
+.agents .studio { background: radial-gradient(90% 70% at 50% 30%, #fff 0%, #d5deee 70%, #bfcbe1 100%); }
+.agents .studio-on { background: radial-gradient(90% 70% at 50% 30%, #7ea6ff 0%, #2563eb 65%, #1746b8 100%); }
+
+.agents .portrait img { transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); transform-origin: 50% 100%; }
+@media (hover: hover) {
+  .agents .portrait:hover img { transform: scale(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agents .portrait img { transition: none; }
+}

@@ -1,4 +1,3 @@
-export const container = "mx-auto w-full max-w-6xl px-6";
-export const heading = "text-3xl font-semibold leading-tight text-white text-balance md:text-4xl";
-export const lead = "mt-4 max-w-2xl leading-relaxed text-white/70";
-export const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400";
+export const container = "mx-auto w-full max-w-[1680px] px-5 md:px-10";
+export const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500";
+export const button = `inline-flex min-h-13 items-center justify-center rounded-full px-7 font-semibold transition-colors ${focus}`;

@@ -1,38 +1,23 @@
-import { Check, ChevronDown, Clock, UserCheck } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { ChevronDown } from "lucide-react";
 import { Footer } from "@/components/ui/footer-section";
-import { concepts, faq, steps, whatsappUrl } from "./content";
+import { avatar, faq, limits, steps, whatsappUrl } from "./content";
+import { Story } from "./story";
 import { TeamBuilder } from "./team-builder";
-import { container, focus, heading, lead } from "./styles";
+import { button, container, focus } from "./styles";
+import "./agents.css";
 
 const CONTACT_URL = whatsappUrl("Olá! Vi a página de agentes de IA e quero falar sobre um agente para a minha empresa.");
 
 // Sai pronta no HTML do build (shell.tsx) e o React só a hidrata. Por isso
 // nada aqui pode depender de window durante o render.
 
-
-const button = `inline-flex min-h-12 items-center justify-center rounded-full px-6 text-sm font-semibold transition-colors ${focus}`;
-
-function ContactButton({ children }: { children: string }) {
-  return (
-    <a
-      href={CONTACT_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`${button} bg-blue-600 text-white hover:bg-blue-500`}
-    >
-      {children}
-    </a>
-  );
-}
-
 function Header() {
-  const link = `text-sm text-white/70 transition-colors hover:text-white ${focus}`;
+  const link = `text-white/85 transition-colors hover:text-white ${focus}`;
   return (
-    <header className={`${container} flex items-center justify-between gap-6 py-6`}>
-      <a href="/" className={`text-xl font-bold tracking-wider text-white ${focus}`}>
-        AG LABS
-      </a>
-      <nav aria-label="Principal" className="hidden items-center gap-8 md:flex">
+    <header className={`${container} flex items-center justify-between gap-6 py-6 text-white`}>
+      <a href="/" className={`display text-nowrap! text-xl ${focus}`}>AG LABS</a>
+      <nav aria-label="Principal" className="hidden items-center gap-9 lg:flex">
         <a href="#equipe" className={link}>Monte a equipe</a>
         <a href="#limites" className={link}>Limites</a>
         <a href="#projeto" className={link}>Como contratar</a>
@@ -42,121 +27,45 @@ function Header() {
         href={CONTACT_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className={`inline-flex min-h-11 items-center rounded-full border border-white/25 px-5 text-sm font-medium text-white transition-colors hover:border-white/60 ${focus}`}
+        className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-white px-4 sm:px-5 font-semibold text-[#03050b] transition-colors hover:bg-blue-100 ${focus}`}
       >
-        Falar com a equipe
+        Falar com a gente
       </a>
     </header>
   );
 }
 
-const chat = [
-  { from: "client", text: "Quero 20 canecas com a logo da empresa." },
-  { from: "agent", text: "Certo, 20 canecas com a sua logo. O total é R$ 700. Posso enviar o Pix?" },
-  { from: "client", text: "Pode. Acabei de pagar." },
-  { from: "agent", text: "Pagamento confirmado. Seu pedido já foi para a produção." },
-];
-
-/** Exemplo fictício de uma conversa e do módulo que cuida de cada parte. */
-function ChatExample() {
-  return (
-    <figure className="w-full">
-      <div className="rounded-3xl border border-white/10 bg-[#0b1020] p-5 shadow-[0_30px_80px_-30px_rgba(37,99,235,0.55)] md:p-8">
-        <p className="text-sm font-semibold text-white">Atendente com três módulos</p>
-        <ul className="mt-5 space-y-3">
-          {chat.map(({ from, text }) => (
-            <li
-              key={text}
-              className={`w-fit max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
-                from === "agent" ? "ml-auto rounded-br-sm bg-blue-600 text-white" : "rounded-bl-sm bg-white/10 text-white/90"
-              }`}
-            >
-              {text}
-            </li>
-          ))}
-        </ul>
-        <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/10 pt-5">
-          {["Catálogo", "Pedidos", "Confirmação de pagamento"].map((name) => (
-            <li key={name} className="flex items-center gap-2 text-sm text-white/80">
-              <Check className="size-4 shrink-0 text-blue-400" aria-hidden="true" />
-              {name}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <figcaption className="mt-3 text-xs text-white/60">Conversa fictícia, criada para esta página.</figcaption>
-    </figure>
-  );
-}
-
 function Hero() {
   return (
-    <section className={`${container} grid items-center gap-12 pb-20 pt-10 md:pb-28 md:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16`}>
-      <div>
-        <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-white text-balance md:text-5xl lg:text-6xl">
-          Monte sua equipe de agentes de IA
+    <div className="flex min-h-svh flex-col">
+      <Header />
+      <div data-hero className={`${container} mt-auto pb-8 text-center md:pb-10`}>
+        <h1 className="display hero-title text-white">
+          <span className="md:block">Monte sua equipe </span>
+          <span className="md:block">de agentes de IA</span>
         </h1>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
-          Escolha os cargos que a sua empresa precisa ou descreva um novo. Cada agente é personalizado, aprende a sua
-          operação e tem a coordenação da AG LABS, que também trabalha com agentes no dia a dia.
+        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/85">
+          Escolha os cargos que a sua empresa precisa ou invente um. Cada agente é personalizado, aprende a sua operação e tem a
+          coordenação da AG LABS.
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <a href="#equipe" className={`${button} bg-blue-600 text-white hover:bg-blue-500`}>Montar minha equipe</a>
-          <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center text-sm font-medium text-white underline underline-offset-4 ${focus}`}>
-            Prefiro conversar
-          </a>
-        </div>
+        <a href="#equipe" className={`${button} mt-7 bg-blue-600 text-lg text-white hover:bg-blue-500`}>Montar minha equipe</a>
       </div>
-      <ChatExample />
-    </section>
+    </div>
   );
 }
-
-function Concepts() {
-  return (
-    <section className="border-t border-white/10 bg-[#0a0a0a] py-20 md:py-28">
-      <div className={container}>
-        <h2 className={heading}>Agente, módulo ou equipe?</h2>
-        <p className={lead}>
-          Se a função ajuda no mesmo trabalho, é um módulo. Se o trabalho é outro, é um novo agente.
-        </p>
-        <dl className="mt-12 grid gap-10 md:grid-cols-3">
-          {concepts.map(({ title, text, example }) => (
-            <div key={title} className="border-t border-white/20 pt-6">
-              <dt className="text-xl font-semibold text-white">{title}</dt>
-              <dd className="mt-3 leading-relaxed text-white/75">{text}</dd>
-              <dd className="mt-3 text-sm leading-relaxed text-white/60">Exemplo: {example}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-  );
-}
-
-const limits = [
-  { icon: Check, title: "Faz sozinho", text: "Consultar, organizar, resumir e preparar o que foi combinado no escopo." },
-  { icon: Clock, title: "Espera aprovação", text: "O que a empresa quiser conferir antes, como enviar, publicar ou alterar um cadastro." },
-  { icon: UserCheck, title: "Passa para uma pessoa", text: "O que ele não sabe responder e as decisões que você não quer deixar com a IA." },
-];
 
 function Limits() {
   return (
-    <section id="limites" className="scroll-mt-6 bg-blue-600 py-20 text-white md:py-28">
+    <section id="limites" className="overflow-hidden bg-blue-600 py-24 text-white md:py-36">
       <div className={container}>
-        <h2 className={heading}>Você define até onde ele vai</h2>
-        <p className="mt-4 max-w-2xl leading-relaxed text-white">
-          A IA pode errar. Antes de o agente começar, combinamos quais informações ele consulta, quais sistemas ele acessa e
-          em que momento ele para e chama alguém.
-        </p>
-        <dl className="mt-12 grid gap-10 md:grid-cols-3">
-          {limits.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="border-t border-white/40 pt-6">
-              <dt className="flex items-center gap-3 text-lg font-semibold">
-                <Icon className="size-5 shrink-0" aria-hidden="true" />
-                {title}
-              </dt>
-              <dd className="mt-3 leading-relaxed">{text}</dd>
+        <h2 className="max-w-3xl text-2xl font-semibold leading-snug md:text-3xl">
+          Você define até onde ele vai. A IA pode errar, então combinamos antes o que o agente consulta, o que acessa e quando para.
+        </h2>
+        <dl className="mt-16 md:mt-24">
+          {limits.map(({ title, text }) => (
+            <div key={title} className="border-t border-white/50 py-8 md:py-10">
+              <dt data-stretch className="display display-xl">{title}</dt>
+              <dd className="mt-4 max-w-2xl text-lg leading-relaxed md:text-xl">{text}</dd>
             </div>
           ))}
         </dl>
@@ -167,31 +76,28 @@ function Limits() {
 
 function Project() {
   return (
-    <section id="projeto" className={`${container} scroll-mt-6 py-20 md:py-28`}>
-      <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <div>
-          <h2 className={heading}>Como contratar</h2>
-          <p className={lead}>
-            O agente personalizado é contratado no Corporate. Como cada equipe é diferente, o valor final sai na proposta.
-            Se você precisa só de atendimento no WhatsApp, veja os{" "}
-            <a href="/atendente-de-ia#planos" className={`text-white underline underline-offset-4 ${focus}`}>
-              planos do Atendente de IA
-            </a>
-            .
-          </p>
-        </div>
-        <ol className="space-y-8">
+    <section id="projeto" className="bg-[#e6ebf4] py-24 text-[#0b1020] md:py-36">
+      <div className={container}>
+        <h2 className="display display-xl">Da ideia ao primeiro dia de trabalho</h2>
+        <p className="mt-8 max-w-2xl text-lg leading-relaxed text-[#3b465c] md:text-xl">
+          O agente personalizado é contratado no Corporate. Como cada equipe é diferente, o valor final sai na proposta. Se você
+          precisa só de atendimento no WhatsApp, veja os{" "}
+          <a href="/atendente-de-ia#planos" className={`font-medium text-blue-700 underline underline-offset-4 ${focus}`}>
+            planos do Atendente de IA
+          </a>
+          .
+        </p>
+        <ol className="mt-16 md:mt-24">
           {steps.map(({ title, description }, index) => (
-            <li key={title} className="flex gap-5">
-              <span
-                aria-hidden="true"
-                className="flex size-9 shrink-0 items-center justify-center rounded-full border border-blue-400/60 text-sm font-semibold text-blue-400"
-              >
-                {index + 1}
-              </span>
-              <div>
-                <h3 className="text-lg font-semibold text-white">{title}</h3>
-                <p className="mt-2 leading-relaxed text-white/75">{description}</p>
+            <li
+              key={title}
+              style={{ top: `${5 + index * 1.25}rem` }}
+              className="mb-5 grid gap-4 rounded-[2rem] bg-white p-7 shadow-[0_-12px_40px_-24px_rgba(11,16,32,0.45)] md:sticky md:min-h-72 md:grid-cols-[auto_1fr] md:gap-12 md:p-12"
+            >
+              <span aria-hidden="true" className="display text-7xl text-blue-600 md:w-44 md:text-[11rem] md:leading-[0.8]!">{index + 1}</span>
+              <div className="md:pt-2">
+                <h3 className="display text-3xl md:text-5xl">{title}</h3>
+                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#3b465c] md:text-xl">{description}</p>
               </div>
             </li>
           ))}
@@ -203,17 +109,17 @@ function Project() {
 
 function Faq() {
   return (
-    <section id="duvidas" className="scroll-mt-6 border-t border-white/10 bg-[#0a0a0a] py-20 md:py-28">
-      <div className="mx-auto max-w-3xl px-6">
-        <h2 className={heading}>Dúvidas sobre agentes de IA</h2>
-        <div className="mt-8 border-t border-white/10">
+    <section id="duvidas" className="bg-white py-24 text-[#0b1020] md:py-36">
+      <div className={container}>
+        <h2 className="display display-xl">Antes de contratar</h2>
+        <div className="mt-12 border-t border-[#0b1020]/20 md:mt-20">
           {faq.map(({ question, answer }) => (
-            <details key={question} className="group border-b border-white/10">
-              <summary className={`flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium text-white [&::-webkit-details-marker]:hidden ${focus}`}>
+            <details key={question} className="group border-b border-[#0b1020]/20">
+              <summary className={`flex min-h-20 cursor-pointer list-none items-center justify-between gap-6 py-5 text-xl font-semibold md:text-2xl [&::-webkit-details-marker]:hidden ${focus}`}>
                 {question}
-                <ChevronDown className="size-4 shrink-0 text-white/60 transition-transform group-open:rotate-180" aria-hidden="true" />
+                <ChevronDown className="size-6 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
               </summary>
-              <p className="pb-6 leading-relaxed text-white/75">{answer}</p>
+              <p className="max-w-3xl pb-8 text-lg leading-relaxed text-[#3b465c]">{answer}</p>
             </details>
           ))}
         </div>
@@ -224,23 +130,66 @@ function Faq() {
 
 function Closing() {
   return (
-    <section className={`${container} py-20 text-center md:py-28`}>
-      <h2 className={`${heading} mx-auto max-w-2xl`}>Que tarefa você passaria para um agente?</h2>
-      <p className="mx-auto mb-8 mt-4 max-w-xl leading-relaxed text-white/70">
-        Conte como ela é feita hoje. A equipe avalia se um agente resolve e explica o próximo passo.
-      </p>
-      <ContactButton>Contar pelo WhatsApp</ContactButton>
+    <section className="relative overflow-hidden bg-[#03050b] pt-24 text-center text-white md:pt-36">
+      <div className={container}>
+        <h2 className="display display-xl">Que tarefa você passaria para um agente?</h2>
+        <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">
+          Conte como ela é feita hoje. A gente avalia se um agente resolve e explica o próximo passo.
+        </p>
+        <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer" className={`${button} mt-8 bg-blue-600 text-lg text-white hover:bg-blue-500`}>
+          Contar pelo WhatsApp
+        </a>
+      </div>
+      <div aria-hidden="true" className="mt-12 flex justify-center bg-[radial-gradient(60%_80%_at_50%_100%,#2563eb_0%,#123a9c_45%,transparent_100%)]">
+        {["dados", "atendente", "orquestrador", "social", "financeiro"].map((id, i) => (
+          <img
+            key={id}
+            src={avatar(id)}
+            alt=""
+            width={720}
+            height={900}
+            loading="lazy"
+            className={`-mx-[1.5%] w-[36%] max-w-[24rem] md:w-[21%] ${i === 0 || i === 4 ? "max-md:hidden" : ""}`}
+          />
+        ))}
+      </div>
     </section>
   );
 }
 
+/** Os títulos se abrem na largura conforme entram na tela. */
+function useStretch() {
+  const root = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let cancelled = false;
+    let revert = () => {};
+    void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
+      if (cancelled) return;
+      gsap.registerPlugin(ScrollTrigger);
+      const context = gsap.context(() => {
+        gsap.utils.toArray<HTMLElement>("[data-stretch]").forEach((title) =>
+          gsap.fromTo(title, { fontStretch: "75%" }, { fontStretch: "125%", ease: "none", scrollTrigger: { trigger: title, start: "top 95%", end: "top 45%", scrub: true } }),
+        );
+      }, root);
+      revert = () => context.revert();
+    });
+    return () => {
+      cancelled = true;
+      revert();
+    };
+  }, []);
+  return root;
+}
+
 export default function AgentsPage() {
+  const root = useStretch();
   return (
-    <div className="min-h-screen bg-[#050505] font-sans">
-      <Header />
-      <main>
-        <Hero />
-        <Concepts />
+    <div className="agents min-h-screen bg-[#03050b]">
+      <main ref={root}>
+        <Story>
+          <Hero />
+        </Story>
         <TeamBuilder />
         <Limits />
         <Project />

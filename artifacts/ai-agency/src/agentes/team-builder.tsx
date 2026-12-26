@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { ArrowRight, Check, Sparkles, X } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, Plus, X } from "lucide-react";
 import {
   type AgentRole,
   type Selection,
   ORCHESTRATOR,
   areas,
+  avatar,
   countAgents,
   describeSelection,
   presets,
@@ -12,7 +13,7 @@ import {
   selectionMessage,
   whatsappUrl,
 } from "./content";
-import { container, focus, heading, lead } from "./styles";
+import { button, container, focus } from "./styles";
 
 const START: Selection = presets[0].selection;
 
@@ -22,19 +23,6 @@ function sameSelection(a: Selection, b: Selection) {
   return key(a) === key(b);
 }
 
-function CheckMark({ checked }: { checked: boolean }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md border ${
-        checked ? "border-blue-600 bg-blue-600" : "border-white/40"
-      }`}
-    >
-      {checked && <Check className="size-3.5 text-white" strokeWidth={3} />}
-    </span>
-  );
-}
-
 interface RoleCardProps {
   role: AgentRole;
   chosen?: string[];
@@ -42,168 +30,200 @@ interface RoleCardProps {
   onToggleModule: (id: string) => void;
 }
 
+/** Retrato do cargo. Escolhido, o retrato acende e abre a ficha ao lado. */
 function RoleCard({ role, chosen, onToggleRole, onToggleModule }: RoleCardProps) {
-  const { icon: Icon, title, description, included, approval, modules, link } = role;
+  const { id, title, description, included, approval, modules, link } = role;
   const active = chosen !== undefined;
-  const option = "flex cursor-pointer gap-3 has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-blue-400";
   return (
-    <li className={`rounded-3xl border p-6 transition-colors md:p-8 ${active ? "border-blue-500 bg-[#0b1020]" : "border-white/10 bg-[#0a0a0a]"}`}>
-      <h4>
-        <label className={`${option} items-start justify-between rounded-lg`}>
-          <span className="flex gap-4">
-            <Icon className="mt-1 size-6 shrink-0 text-blue-400" aria-hidden="true" />
-            <span>
-              <span className="block text-xl font-semibold text-white">{title}</span>
-              <span className="mt-1 block leading-relaxed text-white/75">{description}</span>
-            </span>
-          </span>
-          <input type="checkbox" className="sr-only" checked={active} onChange={onToggleRole} />
-          <CheckMark checked={active} />
-        </label>
-      </h4>
+    <li className={`overflow-hidden rounded-3xl bg-white md:rounded-[2rem] ${active ? "col-span-2 md:grid md:grid-cols-2" : ""}`}>
+      <button
+        type="button"
+        aria-pressed={active}
+        onClick={onToggleRole}
+        className={`portrait group relative block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-blue-600 ${active ? "self-start" : ""}`}
+      >
+        <span className={`block overflow-hidden rounded-3xl md:rounded-[2rem] ${active ? "studio-on" : "studio"}`}>
+          <img src={avatar(id)} alt="" width={720} height={900} loading="lazy" className={`w-full object-contain object-bottom ${active ? "aspect-square md:aspect-4/5" : "aspect-4/5"}`} />
+        </span>
+        <span
+          aria-hidden="true"
+          className={`absolute right-3 top-3 flex size-10 items-center justify-center rounded-full transition-colors md:right-5 md:top-5 md:size-12 ${
+            active ? "bg-white text-blue-700" : "bg-[#03050b] text-white group-hover:bg-blue-600"
+          }`}
+        >
+          {active ? <Check className="size-5" strokeWidth={3} /> : <Plus className="size-5" />}
+        </span>
+        <span className="block p-4 pb-6 md:p-6">
+          <span className="role-name block">{title}</span>
+          <span className="mt-2 block text-[0.9375rem] leading-snug text-[#3b465c] md:text-base">{description}</span>
+        </span>
+      </button>
 
-      {!active && <p className="mt-4 text-sm leading-relaxed text-white/60 md:pl-10">Já vem: {included.map((item) => (item.startsWith("CRM") ? item : item[0].toLowerCase() + item.slice(1))).join("; ")}.</p>}
-
-      {/* Escondido até o agente ser escolhido, para a lista de cargos caber na leitura. */}
-      <div hidden={!active} className="mt-6 grid gap-6 border-t border-white/10 pt-6 md:grid-cols-2 md:gap-8 [&[hidden]]:hidden">
-        <div className="text-sm leading-relaxed">
-          <h5 className="font-semibold text-white">Já vem com ele</h5>
-          <ul className="mt-3 space-y-2 text-white/75">
-            {included.map((item) => <li key={item}>{item}</li>)}
-          </ul>
-          <h5 className="mt-5 font-semibold text-white">Depende de você</h5>
-          <p className="mt-2 text-white/75">{approval}</p>
-          {link && (
-            <a href={link.href} className={`mt-4 inline-flex min-h-11 items-center gap-2 font-medium text-blue-400 hover:text-blue-300 ${focus}`}>
-              {link.label}
-              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-            </a>
-          )}
-        </div>
-        <fieldset>
-          <legend className="text-sm font-semibold text-white">Módulos para acrescentar</legend>
-          <div className="mt-1">
+      <div hidden={!active} className="p-6 text-[#0b1020] md:p-8 [&[hidden]]:hidden">
+        <h4 className="font-semibold">Já vem com ele</h4>
+        <ul className="mt-2 space-y-1 text-[#3b465c]">
+          {included.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+        <h4 className="mt-6 font-semibold">Depende de você</h4>
+        <p className="mt-2 text-[#3b465c]">{approval}</p>
+        <fieldset className="mt-6">
+          <legend className="font-semibold">Módulos para acrescentar</legend>
+          <div className="mt-2 divide-y divide-[#d5deee] border-y border-[#d5deee]">
             {modules.map((module) => {
               const checked = chosen?.includes(module.id) ?? false;
               return (
-                <label key={module.id} className={`${option} rounded-lg py-2.5`}>
+                <label key={module.id} className="flex cursor-pointer items-start justify-between gap-4 rounded-lg py-3.5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-600">
+                  <span className="leading-snug">
+                    <span className="block font-medium">{module.title}</span>
+                    <span className="mt-0.5 block text-sm text-[#4a566e]">{module.description}</span>
+                  </span>
                   <input type="checkbox" className="sr-only" checked={checked} onChange={() => onToggleModule(module.id)} />
-                  <CheckMark checked={checked} />
-                  <span className="text-sm leading-relaxed">
-                    <span className="block font-medium text-white">{module.title}</span>
-                    <span className="block text-white/70">{module.description}</span>
+                  <span
+                    aria-hidden="true"
+                    className={`mt-0.5 flex h-7 w-12 shrink-0 items-center rounded-full p-1 transition-colors ${checked ? "justify-end bg-blue-600" : "bg-[#7a879f]"}`}
+                  >
+                    <span className="size-5 rounded-full bg-white" />
                   </span>
                 </label>
               );
             })}
           </div>
         </fieldset>
+        {link && (
+          <a href={link.href} className={`mt-5 inline-flex min-h-11 items-center gap-2 font-medium text-blue-700 underline-offset-4 hover:underline ${focus}`}>
+            {link.label}
+            <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+          </a>
+        )}
       </div>
     </li>
   );
 }
 
 function CustomAgent({ value, onChange }: { value: string; onChange: (value: string) => void }) {
-  const active = value.trim() !== "";
   return (
-    <div className={`rounded-3xl border p-6 transition-colors md:p-8 ${active ? "border-blue-500 bg-[#0b1020]" : "border-white/25 bg-[#0a0a0a]"}`}>
-      <div className="flex gap-4">
-        <Sparkles className="mt-1 size-6 shrink-0 text-blue-400" aria-hidden="true" />
-        <div>
-          <h3 className="text-xl font-semibold text-white">Agente sob medida</h3>
-          <p className="mt-1 leading-relaxed text-white/75">
-            Não achou o cargo? Conte o que você quer passar para um agente, e ele entra na sua equipe.
-          </p>
-        </div>
-      </div>
-      <label htmlFor="funcao" className="mt-6 block text-sm font-semibold text-white">O que ele vai fazer</label>
-      <textarea
-        id="funcao"
-        rows={3}
-        maxLength={300}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        placeholder="Ex.: conferir as notas de entrega e avisar quando faltar item"
-        className={`mt-2 w-full resize-y rounded-xl border border-white/40 bg-black p-4 text-base leading-relaxed text-white placeholder:text-white/60 ${focus}`}
+    <div className="relative mt-5 overflow-hidden rounded-[2rem] bg-[#03050b] text-white">
+      <img
+        src={avatar("sobmedida")}
+        alt=""
+        width={720}
+        height={900}
+        loading="lazy"
+        className="mx-auto -mb-24 w-64 md:absolute md:-bottom-10 md:right-10 md:mb-0 md:w-72 lg:w-[26rem] xl:right-28"
       />
+      <div className="relative bg-linear-to-t from-[#03050b] from-85% to-transparent p-6 pt-24 md:max-w-[58%] md:bg-none md:p-14">
+        <h3 className="display display-lg">Ou invente um cargo</h3>
+        <label htmlFor="funcao" className="mt-6 block max-w-xl text-lg leading-relaxed text-white/85">
+          Conte o que você quer passar para um agente. A gente cria sob medida, e ele entra na sua equipe.
+        </label>
+        <textarea
+          id="funcao"
+          rows={3}
+          maxLength={300}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder="Ex.: conferir as notas de entrega e avisar quando faltar item"
+          className={`mt-5 w-full resize-y rounded-2xl border border-white/45 bg-[#03050b]/85 p-5 text-lg leading-relaxed text-white placeholder:text-white/65 ${focus}`}
+        />
+      </div>
     </div>
   );
 }
 
-interface SummaryProps {
+interface TeamPhotoProps {
   selection: Selection;
   custom: string;
   onRemove: (id: string) => void;
   onRemoveCustom: () => void;
 }
 
-function Summary({ selection, custom, onRemove, onRemoveCustom }: SummaryProps) {
+/** A foto do time: os escolhidos lado a lado, com o orquestrador atrás. */
+function TeamPhoto({ selection, custom, onRemove, onRemoveCustom }: TeamPhotoProps) {
   const agents = countAgents(selection, custom);
-  const remove = (title: string, onClick: () => void) => (
-    <button
-      type="button"
-      aria-label={`Tirar ${title}`}
-      onClick={onClick}
-      className={`-my-2.5 -mr-3 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-neutral-600 hover:text-neutral-900 ${focus}`}
-    >
-      <X className="size-4" aria-hidden="true" />
-    </button>
-  );
+  const people = [
+    ...roles.filter(({ id }) => selection[id]).map(({ id, title, modules }) => ({
+      id,
+      title,
+      extra: modules.filter((module) => selection[id].includes(module.id)).map((module) => module.title).join(", "),
+      remove: () => onRemove(id),
+    })),
+    ...(custom.trim() ? [{ id: "sobmedida", title: "Agente sob medida", extra: custom.trim(), remove: onRemoveCustom }] : []),
+  ];
+  // Com muita gente, a foto ganha outra fileira.
+  const perRow = 7;
+  const rows = Array.from({ length: Math.ceil(people.length / perRow) }, (_, i) => people.slice(i * perRow, (i + 1) * perRow));
+
   return (
-    <aside aria-label="Sua equipe" className="rounded-3xl bg-white p-6 text-neutral-900 md:p-8 lg:sticky lg:top-6">
-      <p aria-live="polite" className="text-2xl font-semibold leading-tight text-balance">{describeSelection(selection, custom)}</p>
+    <section id="foto" aria-label="Sua equipe" className="scroll-mt-0 overflow-hidden bg-[#03050b] pt-24 text-white md:pt-36">
+      <div className={`${container} text-center`}>
+        <h2 aria-live="polite" className="display display-xl">{describeSelection(selection, custom)}</h2>
+        {agents === 1 && (
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/80">
+            Escolha mais um agente e o orquestrador entra de bônus para coordenar a equipe.
+          </p>
+        )}
+        {agents > 1 && (
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/80">
+            Com o {ORCHESTRATOR.title.toLowerCase()} de bônus. Ele distribui as tarefas, acompanha as entregas e manda um resumo para você.
+          </p>
+        )}
+      </div>
+
       {agents > 0 && (
-        <ul className="mt-5 divide-y divide-neutral-200 border-y border-neutral-200">
-          {roles.filter(({ id }) => selection[id]).map(({ id, title, modules }) => (
-            <li key={id} className="py-4">
-              <div className="flex items-start justify-between gap-3">
-                <p className="font-semibold">{title}</p>
-                {remove(title, () => onRemove(id))}
-              </div>
-              {modules.filter((module) => selection[id].includes(module.id)).map((module) => (
-                <p key={module.id} className="mt-1 text-sm text-neutral-600">+ {module.title}</p>
-              ))}
-            </li>
-          ))}
-          {custom.trim() && (
-            <li className="py-4">
-              <div className="flex items-start justify-between gap-3">
-                <p className="font-semibold">Agente sob medida</p>
-                {remove("agente sob medida", onRemoveCustom)}
-              </div>
-              <p className="mt-1 text-sm break-words text-neutral-600">{custom}</p>
-            </li>
-          )}
+        <div aria-hidden="true" className="relative mt-10 bg-[radial-gradient(60%_75%_at_50%_100%,#2563eb_0%,#123a9c_45%,transparent_100%)] md:mt-14">
           {agents > 1 && (
-            <li className="py-4">
-              <p className="flex items-center justify-between gap-3 font-semibold">
-                {ORCHESTRATOR.title}
-                <span className="rounded-full bg-blue-600 px-3 py-0.5 text-xs text-white">Bônus</span>
-              </p>
-              <p className="mt-1 text-sm text-neutral-600">{ORCHESTRATOR.description}</p>
-            </li>
+            <img src={avatar("orquestrador")} alt="" width={720} height={900} className="relative mx-auto -mb-[14%] w-[44%] max-w-[26rem] mask-b-from-60% mask-b-to-95% md:-mb-32" />
           )}
-        </ul>
+          {rows.map((row, i) => (
+            <div key={i} className={`relative mx-auto flex max-w-[1680px] items-end justify-center px-5 ${i > 0 ? "-mt-[8%]" : ""}`}>
+              {row.map(({ id }) => (
+                <img key={id} src={avatar(id)} alt="" width={720} height={900} className="-mx-[1.5%] w-0 min-w-0 max-w-[24rem] flex-1 drop-shadow-[0_0_28px_rgba(3,5,11,0.75)]" />
+              ))}
+            </div>
+          ))}
+        </div>
       )}
-      {agents === 1 && (
-        <p className="mt-5 text-sm leading-relaxed text-neutral-900">
-          Escolha mais um agente e o orquestrador entra de bônus para coordenar a equipe.
-        </p>
-      )}
-      <p className="mt-5 text-sm leading-relaxed text-neutral-600">
-        O CRM já vem incluso. A contratação é no Corporate, e o valor final sai na proposta, depois do diagnóstico.
-      </p>
-      {agents > 0 && (
-        <a
-          href={whatsappUrl(selectionMessage(selection, custom))}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`mt-6 flex min-h-12 items-center justify-center rounded-full bg-blue-600 px-6 text-center text-sm font-semibold text-white transition-colors hover:bg-blue-700 ${focus}`}
-        >
-          Pedir proposta no WhatsApp
-        </a>
-      )}
-    </aside>
+
+      <div className="relative bg-white py-14 text-[#0b1020] md:py-20">
+        <div className={container}>
+          {agents > 0 && (
+            <ul className="grid gap-x-10 border-t border-[#0b1020]/20 sm:grid-cols-2 lg:grid-cols-3">
+              {people.map(({ id, title, extra, remove }) => (
+                <li key={id} className="flex items-start justify-between gap-4 border-b border-[#0b1020]/20 py-5">
+                  <div className="min-w-0">
+                    <p className="text-xl font-semibold">{title}</p>
+                    {extra && <p className="mt-1 break-words text-[#3b465c]">{id === "sobmedida" ? extra : `Com ${extra}`}</p>}
+                  </div>
+                  <button type="button" aria-label={`Tirar ${title}`} onClick={remove} className={`-m-2 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-[#e6ebf4] ${focus}`}>
+                    <X className="size-5" aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+              {agents > 1 && (
+                <li className="border-b border-[#0b1020]/20 py-5">
+                  <p className="flex items-center gap-3 text-xl font-semibold">
+                    {ORCHESTRATOR.title}
+                    <span className="rounded-full bg-blue-600 px-3 py-1 text-sm text-white">Bônus</span>
+                  </p>
+                </li>
+              )}
+            </ul>
+          )}
+          <div className="mt-10 flex flex-col items-center gap-5 text-center">
+            {agents > 0 ? (
+              <a href={whatsappUrl(selectionMessage(selection, custom))} target="_blank" rel="noopener noreferrer" className={`${button} bg-blue-600 text-lg text-white hover:bg-blue-700`}>
+                Pedir proposta no WhatsApp
+              </a>
+            ) : (
+              <a href="#equipe" className={`${button} bg-blue-600 text-lg text-white hover:bg-blue-700`}>Escolher um agente</a>
+            )}
+            <p className="max-w-xl leading-relaxed text-[#3b465c]">
+              O CRM já vem incluso. A contratação é no Corporate, e o valor final sai na proposta, depois do diagnóstico.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -211,6 +231,8 @@ export function TeamBuilder() {
   const [selection, setSelection] = useState<Selection>(START);
   const [custom, setCustom] = useState("");
   const [area, setArea] = useState(areas[0]);
+  const agents = countAgents(selection, custom);
+  const faces = [...roles.filter(({ id }) => selection[id]).map(({ id }) => id), ...(custom.trim() ? ["sobmedida"] : [])];
 
   function toggleRole(id: string) {
     setSelection(({ [id]: current, ...others }) => (current ? others : { ...others, [id]: [] }));
@@ -231,78 +253,101 @@ export function TeamBuilder() {
   }
 
   return (
-    <section id="equipe" className={`${container} scroll-mt-6 py-20 md:py-28`}>
-      <h2 className={heading}>Escolha quem entra na equipe</h2>
-      <p className={lead}>
-        Comece por um exemplo ou escolha os cargos por área. A lista é um ponto de partida: cada agente é personalizado, e
-        também criamos cargos que não estão aqui.
-      </p>
-      <div role="group" aria-label="Exemplos de equipe" className="-mx-6 mt-8 flex gap-3 overflow-x-auto px-6 py-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
-        {presets.map((preset) => {
-          const active = sameSelection(preset.selection, selection);
-          return (
-            <button
-              key={preset.title}
-              type="button"
-              aria-pressed={active}
-              onClick={() => applyPreset(preset.selection)}
-              className={`min-h-11 shrink-0 cursor-pointer rounded-full border px-5 text-sm font-medium transition-colors ${focus} ${
-                active ? "border-white bg-white text-neutral-900" : "border-white/25 text-white hover:border-white/60"
-              }`}
-            >
-              {preset.title}
-            </button>
-          );
-        })}
-      </div>
-      <div role="group" aria-label="Áreas" className="mt-12 grid grid-cols-2 gap-x-4 border-white/20 sm:grid-cols-3 lg:flex lg:gap-8 lg:border-b">
-        {areas.map((name) => {
-          const active = name === area;
-          const chosen = roles.filter((role) => role.area === name && selection[role.id]).length;
-          return (
-            <button
-              key={name}
-              type="button"
-              aria-pressed={active}
-              onClick={() => setArea(name)}
-              className={`flex min-h-12 cursor-pointer items-center gap-2 border-b-2 text-left font-medium transition-colors lg:-mb-px ${focus} ${
-                active ? "border-blue-400 text-white" : "border-white/15 text-white/70 hover:text-white lg:border-transparent"
-              }`}
-            >
-              {name}
-              {chosen > 0 && (
-                <span className="flex size-5 items-center justify-center rounded-full bg-blue-600 text-xs text-white">
-                  {chosen}
-                  <span className="sr-only"> na equipe</span>
+    <>
+      <section id="equipe" className="bg-[#e6ebf4] pb-6 pt-24 text-[#0b1020] md:pt-36">
+        <div className={container}>
+          <h2 className="display display-xl">Quem entra na sua equipe?</h2>
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-[#3b465c] md:text-xl">
+            Escolha os cargos por área ou comece por um exemplo. A lista é um ponto de partida: cada agente é personalizado, e
+            também criamos cargos que não estão aqui.
+          </p>
+
+          <div role="group" aria-label="Exemplos de equipe" className="-mx-5 mt-8 flex gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
+            {presets.map((preset) => {
+              const active = sameSelection(preset.selection, selection);
+              return (
+                <button
+                  key={preset.title}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => applyPreset(preset.selection)}
+                  className={`min-h-11 shrink-0 cursor-pointer rounded-full px-5 font-medium transition-colors ${focus} ${
+                    active ? "bg-[#0b1020] text-white" : "bg-white hover:bg-[#d5deee]"
+                  }`}
+                >
+                  {preset.title}
+                </button>
+              );
+            })}
+          </div>
+
+          <div role="group" aria-label="Áreas" className="mt-16 flex flex-wrap gap-x-6 gap-y-1 md:mt-24 md:gap-x-10">
+            {areas.map((name) => {
+              const active = name === area;
+              const chosen = roles.filter((role) => role.area === name && selection[role.id]).length;
+              return (
+                <button
+                  key={name}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setArea(name)}
+                  className={`display flex min-h-12 cursor-pointer items-start text-[clamp(1.6rem,3.6vw,3.6rem)] transition-colors ${focus} ${
+                    active ? "text-blue-600" : "text-[#5d6a83] hover:text-[#0b1020]"
+                  }`}
+                >
+                  {name}
+                  {chosen > 0 && (
+                    <span className="ml-1.5 flex size-6 items-center justify-center rounded-full bg-blue-600 text-sm leading-none tracking-normal text-white">
+                      {chosen}
+                      <span className="sr-only"> na equipe</span>
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-8">
+            {/* Todas as áreas ficam no HTML para o buscador; só a escolhida aparece. */}
+            {areas.map((name) => (
+              <div key={name} hidden={name !== area}>
+                <h3 className="sr-only">{name}</h3>
+                <ul className="grid grid-flow-dense grid-cols-2 gap-2.5 md:gap-5 lg:grid-cols-4">
+                  {roles.filter((role) => role.area === name).map((role) => (
+                    <RoleCard
+                      key={role.id}
+                      role={role}
+                      chosen={selection[role.id]}
+                      onToggleRole={() => toggleRole(role.id)}
+                      onToggleModule={(id) => toggleModule(role.id, id)}
+                    />
+                  ))}
+                </ul>
+              </div>
+            ))}
+          {agents > 0 && (
+            <div className="pointer-events-none sticky bottom-4 z-10 mt-6 flex justify-center">
+              <a
+                href="#foto"
+                className={`pointer-events-auto flex min-h-16 max-w-full items-center gap-4 rounded-full bg-[#03050b] py-2 pl-3 pr-6 font-semibold text-white shadow-[0_18px_50px_-12px_rgba(3,5,11,0.7)] ${focus}`}
+              >
+                <span aria-hidden="true" className="flex -space-x-3">
+                  {faces.slice(0, 5).map((id, i) => (
+                    <span key={id} className={`studio-on size-12 overflow-hidden rounded-full ring-2 ring-[#03050b] ${i > 2 ? "max-sm:hidden" : ""}`}>
+                      <img src={avatar(id)} alt="" width={720} height={900} className="w-full scale-125" />
+                    </span>
+                  ))}
                 </span>
-              )}
-            </button>
-          );
-        })}
-      </div>
-      <div className="mt-8 grid items-start gap-6 lg:grid-cols-[1fr_340px]">
-        <div className="grid gap-6">
-          {/* Todas as áreas ficam no HTML para o buscador; só a escolhida aparece. */}
-          {areas.map((name) => (
-            <div key={name} hidden={name !== area}>
-              <h3 className="sr-only">{name}</h3>
-              <ul className="grid gap-4">
-                {roles.filter((role) => role.area === name).map((role) => (
-                  <RoleCard
-                    key={role.id}
-                    role={role}
-                    chosen={selection[role.id]}
-                    onToggleRole={() => toggleRole(role.id)}
-                    onToggleModule={(id) => toggleModule(role.id, id)}
-                  />
-                ))}
-              </ul>
+                <span className="whitespace-nowrap">{agents === 1 ? "Ver seu agente" : `Ver a equipe de ${agents}`}</span>
+                <ArrowDown className="size-5 shrink-0" aria-hidden="true" />
+              </a>
             </div>
-          ))}
+          )}
+          </div>
           <CustomAgent value={custom} onChange={setCustom} />
         </div>
-        <Summary selection={selection} custom={custom} onRemove={toggleRole} onRemoveCustom={() => setCustom("")} />
-      </div>
-    </section>
+      </section>
+      <TeamPhoto selection={selection} custom={custom} onRemove={toggleRole} onRemoveCustom={() => setCustom("")} />
+    </>
   );
 }
