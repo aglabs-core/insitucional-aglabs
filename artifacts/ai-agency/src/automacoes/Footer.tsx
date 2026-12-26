@@ -39,7 +39,7 @@ const columns: { title: string; links: { label: string; href: string }[] }[] = [
       { label: "Sobre", href: "/" },
       { label: "Loja Labs", href: "https://lojalabs.com.br/" },
       { label: "Quero meu site", href: "https://lp.aglabs.ia.br" },
-      { label: "Atendente de IA", href: "/atendente-de-ia" },
+      { label: "Agentes de IA", href: "/atendente-de-ia" },
     ],
   },
   {
