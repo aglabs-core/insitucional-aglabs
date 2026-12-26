@@ -649,6 +649,97 @@
         "source": "https://aglabs.ia.br/img/blog/conhecimento-cotidiano-primeiro-produto-digital-1200.webp",
         "credit": "Ilustração gerada com IA pela AG Labs."
       }
+    },
+    "aprovacao-compras-n8n-pedidos-rastreaveis": {
+      "pillar": "automacao",
+      "kicker": "n8n na prática",
+      "cover": "Aprovação de *compras* com n8n, sem pedido perdido no chat",
+      "seoTitle": "Aprovação de compras com n8n: pedidos rastreáveis",
+      "description": "Veja como estruturar solicitações de compra, aprovações humanas, exceções e rastreabilidade com n8n sem automatizar decisões financeiras às cegas."
+    },
+    "atendente-ia-agencias-qualificacao-briefings": {
+      "pillar": "atendimento",
+      "kicker": "Agências",
+      "cover": "Atendente de IA para agências: *briefings* bem qualificados",
+      "seoTitle": "Atendente de IA para agências: qualifique briefings",
+      "description": "Veja como estruturar a triagem de novos projetos em uma agência: perguntas essenciais, limites comerciais, encaminhamento humano e piloto de qualidade."
+    },
+    "atendente-ia-escolas-idiomas-qualificacao-matriculas": {
+      "pillar": "atendimento",
+      "kicker": "Escolas de idiomas",
+      "cover": "Atendente de IA para escolas: *matrículas* sem perder o contexto",
+      "seoTitle": "Atendente de IA para escolas de idiomas",
+      "description": "Veja como estruturar um atendente de IA para escolas de idiomas: perguntas úteis, base confiável, repasse humano e cuidado com dados e agendamentos."
+    },
+    "cnpj-alfanumerico-cadastro-planilha-sistema": {
+      "pillar": "criar-com-ia",
+      "kicker": "Sistemas",
+      "cover": "O *CNPJ alfanumérico* chega inteiro à sua planilha?",
+      "seoTitle": "O CNPJ alfanumérico chega inteiro à sua planilha?",
+      "description": "O primeiro CNPJ com letras no Brasil tinha oito zeros na raiz. Veja como acompanhar um cadastro do formulário à planilha e achar onde o código muda."
+    },
+    "google-maps-ia-roteiros-viagem": {
+      "pillar": "automacao",
+      "kicker": "Viagem",
+      "cover": "*Google Maps* com IA: crie o roteiro e confira antes de sair",
+      "seoTitle": "Google Maps com IA: como criar roteiros de viagem",
+      "description": "O Ask Maps ganhou recursos para planejar roteiros. Veja como formular pedidos, conferir informações e entender os limites da novidade."
+    },
+    "horario-fim-de-ano-google-maps-site-whatsapp": {
+      "pillar": "sites",
+      "kicker": "Fim de ano",
+      "cover": "Horário de *fim de ano* no Google Maps, no site e no WhatsApp",
+      "seoTitle": "Horário de fim de ano no Google Maps e no WhatsApp",
+      "description": "A loja pode estar aberta e já ter encerrado as encomendas. Veja como comunicar os prazos de Natal e Ano Novo e evitar pedidos fora de hora no site."
+    },
+    "lumi-4b-ia-portugues-modelo-aberto-empresas": {
+      "pillar": "criar-com-ia",
+      "kicker": "Modelo aberto",
+      "cover": "*Lumi-4B*: a IA em português que roda na sua empresa",
+      "seoTitle": "Lumi-4B: IA em português para rodar na empresa",
+      "description": "O Ceia/UFG lançou o Lumi-4B, modelo aberto focado em português do Brasil. Veja o que ele faz, o que ainda falta e o que conferir antes de usar."
+    },
+    "motion-com-ia-prompts-claude-gpt": {
+      "pillar": "criar-com-ia",
+      "kicker": "Motion",
+      "cover": "Como criar *motion com IA*: prompts para Claude e GPT",
+      "seoTitle": "Como criar motion com IA: prompts para Claude e GPT",
+      "description": "Copie prompts para criar títulos animados e gráficos com Claude ou GPT. Veja exemplos da AG LABS e aprenda a revisar e exportar o resultado."
+    },
+    "portal-cliente-ia-status-entregas-aprovacoes": {
+      "pillar": "criar-com-ia",
+      "kicker": "Portal do cliente",
+      "cover": "*Portal do cliente*: status, entregas e aprovações em um só lugar",
+      "seoTitle": "Portal do cliente com IA: status, entregas e aprovações",
+      "description": "Veja como planejar um portal do cliente com status, entregas e aprovações, usar IA na interface e validar permissões antes do piloto."
+    },
+    "postgresql-14-fim-suporte-postgresql-19-empresas": {
+      "pillar": "criar-com-ia",
+      "kicker": "Banco de dados",
+      "cover": "*PostgreSQL 14* perdeu o suporte: o que conferir no sistema",
+      "seoTitle": "PostgreSQL 14 perdeu o suporte: o que conferir",
+      "description": "O PostgreSQL 14 saiu de suporte e o 19 foi lançado em novembro de 2026. Saiba descobrir sua versão, conferir prazos na nuvem e planejar a migração."
+    },
+    "site-consultoria-b2b-conversas-comerciais-qualificadas": {
+      "pillar": "sites",
+      "kicker": "Consultorias",
+      "cover": "Site para *consultoria B2B*: de visitas a conversas comerciais",
+      "seoTitle": "Site para consultoria B2B: gere contatos qualificados",
+      "description": "Um roteiro prático para criar um site de consultoria B2B que explique a oferta, demonstre credibilidade e gere contatos mais qualificados."
+    },
+    "site-oficina-mecanica-pedidos-orcamento": {
+      "pillar": "sites",
+      "kicker": "Oficinas",
+      "cover": "Site para *oficina mecânica*: de visitas a pedidos de orçamento",
+      "seoTitle": "Site para oficina mecânica: receba pedidos de orçamento",
+      "description": "Veja uma estrutura prática de site para oficina mecânica: serviços claros, contato fácil, confiança e checklist antes de publicar."
+    },
+    "webhooks-idempotentes-evitar-pedidos-duplicados": {
+      "pillar": "automacao",
+      "kicker": "Pagamentos",
+      "cover": "Webhooks idempotentes: evite *pedidos duplicados* na expedição",
+      "seoTitle": "Webhooks idempotentes: evite pedidos duplicados",
+      "description": "Como receber avisos de pagamento repetidos ou fora de ordem sem liberar o mesmo pedido duas vezes, da assinatura à conferência da expedição."
     }
   }
 }

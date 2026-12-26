@@ -64,7 +64,7 @@ export function coverHtml({ cover, kicker, pillarName, variant }) {
   .mid{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:1000px}
   .kicker{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;margin-bottom:26px;font:700 18px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:${t.accent}}
   .kicker:before{content:"";width:34px;height:3px;background:${t.accent}}
-  h1{font-family:${serif ? "Fraunces,Georgia,serif" : "Poppins,sans-serif"};font-weight:${serif ? 600 : 800};font-size:78px;line-height:${serif ? 1.04 : 1.02};letter-spacing:${serif ? "-.015em" : "-.03em"};max-height:330px;overflow:hidden;text-wrap:balance}
+  h1{font-family:${serif ? "Fraunces,Georgia,serif" : "Poppins,sans-serif"};font-weight:${serif ? 600 : 800};font-size:78px;line-height:${serif ? 1.04 : 1.02};letter-spacing:${serif ? "-.015em" : "-.03em"};max-height:330px;overflow:hidden;text-wrap:balance;padding-bottom:.16em;margin-bottom:-.16em}
   .hl{font-style:${serif ? "italic" : "normal"};color:${t.accent}}
   .bot{display:flex;align-items:center;justify-content:space-between;padding-top:22px;border-top:2px solid ${t.rule};font:600 18px/1 Inter,sans-serif;color:${t.muted};letter-spacing:.04em}
   .bot b{color:${t.ink};font-weight:700}
