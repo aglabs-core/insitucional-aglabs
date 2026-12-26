@@ -11,15 +11,25 @@ interface SlideData {
 }
 
 const slides: SlideData[] = [
-  // Três serviços e, por último, os templates, que são produto com venda própria.
+  // Quatro serviços e, por último, os templates, que são produto com venda própria.
+  // Cada anúncio leva o nome da página que abre. O Atendente vem primeiro por ser o mais procurado.
+  {
+    title: "Atendente de\u00a0IA",
+    subtitle: "Seu WhatsApp, 24 horas",
+    description:
+      "Responde seus clientes a qualquer hora com as informações que você aprovou e chama uma pessoa da equipe quando precisa. Com os módulos, também agenda, monta pedidos e confirma pagamentos.",
+    accent: "#5FB3A8",
+    imageUrl: "/img/case-atendente.webp",
+    link: "/atendente-de-ia",
+  },
   {
     title: "Agentes de IA corporativos",
-    subtitle: "Atendimento, vendas e processos",
+    subtitle: "Um time para a sua empresa",
     description:
-      "Criamos agentes de IA que atendem clientes, pesquisam contatos, montam relatórios e apoiam processos internos, com as informações, os sistemas e os limites da sua empresa.",
+      "Criamos agentes de IA que pesquisam contatos, acompanham o financeiro, montam relatórios e apoiam processos internos, com as informações, os sistemas e os limites da sua empresa.",
     accent: "#8BA7B8",
     imageUrl: "/img/case-2.webp",
-    link: "/atendente-de-ia",
+    link: "/agentes-de-ia",
   },
   {
     title: "Automações",
