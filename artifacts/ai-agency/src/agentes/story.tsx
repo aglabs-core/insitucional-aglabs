@@ -40,9 +40,6 @@ export function Story({ children }: { children: ReactNode }) {
         scene("[data-scene='2']", { scatter: 1 }, "bottom 75%", "bottom 5%");
         if (!still) {
           gsap.to("[data-hero]", { yPercent: -35, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "+=100%", scrub: true } });
-          gsap.utils.toArray<HTMLElement>("[data-scene] .display").forEach((title) =>
-            gsap.fromTo(title, { fontStretch: "75%" }, { fontStretch: "125%", ease: "none", scrollTrigger: { trigger: title, start: "top 100%", end: "top 55%", scrub: true } }),
-          );
         }
       }, root);
       revert = () => context.revert();
@@ -65,10 +62,10 @@ export function Story({ children }: { children: ReactNode }) {
         {children}
         <h2 className="sr-only">Agente, módulo e equipe</h2>
         {concepts.map(({ title, headline, text }, index) => (
-          <section key={title} data-scene={index} className="flex min-h-[135svh] items-end pb-[8svh] [text-shadow:0_0_14px_#03050b,0_0_28px_#03050b,0_0_44px_#03050b]">
+          <section key={title} data-scene={index} className="flex min-h-svh items-end pb-[9svh] [text-shadow:0_0_14px_#03050b,0_0_28px_#03050b,0_0_44px_#03050b]">
             <div className={`${container} text-center`}>
               <h3 className="display display-xl text-white">{headline}</h3>
-              <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/90 md:text-xl">{text}</p>
+              <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-white/90">{text}</p>
             </div>
           </section>
         ))}

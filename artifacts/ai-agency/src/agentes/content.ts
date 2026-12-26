@@ -280,9 +280,18 @@ export const roles: AgentRole[] = [
 
 export const areas = [...new Set(roles.map(({ area }) => area))];
 
-export function avatar(id: string) {
-  return `/agentes/${id}.webp`;
-}
+/** Quando a função não está na lista. Entra na seleção como os outros cargos. */
+export const CUSTOM: AgentRole = {
+  id: "sobmedida",
+  area: "",
+  title: "Agente sob medida",
+  description: "Para uma função que não está nesta lista, definida junto com você.",
+  included: ["Função e rotina da sua empresa", "Preparo com os seus documentos e regras"],
+  approval: "O que combinarmos no diagnóstico.",
+  modules: [],
+};
+
+const catalog = [...roles, CUSTOM];
 
 /** Entra sem custo a partir do segundo agente. */
 export const ORCHESTRATOR = {
@@ -294,39 +303,34 @@ export type Selection = Record<string, string[]>;
 
 /** Pontos de partida. O visitante ajusta e o valor sai na proposta. */
 export const presets: { title: string; selection: Selection }[] = [
+  { title: "Equipe de loja online", selection: { atendente: ["catalogo", "pagamentos"], marketplace: [], estoque: [] } },
   { title: "Vender pelo WhatsApp", selection: { atendente: ["catalogo", "pedidos", "pagamentos"] } },
-  { title: "Atender com hora marcada", selection: { atendente: ["agenda"] } },
+  { title: "Hora marcada", selection: { atendente: ["agenda"] } },
   { title: "Equipe de vendas", selection: { prospeccao: [], sdr: [], acompanhamento: [] } },
   { title: "Equipe de marketing", selection: { marketing: [], social: [], seo: [] } },
   { title: "Equipe financeira", selection: { financeiro: [], cobranca: [], contabil: [] } },
-  { title: "Equipe de loja online", selection: { atendente: [], marketplace: [], estoque: [] } },
-  { title: "Equipe de pessoas", selection: { recrutamento: [], rh: [] } },
+  { title: "Equipe de RH", selection: { recrutamento: [], rh: [] } },
 ];
 
-/** `custom` é a função que o visitante descreveu para o agente sob medida. */
-export function countAgents(selection: Selection, custom: string) {
-  return Object.keys(selection).length + (custom.trim() ? 1 : 0);
+export function chosenRoles(selection: Selection) {
+  return catalog
+    .filter(({ id }) => selection[id])
+    .map((role) => ({ ...role, modules: role.modules.filter(({ id }) => selection[role.id].includes(id)) }));
 }
 
-export function describeSelection(selection: Selection, custom: string) {
-  const agents = countAgents(selection, custom);
+export function describeSelection(selection: Selection) {
+  const agents = Object.keys(selection).length;
   const modules = Object.values(selection).flat().length;
   const extra = modules === 0 ? "" : modules === 1 ? " com 1 módulo" : ` com ${modules} módulos`;
   if (agents === 0) return "Escolha o primeiro agente";
   return agents === 1 ? `Um agente${extra}` : `Equipe de ${agents} agentes${extra}`;
 }
 
-export function selectionMessage(selection: Selection, custom: string) {
-  const team = countAgents(selection, custom) > 1;
-  const lines = roles
-    .filter(({ id }) => selection[id])
-    .map(({ id, title, modules }) => {
-      const names = modules.filter((module) => selection[id].includes(module.id)).map((module) => module.title);
-      return names.length ? `- ${title}: ${names.join(", ")}` : `- ${title}`;
-    });
-  if (custom.trim()) lines.push(`- Agente sob medida: ${custom.trim()}`);
-  if (team) lines.push(`- ${ORCHESTRATOR.title} (bônus)`);
-  return [`Olá! ${team ? "Montei esta equipe" : "Escolhi este agente"} no site e quero uma proposta:`, ...lines].join("\n");
+export function selectionMessage(selection: Selection) {
+  const team = chosenRoles(selection);
+  const lines = team.map(({ title, modules }) => (modules.length ? `- ${title}: ${modules.map((module) => module.title).join(", ")}` : `- ${title}`));
+  if (team.length > 1) lines.push(`- ${ORCHESTRATOR.title} (bônus)`);
+  return [`Olá! ${team.length > 1 ? "Montei esta equipe" : "Escolhi este agente"} no site e quero uma proposta:`, ...lines].join("\n");
 }
 
 export const concepts = [
@@ -335,11 +339,26 @@ export const concepts = [
   { title: "Equipe", headline: "Cargos juntos formam uma equipe", text: "Um agente passa o trabalho para o outro. A partir do segundo, o orquestrador entra de bônus para coordenar todos." },
 ];
 
-export const limits = [
-  { title: "Faz sozinho", text: "Consultar, organizar, resumir e preparar o que foi combinado no escopo." },
-  { title: "Espera aprovação", text: "O que a empresa quiser conferir antes, como enviar, publicar ou alterar um cadastro." },
-  { title: "Passa para você", text: "O que ele não sabe responder e as decisões que você não quer deixar com a IA." },
+/** Pedidos de exemplo do cartão de aprovação. */
+export const approvals = [
+  { bot: "social", name: "Social media", request: "O post de sexta está pronto, com legenda e arte. Posso publicar?", approved: "Combinado. O post sai na sexta, no horário marcado.", adjusted: "Certo. Me diga o que mudar e eu mando outra versão." },
+  { bot: "estoque", name: "Estoque e compras", request: "O café acaba em quatro dias. Posso pedir mais 20 pacotes ao fornecedor?", approved: "Pedido enviado. Aviso quando o fornecedor confirmar.", adjusted: "Certo. Qual quantidade você prefere?" },
+  { bot: "cobranca", name: "Cobrança", request: "Uma conta venceu ontem. Posso mandar o lembrete com o texto que você aprovou?", approved: "Lembrete enviado. Registro aqui quando houver resposta.", adjusted: "Certo. Espero o novo texto antes de enviar." },
 ];
+
+/** Um pedido passando por quatro agentes. */
+export const handoff = [
+  { bot: "atendente", name: "Atendente", task: "Monta o pedido na conversa" },
+  { bot: "financeiro", name: "Financeiro", task: "Confere se o valor entrou" },
+  { bot: "estoque", name: "Estoque", task: "Dá baixa nos itens" },
+  { bot: "acompanhamento", name: "Pós-venda", task: "Pergunta se chegou bem" },
+];
+
+export const limits = [
+  { bot: "dados", state: "working", title: "Faz sozinho", text: "Consultar, organizar, resumir e preparar o que foi combinado no escopo." },
+  { bot: "sdr", state: "waiting", title: "Espera aprovação", text: "O que a empresa quiser conferir antes, como enviar, publicar ou alterar um cadastro." },
+  { bot: "atendente", state: "blocked", title: "Passa para você", text: "O que ele não sabe responder e as decisões que você não quer deixar com a IA." },
+] as const;
 
 export const steps = [
   { title: "Você monta a ideia", description: "Escolha os agentes e os módulos aqui ou conte a tarefa para a gente. Se uma automação simples resolver, avisamos." },

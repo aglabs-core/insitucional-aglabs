@@ -61,17 +61,26 @@ function normalAt(surface: (u: number, v: number) => Vec, u: number, v: number):
   return [n[0] / size, n[1] / size, n[2] / size];
 }
 
-/** x, y, z, normal (3), sorteio, tipo (0 figura, 1 fone, 2 a 4 módulos). */
+/** x, y, z, normal (3), sorteio, tipo (0 figura, 1 fone, 2 a 4 módulos, 5 olhos). */
 const STRIDE = 8;
 
-function buildPoints(total: number, propPoints: number) {
+function buildPoints(total: number, eyePoints: number, propPoints: number) {
   const random = seeded(4211);
-  const data = new Float32Array((total + propPoints) * STRIDE);
+  const data = new Float32Array((total + eyePoints + propPoints) * STRIDE);
   let index = 0;
   const push = (p: Vec, n: Vec, kind: number) => {
     data.set([...p, ...n, random(), kind], index * STRIDE);
     index += 1;
   };
+
+  // Os mesmos dois olhos dos personagens, pousados na frente do rosto.
+  for (let i = 0; i < eyePoints; i++) {
+    const t = random() * Math.PI * 2;
+    const r = Math.sqrt(random());
+    const x = (i % 2 ? 1 : -1) * 0.125 + Math.cos(t) * r * 0.034;
+    const y = Math.sin(t) * r * 0.082;
+    push([x, 0.53 + y, 0.47 - x * x * 1.6], [0, 0, 1], 5);
+  }
 
   // Cabeça e corpo intercalados: um pedaço qualquer do começo já é a figura inteira.
   for (let i = 0; i < total; i++) {
@@ -169,13 +178,16 @@ vec3 turn(vec3 v, vec2 by) {
 void main() {
   float seed = aInfo.x;
   float kind = aInfo.y;
-  float isProp = step(0.5, kind);
-  float floating = step(1.5, kind);
+  float isEye = step(4.5, kind);
+  float isProp = step(0.5, kind) - isEye;
+  float floating = step(1.5, kind) - isEye;
   vec3 p = aPos;
   vec3 n = aNor;
 
   // A cabeça acompanha o cursor; o corpo só respira.
   float head = max(smoothstep(-0.05, 0.12, p.y), step(0.5, kind) * (1.0 - floating));
+  // Piscada rápida a cada quatro segundos e pouco.
+  p.y = mix(p.y, 0.53 + (p.y - 0.53) * (1.0 - 0.92 * smoothstep(0.14, 0.0, abs(mod(uTime, 4.3) - 4.1))), isEye);
   vec2 look = uLook * mix(0.18, 1.0, head) * (1.0 - floating);
   p = turn(p, look);
   n = turn(n, look);
@@ -207,12 +219,14 @@ void main() {
   float visible = mix(smoothstep(-0.25, 0.1, n.z), 1.0, isProp);
   float fade = mix(smoothstep(-1.3, -0.6, aPos.y), 1.0, isProp);
   light = mix(light, 0.85, isProp) * mix(visible * fade, 0.5, loose);
+  light = mix(light, 1.15 * mix(visible, 0.5, loose), isEye);
   float twinkle = 0.8 + 0.2 * sin(uTime * 2.0 + seed * 60.0);
 
   vec3 blue = vec3(0.16, 0.4, 1.0);
   vec3 ice = vec3(0.86, 0.92, 1.0);
   vec3 tone = mix(blue, ice, clamp(rim * 0.55 + pow(key, 2.0) * 0.75 + sweep * 0.3, 0.0, 1.0));
   tone = mix(tone, vec3(0.42, 0.62, 1.0), isProp);
+  tone = mix(tone, vec3(1.0), isEye);
   vColor = vec4(tone, light * twinkle * uPlace.w * shown);
 
   float camera = 5.2 / (5.2 - p.z);
@@ -246,8 +260,9 @@ export function startFigure(canvas: HTMLCanvasElement, state: FigureState, still
 
   const small = canvas.clientWidth < 768;
   const surface = small ? 22000 : 52000;
+  const eyePoints = small ? 1400 : 2600;
   const propPoints = small ? 6400 : 12000;
-  const points = buildPoints(surface, propPoints);
+  const points = buildPoints(surface, eyePoints, propPoints);
 
   const program = gl.createProgram()!;
   for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
@@ -302,7 +317,7 @@ export function startFigure(canvas: HTMLCanvasElement, state: FigureState, still
       if (out === 0) return;
       gl!.uniform1f(at.modules, main ? state.modules : 0);
       gl!.uniform4f(at.place, x * out * state.zoom, (y + state.lift) * state.zoom - 0.02, scale * state.zoom, light * out);
-      gl!.drawArrays(gl!.POINTS, 0, main ? points.length / STRIDE : surface / 2);
+      gl!.drawArrays(gl!.POINTS, 0, main ? points.length / STRIDE : eyePoints + surface / 2);
     });
   }
 
