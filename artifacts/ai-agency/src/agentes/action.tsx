@@ -101,11 +101,11 @@ function Approval() {
           {answer === "sim" ? approved : answer ? adjusted : request}
         </p>
         <div className="mt-3 flex gap-2">
-          <button type="button" disabled={!!answer} onClick={() => setAnswer("sim")} className={`inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-blue-600 px-4 font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-default disabled:opacity-45 ${focus}`}>
+          <button type="button" disabled={!!answer} onClick={() => setAnswer("sim")} className={`inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-sm bg-blue-600 px-4 font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-default disabled:opacity-45 ${focus}`}>
             <Check className="size-4" aria-hidden="true" />
             Aprovar
           </button>
-          <button type="button" disabled={!!answer} onClick={() => setAnswer("ajuste")} className={`min-h-11 flex-1 cursor-pointer rounded-full bg-[#e6ebf4] px-4 font-semibold transition-colors hover:bg-[#d5deee] disabled:cursor-default disabled:opacity-45 ${focus}`}>
+          <button type="button" disabled={!!answer} onClick={() => setAnswer("ajuste")} className={`min-h-11 flex-1 cursor-pointer rounded-sm bg-[#e6ebf4] px-4 font-semibold transition-colors hover:bg-[#d5deee] disabled:cursor-default disabled:opacity-45 ${focus}`}>
             Pedir ajuste
           </button>
         </div>

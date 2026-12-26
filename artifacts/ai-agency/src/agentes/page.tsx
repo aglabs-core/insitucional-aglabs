@@ -29,7 +29,7 @@ function Header() {
         href={CONTACT_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-white px-4 sm:px-5 font-semibold text-[#03050b] transition-colors hover:bg-blue-100 ${focus}`}
+        className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-sm bg-white px-4 sm:px-5 font-semibold text-[#03050b] transition-colors hover:bg-blue-100 ${focus}`}
       >
         Falar com a gente
       </a>
