@@ -280,9 +280,9 @@ const cost: CostGuide = {
   label: "Quanto custa",
   title: "Quanto custa um atendente de IA para WhatsApp | AG LABS",
   description:
-    "Oferta especial de fim de ano: mensalidade a partir de R$ 147, implantação, uso da IA e tarifa da Meta, com uma conta de exemplo e valor confirmado em proposta.",
+    "Mensalidade a partir de R$ 147, implantação, uso da IA e tarifa da Meta, com uma conta de exemplo e valor confirmado em proposta.",
   h1: "Quanto custa um atendente de IA para WhatsApp",
-  lead: "Na oferta especial de fim de ano da AG LABS, a mensalidade começa em R$ 147. A conta completa tem mais duas partes, pagas direto aos fornecedores: o uso da inteligência artificial e, na API oficial, as mensagens da Meta.",
+  lead: "Na AG LABS, a mensalidade começa em R$ 147. A conta completa tem mais duas partes, pagas direto aos fornecedores: o uso da inteligência artificial e, na API oficial, as mensagens da Meta.",
   message: "Oi, Maia! Vi a página de custos e quero uma estimativa.",
   faq: [
     {
@@ -299,7 +299,7 @@ const cost: CostGuide = {
     },
     {
       question: "Quando a integração muda o preço?",
-      answer: "Agenda, pedidos, pagamentos, estoque e outros sistemas entram no Corporate. Na oferta especial de fim de ano, parte de R$ 597 por mês, com implantação a partir de R$ 397. A equipe confirma a validade e o valor final na proposta; depois da oferta, os valores podem ser reajustados.",
+      answer: "Agenda, pedidos, pagamentos, estoque e outros sistemas entram no Corporate. Ele parte de R$ 597 por mês, com implantação a partir de R$ 397. A equipe confirma o valor final na proposta.",
     },
   ],
 };
