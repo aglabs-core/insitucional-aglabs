@@ -12,7 +12,7 @@ export const LAST_UPDATED = "2026-12-26";
 export const serviceSeo = {
   title: "Atendente de IA para WhatsApp | AG LABS",
   description:
-    "Atendente de IA que responde seus clientes no WhatsApp 24 horas por dia. De Rio Verde (GO) para empresas de todo o Brasil. Planos a partir de R$ 147 por mês.",
+    "Atendente de IA que responde seus clientes no WhatsApp 24 horas por dia. De Rio Verde (GO) para empresas de todo o Brasil. Planos a partir de R$ 297 por mês.",
   path: SERVICE_PATH,
 };
 
@@ -21,12 +21,12 @@ export function whatsapp(message: string) {
 }
 
 export interface Plan {
-  name: "Start" | "Pro" | "Corporate";
+  name: "Pro" | "Corporate";
   description: string;
   /** Mensalidade em reais. */
   price: number;
   /** Implantação cobrada à parte, em reais. */
-  setup?: number;
+  setup: number;
   setupLabel: string;
   /** O Corporate é orçado por projeto: os dois valores são pisos. */
   startingAt?: boolean;
@@ -36,20 +36,9 @@ export interface Plan {
 
 // A fonte dos planos é a ficha "Produto - Atendente de IA" do ag-labs-knowledge.
 // O Pro aceita um único módulo, o de agenda, na agenda do próprio painel.
-// Pedidos, pagamentos e agenda em sistema externo ficam no Corporate.
+// Pedidos, pagamentos e agenda em sistema externo ficam no Corporate. O módulo de
+// pagamentos nunca conta entre os 2 inclusos: é sempre somado.
 export const plans: Plan[] = [
-  {
-    name: "Start",
-    description: "Atendimento 24 horas no WhatsApp, com a implantação inclusa na primeira mensalidade.",
-    price: 147,
-    setupLabel: "sem taxa de implantação separada",
-    features: [
-      "Responde no WhatsApp 24 horas por dia",
-      "Tira as dúvidas frequentes do negócio",
-      "Registra nome e contato do cliente",
-      "Mensalidade de R$ 147 já no primeiro mês",
-    ],
-  },
   {
     name: "Pro",
     description: "Responde com base nos documentos do seu negócio e retoma contatos conforme regras combinadas.",
@@ -58,7 +47,7 @@ export const plans: Plan[] = [
     setupLabel: "+ implantação de R$ 197",
     recommended: true,
     features: [
-      "Tudo do Start",
+      "Responde no WhatsApp 24 horas por dia e registra nome e contato",
       "Respostas pela sua documentação: lista de preços, políticas, contratos",
       "Follow-up com regras, limites e critérios de parada",
       "Relatório mensal de atendimentos e leads",
@@ -74,7 +63,8 @@ export const plans: Plan[] = [
     startingAt: true,
     features: [
       "1 agente avançado, com a personalidade da marca",
-      "Até 2 módulos inclusos, como agenda, pedidos e pagamentos",
+      "Até 2 módulos inclusos, como agenda, pedidos e catálogo",
+      "Módulo de pagamentos à parte por mais R$ 197/mês, com implantação a partir de R$ 497",
       "Integrações conforme o escopo: CRM, APIs e MCPs",
       "Canais adicionais avaliados, por exemplo Telegram",
       "Aprovação sua nas ações que você escolher",
@@ -89,7 +79,7 @@ export const agentRoles = [
   { icon: "tool", color: "#1777b8", title: "Suporte técnico", description: "Consulta os manuais e ajuda a resolver o problema." },
   { icon: "file", color: "#43209f", title: "Equipe comercial", description: "Explica contratos e condições na hora da negociação." },
   { icon: "team", color: "#8a5a12", title: "Colaboradores internos", description: "Tira as dúvidas rápidas da equipe no dia a dia." },
-  { icon: "cart", color: "#a83244", title: "E-commerce", description: "Informa entregas e trocas. No Corporate, monta o pedido e confirma o pagamento." },
+  { icon: "cart", color: "#a83244", title: "E-commerce", description: "Informa entregas e trocas. No Corporate, com os módulos, monta o pedido e confirma o pagamento." },
   { icon: "calendar", color: "#b84e2b", title: "Agendamentos", description: "Marca e remarca reuniões e consultas, com o módulo de agenda, no Pro ou no Corporate." },
 ] as const;
 
@@ -102,12 +92,17 @@ export const faq = [
   {
     question: "Ele agenda, registra pedidos e confirma pagamentos?",
     answer:
-      "Sim. Ele mostra os horários livres e marca, monta o pedido na conversa e confere no banco se o pagamento caiu, sem esperar alguém da equipe. A agenda do painel pode entrar no Pro, como módulo. Pedidos, pagamentos e agenda em outro sistema fazem parte do Corporate, e o diagnóstico confirma a integração.",
+      "Sim. Ele mostra os horários livres e marca, monta o pedido na conversa e confere no banco se o pagamento caiu, sem esperar alguém da equipe. A agenda do painel pode entrar no Pro, como módulo. Pedidos, pagamentos e agenda em outro sistema são módulos do Corporate, e o diagnóstico confirma a integração.",
   },
   {
     question: "Quanto custa?",
     answer:
-      "O plano Start custa R$ 147 por mês, sem taxa de implantação separada. O Pro custa R$ 297 por mês, com implantação de R$ 197, e aceita o módulo de agenda por mais R$ 97 por mês, com implantação a partir de R$ 197. O Corporate, com 1 agente e até 2 módulos, parte de R$ 597 por mês, com implantação a partir de R$ 397.",
+      "O Pro custa R$ 297 por mês, com implantação de R$ 197, e aceita o módulo de agenda por mais R$ 97 por mês, com implantação a partir de R$ 197. O Corporate, com 1 agente e até 2 módulos, parte de R$ 597 por mês, com implantação a partir de R$ 397. O módulo de pagamentos é somado à parte: R$ 197 por mês, com implantação a partir de R$ 497.",
+  },
+  {
+    question: "Posso configurar sozinho?",
+    answer:
+      "Pode, no Tom CRM, a ferramenta da AG LABS para atender no WhatsApp. O CRM é grátis. Com a IA, que responde e passa a conversa para a equipe, custa R$ 149 por mês, e você mesmo cadastra as informações e conecta o número. No Pro e no Corporate, a AG LABS entrega o atendente pronto.",
   },
   {
     question: "Existe algum custo além da mensalidade?",

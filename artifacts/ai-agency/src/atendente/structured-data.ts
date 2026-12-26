@@ -102,7 +102,7 @@ export function serviceStructuredData() {
           description: plan.description,
           url: `${SERVICE_URL}#planos`,
           seller: ORGANIZATION,
-          priceSpecification: plan.setup ? [monthlyPrice(plan), setupPrice(plan)] : monthlyPrice(plan),
+          priceSpecification: [monthlyPrice(plan), setupPrice(plan)],
         })),
       },
       breadcrumb(agentsPage, servicePage),
