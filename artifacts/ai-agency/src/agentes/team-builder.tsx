@@ -312,7 +312,7 @@ export function TeamBuilder() {
             {areas.map((name) => (
               <div key={name} hidden={name !== area}>
                 <h3 className="sr-only">{name}</h3>
-                <ul className="grid grid-flow-dense grid-cols-2 gap-2.5 md:gap-5 lg:grid-cols-4">
+                <ul className="grid grid-flow-dense grid-cols-2 items-start gap-2.5 md:gap-5 lg:grid-cols-4">
                   {roles.filter((role) => role.area === name).map((role) => (
                     <RoleCard
                       key={role.id}
