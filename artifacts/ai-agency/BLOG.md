@@ -46,7 +46,7 @@ a variação da capa.
 
 | Pilar (`id`) | Assunto | Produto do CTA | Capa |
 |---|---|---|---|
-| Atendimento com IA (`atendimento`) | Atendente de IA no WhatsApp por segmento, RAG, agendamento, ROI do atendimento | Atendente de IA — https://rag.aglabs.ia.br/ | `bone` |
+| Atendimento com IA (`atendimento`) | Atendente de IA no WhatsApp por segmento, RAG, agendamento, ROI do atendimento | Atendente de IA — https://aglabs.ia.br/atendente-de-ia | `bone` |
 | Automação de processos (`automacao`) | n8n na prática, cobrança, propostas, follow-up, agentes de vendas, operação | Serviços de Automação — https://wf.aglabs.ia.br/ | `news` |
 | Sites e presença digital (`sites`) | Site profissional por profissão, Google, captação local | Criação de sites — https://lp.aglabs.ia.br/?origem=blog-sites#orcamento | `bone` |
 | Criar com IA (`criar-com-ia`) | Vibecoding, ferramentas internas, apps, conteúdo e mídia com IA | VibeKit — https://templates.aglabs.ia.br/ (ou AG LABS App — https://lp.aglabs.app.br/ para imagem, vídeo e áudio) | `ambar` |

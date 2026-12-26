@@ -13,6 +13,11 @@
     "prefix": "agsite",
     "paths": [
       "/",
+      "/atendente-de-ia",
+      "/atendente-de-ia/clinicas",
+      "/atendente-de-ia/contabilidade",
+      "/atendente-de-ia/lojas",
+      "/atendente-de-ia/quanto-custa",
       "/blog",
       "/blog/5-erros-empresas-implementar-ia-internamente",
       "/blog/agentes-ia-para-vendas-automacao-prospeccao-fechamento-2026",
