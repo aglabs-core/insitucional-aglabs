@@ -98,7 +98,7 @@ function Hero() {
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
           Cada agente ocupa um cargo na sua empresa. Comece com um, acrescente as funções de que precisa e junte outros
-          quando fizer sentido.
+          quando fizer sentido. A AG LABS usa agentes assim na própria operação.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
           <a href="#equipe" className={`${button} bg-blue-600 text-white hover:bg-blue-500`}>Montar minha equipe</a>

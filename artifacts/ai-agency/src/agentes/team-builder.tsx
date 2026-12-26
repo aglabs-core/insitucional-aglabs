@@ -1,6 +1,17 @@
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
-import { type AgentRole, type Selection, describeSelection, presets, roles, selectionMessage, whatsappUrl } from "./content";
+import {
+  type AgentRole,
+  type Selection,
+  ORCHESTRATOR,
+  areas,
+  describeSelection,
+  isTeam,
+  presets,
+  roles,
+  selectionMessage,
+  whatsappUrl,
+} from "./content";
 import { container, focus, heading, lead } from "./styles";
 
 const START: Selection = presets[0].selection;
@@ -37,7 +48,7 @@ function RoleCard({ role, chosen, onToggleRole, onToggleModule }: RoleCardProps)
   const option = "flex cursor-pointer gap-3 has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-blue-400";
   return (
     <li className={`rounded-3xl border p-6 transition-colors md:p-8 ${active ? "border-blue-500 bg-[#0b1020]" : "border-white/10 bg-[#0a0a0a]"}`}>
-      <h3>
+      <h4>
         <label className={`${option} items-start justify-between rounded-lg`}>
           <span className="flex gap-4">
             <Icon className="mt-1 size-6 shrink-0 text-blue-400" aria-hidden="true" />
@@ -49,15 +60,18 @@ function RoleCard({ role, chosen, onToggleRole, onToggleModule }: RoleCardProps)
           <input type="checkbox" className="sr-only" checked={active} onChange={onToggleRole} />
           <CheckMark checked={active} />
         </label>
-      </h3>
+      </h4>
 
-      <div className="mt-6 grid gap-6 border-t border-white/10 pt-6 md:grid-cols-2 md:gap-8">
+      {!active && <p className="mt-4 text-sm leading-relaxed text-white/60 md:pl-10">Já vem: {included.join("; ").toLowerCase().replace("crm", "CRM")}.</p>}
+
+      {/* Escondido até o agente ser escolhido, para a lista de cargos caber na leitura. */}
+      <div hidden={!active} className="mt-6 grid gap-6 border-t border-white/10 pt-6 md:grid-cols-2 md:gap-8 [&[hidden]]:hidden">
         <div className="text-sm leading-relaxed">
-          <h4 className="font-semibold text-white">Já vem com ele</h4>
+          <h5 className="font-semibold text-white">Já vem com ele</h5>
           <ul className="mt-3 space-y-2 text-white/75">
             {included.map((item) => <li key={item}>{item}</li>)}
           </ul>
-          <h4 className="mt-5 font-semibold text-white">Fica com você</h4>
+          <h5 className="mt-5 font-semibold text-white">Depende de você</h5>
           <p className="mt-2 text-white/75">{approval}</p>
           {link && (
             <a href={link.href} className={`mt-4 inline-flex min-h-11 items-center gap-2 font-medium text-blue-400 hover:text-blue-300 ${focus}`}>
@@ -92,7 +106,7 @@ function RoleCard({ role, chosen, onToggleRole, onToggleModule }: RoleCardProps)
 function Summary({ selection }: { selection: Selection }) {
   const chosen = roles.filter(({ id }) => selection[id]);
   return (
-    <aside aria-label="Sua equipe" className="rounded-3xl bg-white p-6 text-neutral-900 md:p-8 lg:sticky lg:top-6">
+    <aside aria-label="Sua equipe" className="rounded-3xl bg-white p-6 text-neutral-900 md:p-8 lg:sticky lg:top-6 lg:mt-11">
       <p aria-live="polite" className="text-2xl font-semibold leading-tight text-balance">{describeSelection(selection)}</p>
       {chosen.length > 0 && (
         <ul className="mt-5 divide-y divide-neutral-200 border-y border-neutral-200">
@@ -104,7 +118,21 @@ function Summary({ selection }: { selection: Selection }) {
               ))}
             </li>
           ))}
+          {isTeam(selection) && (
+            <li className="py-4">
+              <p className="flex items-center justify-between gap-3 font-semibold">
+                {ORCHESTRATOR.title}
+                <span className="rounded-full bg-blue-600 px-3 py-0.5 text-xs text-white">Bônus</span>
+              </p>
+              <p className="mt-1 text-sm text-neutral-600">{ORCHESTRATOR.description}</p>
+            </li>
+          )}
         </ul>
+      )}
+      {chosen.length === 1 && (
+        <p className="mt-5 text-sm leading-relaxed text-neutral-900">
+          Escolha mais um agente e o orquestrador entra de bônus para coordenar a equipe.
+        </p>
       )}
       <p className="mt-5 text-sm leading-relaxed text-neutral-600">
         Contratação no Corporate. O valor final sai na proposta, depois do diagnóstico.
@@ -143,8 +171,8 @@ export function TeamBuilder() {
     <section id="equipe" className={`${container} scroll-mt-6 py-20 md:py-28`}>
       <h2 className={heading}>Escolha quem entra na equipe</h2>
       <p className={lead}>
-        Marque os agentes e os módulos ou comece por um exemplo. Se a função que você procura não está aqui, conte para a
-        gente: também criamos outros agentes.
+        Comece por um exemplo ou marque os cargos um a um. Ao marcar, você vê os módulos de cada agente. Se o cargo que você
+        procura não está aqui, conte para a gente.
       </p>
       <div role="group" aria-label="Exemplos de equipe" className="mt-8 flex flex-wrap gap-3">
         {presets.map((preset) => {
@@ -165,17 +193,24 @@ export function TeamBuilder() {
         })}
       </div>
       <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1fr_340px]">
-        <ul className="grid gap-4">
-          {roles.map((role) => (
-            <RoleCard
-              key={role.id}
-              role={role}
-              chosen={selection[role.id]}
-              onToggleRole={() => toggleRole(role.id)}
-              onToggleModule={(id) => toggleModule(role.id, id)}
-            />
+        <div className="grid gap-10">
+          {areas.map((area) => (
+            <div key={area}>
+              <h3 className="text-lg font-semibold text-white">{area}</h3>
+              <ul className="mt-4 grid gap-4">
+                {roles.filter((role) => role.area === area).map((role) => (
+                  <RoleCard
+                    key={role.id}
+                    role={role}
+                    chosen={selection[role.id]}
+                    onToggleRole={() => toggleRole(role.id)}
+                    onToggleModule={(id) => toggleModule(role.id, id)}
+                  />
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
         <Summary selection={selection} />
       </div>
     </section>
