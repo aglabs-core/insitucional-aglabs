@@ -19,7 +19,7 @@ const slides: SlideData[] = [
       "Criamos agentes de IA que atendem clientes, pesquisam contatos, montam relatórios e apoiam processos internos, com as informações, os sistemas e os limites da sua empresa.",
     accent: "#8BA7B8",
     imageUrl: "/img/case-2.webp",
-    link: "/agentes-de-ia",
+    link: "/atendente-de-ia",
   },
   {
     title: "Automações",
