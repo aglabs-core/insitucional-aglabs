@@ -1,4 +1,4 @@
-/* Tela do totem: desenhada em 540x960 e projetada no equipamento por matrix3d (totem.js). */
+/* Tela do totem: desenhada em 540x960 e pintada no equipamento por um canvas (totem.js). */
 .tt{--a:#d5121b;--b:#ffb600;--bg:#17110f;--tile:#261c19;--ink:#fff;--sub:#d9c9bf;--font:Archivo,sans-serif;width:540px;height:960px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:500 20px/1.15 var(--font);user-select:none;-webkit-user-select:none}
 .tt.pizza{--a:#cc2d00;--b:#f7e1c4;--bg:#f2f7ee;--tile:#e1eeda;--ink:#09251a;--sub:#495e54;--font:Gabarito,sans-serif}
 .tt *{box-sizing:border-box;margin:0}
