@@ -52,7 +52,7 @@ export const institutionalFaq: FaqItem[] = [
   {
     question: "A AG LABS atende empresas de Rio Verde e Goiás?",
     answer:
-      "Sim. Somos uma agência de IA com origem em Rio Verde (GO) e atendemos empresas em todo o Brasil de forma remota, com automação e agentes de IA sob medida para negócios locais e nacionais.",
+      "Em Rio Verde (GO), fazemos visitas e diagnósticos na sua empresa com agendamento em horário comercial. A Maia, nossa atendente de IA, responde pelo WhatsApp 24 horas por dia. Também atendemos remotamente em todo o Brasil.",
   },
   {
     question: "Como começar um projeto com a AG LABS?",
