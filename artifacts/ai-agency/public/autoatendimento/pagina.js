@@ -51,6 +51,27 @@
   $("c-pronto").onclick = () => { pedido.pronto = !pedido.pronto; fluxo(); };
   fluxo();
 
+  // Atendimento na mesa: o celular do cliente e o do garçom lançam na mesma conta.
+  const MESA = [["Duplo cheddar", 34, "b-duplo", "c"], ["Anéis de cebola", 22, "b-aneis", "c"], ["Refrigerante", 8, "b-refri", "c"], ["Bacon em dobro", 36, "b-bacon", "g"], ["Milk-shake", 19, "b-milkshake", "g"]];
+  const qtd = [1, 1, 0, 0, 1]; let pessoas = 1;
+  const mesa = () => {
+    const total = MESA.reduce((t, [, v], i) => t + v * qtd[i], 0);
+    MESA.forEach((_, i) => { const b = document.querySelector(`[data-mesa="${i}"]`); b.classList.toggle("tem", qtd[i] > 0); b.querySelector("i").textContent = qtd[i] || "+"; });
+    $("m-itens").innerHTML = MESA.map(([n, v, , de], i) => qtd[i] ? `<div><dt>${qtd[i]}× ${n} <small>${de === "c" ? "QR code" : "garçom"}</small></dt><dd>${reais(v * qtd[i])}</dd></div>` : "").join("") + `<div class="tot"><dt>Total</dt><dd>${reais(total)}</dd></div>`;
+    document.querySelectorAll(".dividir button").forEach((b) => b.setAttribute("aria-pressed", +b.textContent === pessoas));
+    $("m-cada").textContent = pessoas === 1 ? `Cobrar ${reais(total)}` : `Cada um paga ${reais(Math.ceil(total * 100 / pessoas) / 100)}`;
+  };
+  for (const [id, de] of [["f-cliente", "c"], ["f-garcom", "g"]]) {
+    const lista = document.querySelector(`#${id} .f-itens`);
+    lista.innerHTML = MESA.map(([n, v, f, d], i) => d === de ? `<button type="button" data-mesa="${i}" aria-label="Pedir ${n}, ${reais(v)}"><img loading="lazy" src="/autoatendimento/img/${f}.webp" alt=""><span>${n}<small>${reais(v)}</small></span><i></i></button>` : "").join("");
+    lista.onclick = (e) => { const b = e.target.closest("button"); if (b) { const i = +b.dataset.mesa; qtd[i] = qtd[i] % 9 + 1; mesa(); } };
+  }
+  const aviso = (t) => { const a = $("m-aviso"); a.classList.toggle("toca", !!t); a.firstElementChild.textContent = t || "Sem avisos das mesas"; a.lastElementChild.hidden = !t; };
+  document.querySelector(".f-chamar").onclick = (e) => { const b = e.target.closest("button"); if (b) aviso(b.dataset.aviso); };
+  $("m-aviso").lastElementChild.onclick = () => aviso("");
+  document.querySelector(".dividir").onclick = (e) => { const b = e.target.closest("button"); if (b) { pessoas = +b.textContent; mesa(); } };
+  mesa();
+
   const trilho = $("trilho"), figs = [...trilho.children];
   const vai = (d) => { const ini = trilho.scrollLeft, x = (f) => f.offsetLeft - figs[0].offsetLeft; const i = figs.reduce((m, f, k) => Math.abs(x(f) - ini) < Math.abs(x(figs[m]) - ini) ? k : m, 0); trilho.scrollTo({ left: x(figs[Math.min(figs.length - 1, Math.max(0, i + d))]) }); };
   document.querySelector(".setas").onclick = (e) => { const b = e.target.closest("button"); if (b) vai(+b.dataset.vai); };

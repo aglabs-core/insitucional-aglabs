@@ -95,7 +95,7 @@ function criarTela(el, l, a) {
       cf.drawImage(no, x + (w - L) / 2, y + (h - A) / 2, L, A);
     } } else for (const f of no.childNodes) { if (f.nodeType === 3) escrever(f, st, caixa); else if (f.nodeType === 1) pintar(f, caixa); }
     cf.restore();
-    if (foco) { cf.strokeStyle = "#fff"; cf.lineWidth = 5; forma(3); cf.stroke(); }
+    if (foco) { cf.strokeStyle = st.color; cf.lineWidth = 5; forma(3); cf.stroke(); }
     cf.restore();
   };
   // Cada linha de texto vai no lugar e na largura que o navegador calculou para ela.
