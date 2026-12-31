@@ -1,0 +1,30 @@
+/* Página de ajuda. As cores, as letras e o acordeão vêm de pagina.css. */
+.topo{background:var(--carvao)}
+.a-topo{padding:clamp(48px,7vw,104px) 0 clamp(48px,6vw,88px);background:radial-gradient(60% 90% at 82% 100%,#5c160e 0,#120c0a00 100%)}
+.a-topo h1{font-size:clamp(2.6rem,6.4vw,5.6rem)}
+.a-topo p{margin-top:20px;max-width:46ch;font-size:clamp(1.125rem,1.5vw,1.375rem);line-height:1.45;color:#f0e4da}
+.a-busca{max-width:640px;margin-top:12px}.a-busca[hidden]{display:none}
+.a-busca #achados{min-height:1.5em;margin-top:12px;font-size:1rem;color:var(--areia)}
+.a-corpo{padding-block:clamp(56px,7vw,104px);background:var(--creme);color:#1b1008}
+.a-corpo .miolo{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.a-menu{position:sticky;top:104px;display:grid}
+.a-menu a{display:flex;align-items:center;min-height:48px;padding:6px 0;border-bottom:1px solid #1b100829;text-decoration:none;font-weight:700;line-height:1.25}
+.a-menu a:hover{color:var(--verm)}
+.a-grupos>section{scroll-margin-top:96px}.a-grupos{display:grid;gap:clamp(56px,6vw,88px)}
+.a-grupos h2{margin-bottom:24px;font-size:clamp(1.75rem,3vw,2.625rem)}
+.a-grupos details{scroll-margin-top:88px}
+.a-grupos details>div{padding:0 48px 28px 0;color:#4d3c33;max-width:68ch}
+.a-grupos details p{padding:0;max-width:none;color:inherit}
+.a-grupos details>div>*+*{margin-top:14px}
+.a-grupos ol,.a-grupos ul{margin:0;padding-left:1.5em}.a-grupos ul{list-style:disc}.a-grupos li+li{margin-top:8px}.a-grupos li::marker{color:var(--verm);font-weight:800}
+.a-grupos img{border:8px solid #17110f;border-radius:14px;margin-top:22px!important}.a-grupos img.em-pe{width:min(240px,70%)}
+.a-grupos [hidden]{display:none}
+.a-fim{padding-block:clamp(56px,6vw,96px);background:var(--verm)}
+.a-fim .miolo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
+.a-fim h2{font-size:clamp(2rem,4vw,3.5rem)}.a-fim mark{background:var(--ouro);color:#1b1008}
+.a-fim p{margin-top:16px;max-width:52ch;font-size:1.125rem}
+@media(max-width:900px){
+  .a-corpo .miolo{grid-template-columns:minmax(0,1fr)}
+  .a-menu{position:static;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+  .a-grupos details>div{padding-right:0}
+  .a-fim .botao{width:100%}}

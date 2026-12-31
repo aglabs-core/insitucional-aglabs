@@ -1,0 +1,216 @@
+{
+  "grupos": [
+    {
+      "id": "conhecer",
+      "titulo": "Antes de começar",
+      "artigos": [
+        {
+          "id": "como-funciona",
+          "titulo": "Como o sistema funciona?",
+          "texto": "O cliente faz o pedido no totem, pelo QR code no próprio celular ou com o garçom. A cozinha recebe na tela dela na hora. Quando fica pronto, o número aparece na tela de senha, e o caixa cobra pelo número do pedido ou pela mesa.\n\nCada tela abre no navegador. Não há programa para instalar."
+        },
+        {
+          "id": "para-quem",
+          "titulo": "Para que tipo de casa ele serve?",
+          "texto": "Pizzarias, restaurantes, hamburguerias, bares e lanchonetes. A casa pode usar só o balcão, só as mesas ou os dois.\n\nO totem mostra produtos vendidos por unidade, com adicionais e opções como a pizza meio a meio. Produto vendido por peso não aparece nele. Se a sua casa trabalha com comida por quilo, fale com a gente antes."
+        },
+        {
+          "id": "o-que-a-loja-precisa",
+          "titulo": "O que a loja precisa ter?",
+          "texto": "- Internet no local, de preferência com um 4G de reserva.\n- Uma tela na cozinha: tablet, notebook ou computador.\n- Um aparelho no caixa: computador, notebook ou tablet.\n- Um tablet ou uma tela de toque, se for usar o totem.\n- Uma TV ou outra tela, se quiser mostrar as senhas no salão.\n\nPara o QR code, o cliente usa o celular dele. Os aparelhos são da loja e não fazem parte da mensalidade."
+        },
+        {
+          "id": "preciso-de-totem",
+          "titulo": "Preciso comprar um totem grande?",
+          "texto": "Não. Um tablet comum já serve, em pé ou deitado, no balcão ou na parede.\n\nSe preferir uma tela grande em pé, de 21 polegadas no balcão ou de 32 no piso, a tela do totem se ajusta ao tamanho."
+        },
+        {
+          "id": "planos",
+          "titulo": "Quanto custa?",
+          "texto": "A partir de R$ 149 por mês, com pedido por QR code, mesas, cozinha, tela de senha e caixa. O totem e a implantação entram na proposta, conforme a sua loja.\n\nA mensalidade inclui hospedagem, atualizações e suporte. Para receber uma proposta, conte pelo WhatsApp como a sua casa atende hoje."
+        },
+        {
+          "id": "implantacao",
+          "titulo": "Como é a implantação?",
+          "texto": "1. Você manda o cardápio com preços e fotos, o nome, as cores da casa e a lista de mesas.\n2. A AG LABS monta a sua loja em um endereço próprio e cadastra o cardápio.\n3. Você recebe o acesso de dono.\n4. Testamos o sistema junto com você antes de abrir para os clientes.\n\nPara adiantar, separe fotos boas dos produtos e confira os preços e os adicionais."
+        }
+      ]
+    },
+    {
+      "id": "cardapio",
+      "titulo": "Cardápio e equipe",
+      "artigos": [
+        {
+          "id": "mudar-cardapio",
+          "titulo": "Como mudo um preço, uma foto ou um produto?",
+          "texto": "O dono e o gerente podem mudar.\n\n1. Entre com o seu acesso e abra Produtos.\n2. Para mudar, abra o produto e troque o nome, o preço, a categoria ou a imagem.\n3. Para criar, toque em Adicionar Produto.\n4. Salve.\n\nBordas, molhos e outras opções ficam na aba Grupos de Adicionais."
+        },
+        {
+          "id": "produto-acabou",
+          "titulo": "Um produto acabou. Como tiro do cardápio?",
+          "texto": "Abra Produtos, entre no produto, desligue a opção Ativo e salve. Ele deixa de ser oferecido no totem e no QR code. Quando voltar, ligue de novo.\n\nSe preferir que isso aconteça sozinho, ligue Controlar Estoque no produto e informe a quantidade. Quando o estoque chega a zero, ele sai do totem e aparece como esgotado no QR code."
+        },
+        {
+          "id": "logins-da-equipe",
+          "titulo": "Como crio o login do caixa, do garçom e da cozinha?",
+          "texto": "1. Entre como dono ou gerente e abra Equipe.\n2. Toque em Adicionar Funcionário.\n3. Escolha a função: Gerente, Caixa, Garçom ou Chef, que é a da cozinha.\n4. Defina a senha e salve.\n\nCrie um login para cada pessoa. Cada função vê só o que precisa: o caixa não abre o painel de vendas do dono, por exemplo. Quando alguém sair da equipe, desative o login."
+        },
+        {
+          "id": "esqueci-a-senha",
+          "titulo": "Alguém da equipe esqueceu a senha. E agora?",
+          "texto": "O dono abre Equipe, encontra a pessoa e usa Redefinir Senha.\n\nSe quem perdeu o acesso foi o dono, fale com a gente pelo WhatsApp. Nunca mande a senha na conversa."
+        }
+      ]
+    },
+    {
+      "id": "totem",
+      "titulo": "Totem",
+      "artigos": [
+        {
+          "id": "pedir-no-totem",
+          "titulo": "Como o cliente pede no totem?",
+          "texto": "1. Ele toca na tela para começar.\n2. Escolhe o produto, tira ingredientes e soma adicionais.\n3. Confere o pedido e escolhe Comer aqui ou Para viagem.\n4. Finaliza e recebe um número.\n\nNão precisa de cadastro, nome ou telefone. Se alguém larga o pedido no meio, o totem pergunta se a pessoa ainda está ali.",
+          "imagem": { "arquivo": "totem-cardapio.webp", "largura": 1120, "altura": 700, "alt": "Totem no tablet deitado, com o cardápio de pizzas" }
+        },
+        {
+          "id": "tela-cheia-no-tablet",
+          "titulo": "Como deixo o totem em tela cheia no tablet?",
+          "texto": "1. Abra o totem no Chrome do tablet.\n2. Na primeira tela, toque em Tela cheia. Vale até sair.\n3. Para abrir sempre assim, toque em Instalar. Se o botão não aparecer, abra o menu de três pontinhos do Chrome e use Adicionar à tela inicial.\n4. Feche o Chrome e abra pelo ícone novo.\n\nO botão Instalar só aparece depois de um toque e cerca de 30 segundos na tela. É uma regra do Chrome.\n\nEm tablets Samsung, a função de fixar aplicativo, nas configurações de segurança, ajuda a manter o cliente só no totem."
+        },
+        {
+          "id": "cuidados-com-o-totem",
+          "titulo": "Que cuidados ter com o tablet do totem?",
+          "texto": "- Deixe o tablet sempre na tomada, com o cabo preso.\n- Use um suporte firme, na altura em que o cliente alcança.\n- O totem pede ao aparelho para não apagar a tela. Se ela apagar mesmo assim, aumente o tempo de tela nas configurações do tablet.\n- Antes de abrir a casa, faça um pedido de teste e veja se ele chega à cozinha."
+        }
+      ]
+    },
+    {
+      "id": "mesas",
+      "titulo": "QR code, mesas e garçom",
+      "artigos": [
+        {
+          "id": "qr-code-da-mesa",
+          "titulo": "Como funciona o QR code da mesa?",
+          "texto": "Cada mesa tem o seu código, e existe outro para o balcão. O cliente aponta a câmera do celular, vê o cardápio e pede, sem baixar aplicativo.\n\nO código da mesa já identifica a mesa. O do balcão gera só o número do pedido. O cliente acompanha o andamento na mesma página.\n\nCole o código em um lugar limpo e plano da mesa, longe de reflexo.",
+          "imagem": { "arquivo": "t-qr-cardapio.webp", "largura": 462, "altura": 1000, "alt": "Cardápio aberto no celular pelo QR code, com categorias em fotos redondas" }
+        },
+        {
+          "id": "imprimir-qr-code",
+          "titulo": "Como imprimo os códigos das mesas?",
+          "texto": "O dono ou o gerente abre Configurações, entra em Pedidos online e encontra Códigos QR das mesas. Ali dá para imprimir as folhas ou salvar em PDF ou imagem.\n\nTome cuidado com Novo código: o código que já está impresso naquela mesa para de funcionar."
+        },
+        {
+          "id": "aceitar-pedido-do-qr",
+          "titulo": "O pedido do QR code não foi para a cozinha. Por quê?",
+          "texto": "A loja pode escolher que alguém aceite cada pedido antes. Nesse caso, ele espera em Pedidos online, na aba Aguardando. Abra e toque em Aceitar.\n\nTambém confira se os pedidos não estão pausados, nessa mesma tela, e se a internet está funcionando."
+        },
+        {
+          "id": "chamar-garcom",
+          "titulo": "Onde aparece quando a mesa chama o garçom ou pede a conta?",
+          "texto": "Em Pedidos online, na tela do caixa, com o número da mesa. Depois de atender, toque em Concluído.\n\nO aviso não chega ao celular do garçom. Combine quem no caixa passa o recado."
+        },
+        {
+          "id": "garcom-lanca-pedido",
+          "titulo": "Como o garçom lança um pedido?",
+          "texto": "1. Ele abre o endereço do garçom no navegador do celular e entra com o login dele.\n2. Escolhe a mesa.\n3. Toca nos produtos e nos adicionais.\n4. Envia para a cozinha.\n\nO que o garçom lança e o que o cliente pede pelo QR code caem na mesma conta da mesa. A AG LABS configura e testa esse acesso com você na implantação."
+        },
+        {
+          "id": "mudar-de-mesa",
+          "titulo": "O cliente trocou de mesa. O que faço?",
+          "texto": "Abra Mesas, toque na mesa em que ele estava e use a opção de mover. Dá para passar o pedido todo ou só alguns itens.",
+          "imagem": { "arquivo": "mesas.webp", "largura": 1200, "altura": 724, "alt": "Mapa de mesas, com as ocupadas e o valor de cada uma" }
+        }
+      ]
+    },
+    {
+      "id": "cozinha",
+      "titulo": "Cozinha e tela de senha",
+      "artigos": [
+        {
+          "id": "cozinha-marcar-pronto",
+          "titulo": "Como a cozinha marca um pedido como pronto?",
+          "texto": "Cada pedido aparece em um cartão. O botão grande do cartão passa o pedido inteiro para a etapa seguinte, até Pronto. Para marcar só um item, toque nele.\n\nAo ficar pronto, o número muda de lado na tela de senha.",
+          "imagem": { "arquivo": "cozinha.webp", "largura": 1280, "altura": 728, "alt": "Tela da cozinha com os pedidos em colunas" }
+        },
+        {
+          "id": "bebidas",
+          "titulo": "A bebida segura o pedido?",
+          "texto": "Não, quando ela já vem pronta, como lata e água, e a categoria está marcada para só acompanhar o pedido. Ela aparece junto na cozinha para sair com a comida.\n\nUm pedido só com bebida espera alguém marcar. Se a casa prepara drinks, dá para criar uma tela separada para o bar."
+        },
+        {
+          "id": "tela-de-senha",
+          "titulo": "Como mostro as senhas em uma TV?",
+          "texto": "Abra a tela de senha no navegador da TV ou de um aparelho ligado a ela e deixe em tela cheia. De um lado ficam os números em preparo e, do outro, os prontos.\n\nSe quiser som e o navegador bloquear, toque uma vez na tela."
+        }
+      ]
+    },
+    {
+      "id": "caixa",
+      "titulo": "Caixa e pagamento",
+      "artigos": [
+        {
+          "id": "receber-no-caixa",
+          "titulo": "Como recebo um pedido no caixa?",
+          "texto": "1. Procure pelo número do pedido ou abra a mesa.\n2. Confira os itens e o total.\n3. Escolha dinheiro, cartão ou Pix. No dinheiro, digite o valor recebido, e o sistema calcula o troco.\n4. Confirme.\n\nNo caixa, você cobra na maquininha ou no Pix que já usa e registra a forma no sistema. Confira no banco ou na maquininha se o valor entrou antes de confirmar.",
+          "imagem": { "arquivo": "caixa.webp", "largura": 1252, "altura": 736, "alt": "Tela do caixa com pagamento em dinheiro e troco" }
+        },
+        {
+          "id": "dividir-a-conta",
+          "titulo": "Dá para dividir a conta?",
+          "texto": "Sim. Na hora do pagamento, use a opção de dividir em partes iguais e informe quantas pessoas vão pagar. Cada parte pode ter uma forma de pagamento."
+        },
+        {
+          "id": "pagar-antes-ou-depois",
+          "titulo": "O cliente paga antes ou depois de comer?",
+          "texto": "Você escolhe para os pedidos do totem:\n\n- Cozinha só depois de pago: o pedido espera na Fila de pagamentos do caixa. Sem nenhum pagamento em 1 hora, ele é cancelado sozinho.\n- Direto para a cozinha: o preparo começa na hora, e o cliente paga no final com o número.\n\nNas mesas, a conta fica aberta e o cliente paga no final."
+        },
+        {
+          "id": "pix-e-cartao-no-totem",
+          "titulo": "Dá para pagar com Pix ou cartão no próprio totem?",
+          "texto": "É uma integração contratada à parte, com a conta do Mercado Pago da loja e a maquininha Point. Ela só entra em uso depois de testada com a sua conta.\n\nSem a integração, o cliente paga no caixa. A taxa de cada venda é da loja com o Mercado Pago."
+        },
+        {
+          "id": "nota-fiscal",
+          "titulo": "O sistema emite nota fiscal?",
+          "texto": "É uma integração contratada à parte e atende empresas do Simples Nacional. A loja contrata o emissor no próprio CNPJ, fornece o certificado digital e informa os dados de imposto com o contador.\n\nA nota só entra em uso depois de testada com os dados da sua loja. Para saber se a sua empresa precisa emitir, fale com o seu contador."
+        },
+        {
+          "id": "ifood-e-delivery",
+          "titulo": "Integra com iFood ou delivery?",
+          "texto": "Hoje não. O sistema cuida dos pedidos feitos na casa e para viagem. Se isso é importante para você, conte pelo WhatsApp."
+        }
+      ]
+    },
+    {
+      "id": "problemas",
+      "titulo": "Quando algo não funciona",
+      "artigos": [
+        {
+          "id": "internet-caiu",
+          "titulo": "A internet caiu. O que faço?",
+          "texto": "O sistema fica na nuvem, então os pedidos param até a conexão voltar.\n\n1. Ligue o 4G de reserva e conecte nele o caixa, a cozinha e o totem.\n2. Se não tiver reserva, anote no papel até voltar.\n3. Quando a internet voltar, confira na cozinha e no caixa se o último pedido entrou antes de lançar de novo.\n\nO celular do cliente usa a internet dele, mas o pedido só é atendido se a loja estiver conectada."
+        },
+        {
+          "id": "pedido-nao-chegou",
+          "titulo": "O pedido não apareceu na cozinha. O que confiro?",
+          "texto": "1. A tela da cozinha está com internet e com o login aberto?\n2. O pedido está em Pedidos online, esperando alguém aceitar?\n3. Ele está na Fila de pagamentos do caixa? Se a loja cobra antes, a cozinha só recebe depois do pagamento.\n4. Atualize a página da cozinha.\n\nSe continuar, mande para a gente o número do pedido e a hora."
+        },
+        {
+          "id": "qr-code-nao-abre",
+          "titulo": "O QR code não abre. O que confiro?",
+          "texto": "1. Tente com outro celular, para saber se é o aparelho ou o código.\n2. Veja se o papel está molhado, riscado ou com reflexo.\n3. Se alguém gerou um código novo para a mesa, o antigo parou. Imprima o novo.\n4. Se o cardápio abre e avisa que os pedidos estão pausados, retome em Pedidos online."
+        },
+        {
+          "id": "pausar-pedidos",
+          "titulo": "A cozinha lotou. Dá para pausar os pedidos?",
+          "texto": "Sim. Abra Pedidos online e use Pausar os pedidos. O totem e o QR code avisam para pedir com a equipe, e o caixa continua funcionando. Lembre de retomar depois."
+        },
+        {
+          "id": "falar-com-a-ag-labs",
+          "titulo": "Como falo com o suporte?",
+          "texto": "Pelo WhatsApp da AG LABS, (64) 99325-9857. A Maia, nossa atendente virtual, responde a qualquer hora e aciona a equipe quando precisa.\n\nPara agilizar, diga o nome da loja, a tela em que aconteceu, a hora e o que apareceu. Uma foto da tela ajuda. Não mande senha, código nem dados de cartão."
+        }
+      ]
+    }
+  ]
+}
