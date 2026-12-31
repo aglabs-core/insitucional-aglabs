@@ -146,3 +146,5 @@ footer{background:var(--carvao);overflow:hidden}
   .preco .miolo{grid-template-columns:minmax(0,1fr)}.preco img{order:-1;width:78%;margin:-96px auto -6px}.trilho figcaption{max-width:78vw}.trilho figure{--alt:46vw}.fones,.pe{--alt:92vw!important}.trilho figure:last-child{--alt:30vw}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 .proj.tt{box-shadow:0 0 0 3px var(--bg)}.proj.ab{box-shadow:0 0 0 5px var(--cor)}
+/* Notebook com janela baixa: o texto do topo encolhe para não encostar na nota da imagem. */
+@media(min-width:821px) and (max-height:880px){.hero{height:max(580px,calc(100svh - 72px))}.hero-texto{padding-bottom:54px}.hero h1{font-size:clamp(2.5rem,min(5.5vw,9.2vh),5.4rem)}.hero-texto>p{margin:16px 0 20px}.troca{margin-top:20px}.nota{bottom:14px}}
