@@ -11,7 +11,8 @@ interface SlideData {
 }
 
 const slides: SlideData[] = [
-  // Quatro serviços e, por último, os templates, que são produto com venda própria.
+  // Quatro serviços, o sistema para restaurantes e, por último, os templates, que são
+  // produto com venda própria.
   // Cada anúncio leva o nome da página que abre. O Atendente vem primeiro por ser o mais procurado.
   {
     title: "Atendente de\u00a0IA",
@@ -48,6 +49,15 @@ const slides: SlideData[] = [
     accent: "#C4956A",
     imageUrl: "/img/case-1.webp",
     link: "/desenvolvimento-web",
+  },
+  {
+    title: "Sistema para restaurantes",
+    subtitle: "Totem, QR code e cozinha",
+    description:
+      "O cliente pede no totem ou no celular, a cozinha recebe na hora e o caixa cobra pelo número do pedido. Tudo com o nome, as cores e o cardápio do seu restaurante.",
+    accent: "#D8694F",
+    imageUrl: "/img/case-restaurante.webp",
+    link: "/autoatendimento",
   },
   {
     title: "Templates VibeKit",
