@@ -7,7 +7,7 @@
         {
           "id": "como-funciona",
           "titulo": "Como o sistema funciona?",
-          "texto": "O cliente faz o pedido no totem, pelo QR code no próprio celular ou com o garçom. A cozinha recebe na tela dela na hora. Quando fica pronto, o número aparece na tela de senha, e o caixa cobra pelo número do pedido ou pela mesa.\n\nCada tela abre no navegador. Não há programa para instalar."
+          "texto": "O cliente faz o pedido no totem, pelo QR code no celular ou com o garçom. A cozinha marca o pedido como pronto e o número aparece na tela de senhas. No caixa, a equipe encontra a conta pelo número do pedido ou pela mesa.\n\nA AG LABS configura a central em um computador da loja, que pode ser o do caixa. As outras telas abrem pelo navegador na rede da loja. Em Configurações, abra Pedidos online e procure Acessos da loja. Para os clientes, compartilhe só o cardápio e os QR codes de pedido."
         },
         {
           "id": "para-quem",
@@ -17,7 +17,7 @@
         {
           "id": "o-que-a-loja-precisa",
           "titulo": "O que a loja precisa ter?",
-          "texto": "- Internet no local, de preferência com um 4G de reserva.\n- Uma tela na cozinha: tablet, notebook ou computador.\n- Um aparelho no caixa: computador, notebook ou tablet.\n- Um tablet ou uma tela de toque, se for usar o totem.\n- Uma TV ou outra tela, se quiser mostrar as senhas no salão.\n\nPara o QR code, o cliente usa o celular dele. Os aparelhos são da loja e não fazem parte da mensalidade."
+          "texto": "- Um computador ligado durante o atendimento para manter a central funcionando. Pode ser o do caixa.\n- Rede interna para os aparelhos e internet para pedidos online e integrações.\n- Um tablet ou computador com toque ou mouse para a cozinha marcar os pedidos.\n- Um aparelho com tela de toque, se for usar o totem.\n- Uma TV com navegador compatível ou um monitor ligado a outro aparelho, se quiser mostrar as senhas.\n\nPara o QR code, o cliente usa o celular dele. Os aparelhos são da loja e não fazem parte da mensalidade."
         },
         {
           "id": "preciso-de-totem",
@@ -75,7 +75,7 @@
         {
           "id": "tela-cheia-no-tablet",
           "titulo": "Como deixo o totem em tela cheia no tablet?",
-          "texto": "1. Abra o totem no Chrome do tablet.\n2. Na primeira tela, toque em Tela cheia. Vale até sair.\n3. Para abrir sempre assim, toque em Instalar. Se o botão não aparecer, abra o menu de três pontinhos do Chrome e use Adicionar à tela inicial.\n4. Feche o Chrome e abra pelo ícone novo.\n\nO botão Instalar só aparece depois de um toque e cerca de 30 segundos na tela. É uma regra do Chrome.\n\nEm tablets Samsung, a função de fixar aplicativo, nas configurações de segurança, ajuda a manter o cliente só no totem."
+          "texto": "1. Conecte o tablet à rede da loja. Abra o link do totem no navegador e peça ao responsável para autorizar o aparelho no primeiro acesso.\n2. Toque em Tela cheia, se a opção estiver disponível.\n3. Para impedir que o cliente saia do totem, configure o modo quiosque ou a fixação de aplicativo no próprio aparelho. A opção varia conforme o modelo.\n4. Reinicie o tablet e teste se o totem continua autorizado antes de abrir a loja.\n\nUse um perfil de navegador que conserve os dados da loja. Evite a navegação anônima."
         },
         {
           "id": "cuidados-com-o-totem",
@@ -140,7 +140,7 @@
         {
           "id": "tela-de-senha",
           "titulo": "Como mostro as senhas em uma TV?",
-          "texto": "Abra a tela de senha no navegador da TV ou de um aparelho ligado a ela e deixe em tela cheia. De um lado ficam os números em preparo e, do outro, os prontos.\n\nSe quiser som e o navegador bloquear, toque uma vez na tela."
+          "texto": "Na primeira vez, peça ao responsável o link de pareamento do painel de senhas. Abra o link no navegador da Smart TV conectada à rede da loja. Mantenha o link em sigilo. Confira se o painel volta a abrir depois de desligar e ligar a TV.\n\nSe o navegador for incompatível, use um computador ligado à TV por HDMI. Para um monitor comum, também é preciso um aparelho que abra a página. A tela mostra os números em preparo e os prontos. A equipe atualiza os pedidos na cozinha."
         }
       ]
     },
@@ -167,12 +167,12 @@
         {
           "id": "pix-e-cartao-no-totem",
           "titulo": "Dá para pagar com Pix ou cartão no próprio totem?",
-          "texto": "É uma integração contratada à parte, com a conta do Mercado Pago da loja e a maquininha Point. Ela só entra em uso depois de testada com a sua conta.\n\nSem a integração, o cliente paga no caixa. A taxa de cada venda é da loja com o Mercado Pago."
+          "texto": "A integração é opcional. Para ativá-la, o titular autoriza o Mercado Pago na conta da loja. O Pix usa o QR code na tela do totem. Para cartão, é preciso vincular uma Point compatível ao caixa. Cada forma de pagamento precisa de teste antes da liberação.\n\nNa demonstração os pagamentos são simulados. Sem a integração, o cliente paga no caixa."
         },
         {
           "id": "nota-fiscal",
           "titulo": "O sistema emite nota fiscal?",
-          "texto": "É uma integração contratada à parte e atende empresas do Simples Nacional. A loja contrata o emissor no próprio CNPJ, fornece o certificado digital e informa os dados de imposto com o contador.\n\nA nota só entra em uso depois de testada com os dados da sua loja. Para saber se a sua empresa precisa emitir, fale com o seu contador."
+          "texto": "A integração para emitir NFC-e está em fase de testes. Até agora, o sistema gerou apenas documentos simulados, sem valor fiscal. Continue usando o emissor da loja.\n\nA versão em teste contempla vendas dentro do estado para empresas do Simples Nacional, sem taxas de serviço, entrega ou embalagem. Antes da ativação, confira o enquadramento e os dados dos produtos com o contador. A emissão e o cancelamento precisam de validação com o emissor e a Secretaria da Fazenda do estado."
         },
         {
           "id": "ifood-e-delivery",
@@ -188,12 +188,12 @@
         {
           "id": "internet-caiu",
           "titulo": "A internet caiu. O que faço?",
-          "texto": "O sistema fica na nuvem, então os pedidos param até a conexão voltar.\n\n1. Ligue o 4G de reserva e conecte nele o caixa, a cozinha e o totem.\n2. Se não tiver reserva, anote no papel até voltar.\n3. Quando a internet voltar, confira na cozinha e no caixa se o último pedido entrou antes de lançar de novo.\n\nO celular do cliente usa a internet dele, mas o pedido só é atendido se a loja estiver conectada."
+          "texto": "Os pedidos por QR code e os pagamentos integrados dependem da internet.\n\n1. Confira se a central está ligada e se as telas continuam na rede interna da loja.\n2. Se houver uma conexão de reserva, ative-a sem separar os aparelhos da rede da loja. Se não conseguir registrar pedidos, anote-os para conferir depois.\n3. Antes de repetir um pedido ou uma cobrança, confira o caixa, a cozinha e o recebimento na conta da loja."
         },
         {
           "id": "pedido-nao-chegou",
           "titulo": "O pedido não apareceu na cozinha. O que confiro?",
-          "texto": "1. A tela da cozinha está com internet e com o login aberto?\n2. O pedido está em Pedidos online, esperando alguém aceitar?\n3. Ele está na Fila de pagamentos do caixa? Se a loja cobra antes, a cozinha só recebe depois do pagamento.\n4. Atualize a página da cozinha.\n\nSe continuar, mande para a gente o número do pedido e a hora."
+          "texto": "1. A tela da cozinha está conectada à rede da loja e com o login aberto?\n2. O pedido está em Pedidos online, esperando alguém aceitar?\n3. Ele está na Fila de pagamentos do caixa? Se a loja cobra antes, a cozinha só recebe depois do pagamento.\n4. Atualize a página da cozinha.\n\nSe continuar, mande para a gente o número do pedido e a hora."
         },
         {
           "id": "qr-code-nao-abre",

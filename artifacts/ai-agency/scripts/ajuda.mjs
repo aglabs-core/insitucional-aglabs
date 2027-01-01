@@ -88,7 +88,7 @@ const html = `<!DOCTYPE html>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#120c0a">
 <link rel="preload" as="font" type="font/woff2" href="/autoatendimento/archivo.woff2" crossorigin>
-<link rel="stylesheet" href="/autoatendimento/pagina.css?v=4">
+<link rel="stylesheet" href="/autoatendimento/pagina.css?v=6">
 <link rel="stylesheet" href="/autoatendimento/ajuda.css?v=1">
 <script type="application/ld+json">${JSON.stringify(dados)}</script>
 <script src="/medicao-publica.js?v=7" defer></script>
@@ -135,7 +135,7 @@ ${g.artigos.map((a) => `        <details id="${a.id}"><summary>${escapar(a.titul
 </main>
 
 <footer>
-  <div class="rodape"><b>AG LABS</b><span>Rio Verde, Goiás. Atendemos todo o Brasil.</span><nav aria-label="AG LABS"><a href="/autoatendimento">Sistema para restaurantes</a><a href="/politica-de-privacidade">Privacidade</a></nav></div>
+  <div class="rodape"><b>AG LABS</b><span>Rio Verde, Goiás. Atendemos todo o Brasil.</span><nav aria-label="AG LABS"><a href="/autoatendimento">Sistema para restaurantes</a><a href="/autoatendimento#termos">Termos de uso</a><a href="/politica-de-privacidade">Privacidade</a></nav></div>
 </footer>
 <script src="/autoatendimento/ajuda.js?v=1" defer></script>
 </body>
