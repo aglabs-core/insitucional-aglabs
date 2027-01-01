@@ -37,6 +37,12 @@ a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#120c0ad4 0,#120c0ab8 36%,#120c0a00 58%),linear-gradient(0deg,#120c0a 0,#120c0a00 16%)}
 #cena-hero{inset:60px 0 0}
 .hero-texto{position:relative;z-index:2;width:min(52%,720px);margin-left:var(--larg)}
+.hero .acoes{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.hero .acoes .botao{padding:0 clamp(16px,1.6vw,28px)}
+.hero .acoes .contato{background:var(--carvao);border:1px solid var(--areia);color:var(--creme)}
+.hero .acoes .contato:hover{background:var(--brasa);border-color:var(--ouro)}
+#aviso-demo{display:block;font-size:1rem;line-height:1.4;margin-top:10px;color:var(--creme)}
+@media(min-width:821px) and (max-width:1000px){.hero .acoes .botao{font-size:1rem;padding-inline:12px}}
 .hero-texto>p{margin:26px 0 30px;max-width:40ch;font-size:clamp(1.125rem,1.5vw,1.375rem);line-height:1.45;color:#f0e4da}
 .troca{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:34px;color:var(--areia)}.troca span{margin-right:6px}
 .troca button{min-height:44px;padding:0 18px;border:2px solid #ffffff40;border-radius:10px;background:none;font-weight:700;color:#fff}
