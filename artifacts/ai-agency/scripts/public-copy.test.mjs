@@ -10,6 +10,15 @@ for (const file of readdirSync(new URL("src/", root), { recursive: true }).filte
   });
 }
 
+test("O Atendente aponta para a seção de WhatsApp da política institucional", () => {
+  const service = readFileSync(new URL("src/atendente/sections.tsx", root), "utf8");
+  const privacy = readFileSync(new URL("src/pages/privacy-policy.tsx", root), "utf8");
+  assert.ok(service.includes('href="/politica-de-privacidade#atendimento-whatsapp"'));
+  assert.ok(privacy.includes('id="atendimento-whatsapp"'));
+  assert.ok(privacy.includes('id="exclusao-de-dados"'));
+  assert.ok(!service.includes("rag.aglabs.ia.br"));
+});
+
 // Os corpos dos posts são dados do Supabase, não arquivos deste repositório.
 // Exporte blog_posts publicados para BLOG_FIXTURE ao revisar/editar os dados.
 if (process.env.BLOG_FIXTURE) {

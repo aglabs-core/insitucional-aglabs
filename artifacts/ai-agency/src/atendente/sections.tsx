@@ -151,7 +151,7 @@ export function Limits() {
           </div>
           <div>
             <dt>Dados dos clientes</dt>
-            <dd>Privacidade conforme a LGPD. <a href="https://rag.aglabs.ia.br/privacy">Ver política</a></dd>
+            <dd>Privacidade conforme a LGPD. <a href="/politica-de-privacidade#atendimento-whatsapp">Ver política</a></dd>
           </div>
           <div>
             <dt>Quem responde</dt>
