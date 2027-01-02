@@ -11,7 +11,7 @@ export const privacySeo: PolicySeo = {
   description:
     "Quais dados pessoais a AG LABS coleta no site e nos serviços, para que são usados, como são protegidos e como você exerce os seus direitos.",
   path: "/politica-de-privacidade",
-  lastmod: "2026-11-17",
+  lastmod: "2027-01-02",
 };
 
 export const termsSeo: PolicySeo = {
